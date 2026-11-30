@@ -145,7 +145,10 @@ with the CV link.
   each language.
 - Hero: keep "Get a quote" and "See my work"; replace the CV button with a small
   link to `/cv` (or remove it; builder's call).
-- Reword hero kicker and lead in each language for small-business owners.
+- Reword for small-business owners in each language: hero kicker, lead and
+  `<h1>`, the page `<title>` and meta description, and the six service cards
+  (to match the business-buyer cards on `/`). *(Builder's call, made so the
+  four language versions of the page say the same thing; the owner can veto.)*
   Translations are written by the builder; the owner reviews them in the PR.
 
 ### Sitemap
@@ -164,6 +167,9 @@ Add `/cv` to `public/sitemap.xml`.
 
 ## Delivery
 
-Commit on `claude/loving-ptolemy-49m9vd`, push, open a draft pull request with
-before and after screenshots (desktop and phone) of `/`, `/cv` and `/fr`.
+Commit on `claude/loving-ptolemy-49m9vd`, push, open a draft pull request.
+Before and after screenshots (desktop and phone) of `/`, `/cv` and `/fr` are
+sent to the owner in the chat, not committed to the repo, so no images ship
+with the merge. "Before" shots come from the live site; "after" shots from a
+local run. *(Builder's call.)*
 Nothing is merged or deployed without the owner's explicit yes.
