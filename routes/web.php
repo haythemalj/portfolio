@@ -60,6 +60,11 @@ Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
         ->header('X-Robots-Tag', 'noindex, nofollow');
 })->name('whatsapp');
 
+// CV for recruiters. Kept off the homepage, which is for clients.
+Route::get('/cv', function () {
+    return view('cv');
+})->name('cv');
+
 // Localized landing pages (French, Arabic, Turkish). Text lives in config/landing.php.
 Route::get('/{locale}', function (string $locale) {
     return view('landing', [
@@ -84,7 +89,7 @@ Route::get('/case-studies/{slug}', function (string $slug) {
     ]);
 })->where('slug', '[a-z0-9-]+')->name('case-studies.show');
 
-Route::redirect('/about', '/#about');
+Route::redirect('/about', '/cv');
 Route::get('/contact', function () {
     return redirect('/#contact');
 });
