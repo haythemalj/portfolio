@@ -14,7 +14,7 @@
     </ul>
     <ul class="navigation">
         <li><a href="{{ route('landing') }}" onclick="toggleMenu();">Home</a></li>
-        <li><a href="{{ route('landing') }}#about" onclick="toggleMenu();">About</a></li>
+        <li><a href="{{ route('cv') }}" onclick="toggleMenu();">About</a></li>
         <li><a href="{{ route('landing') }}#projects" onclick="toggleMenu();">Portfolio</a></li>
         <li><a href="{{ route('landing') }}#contact" onclick="toggleMenu();">Contact</a></li>
     </ul>

@@ -82,6 +82,9 @@ section{padding:44px 0}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .2s,transform .2s}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(229,0,0,.12);color:var(--red);font-weight:700;margin-bottom:12px}
+.cv-link{display:inline-block;margin-top:14px;color:var(--muted);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+.cv-link:hover{color:#fff}
 a.card:hover{border-color:var(--red);transform:translateY(-4px)}
 .card .thumb{aspect-ratio:16/10;border-radius:10px;overflow:hidden;margin:-6px -6px 16px;background:#0e0e0e}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
