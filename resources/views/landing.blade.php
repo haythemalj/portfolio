@@ -52,7 +52,7 @@
     <div class="btns">
       <a class="btn btn-primary" href="#contact">{{ $t['btn_quote'] }}</a>
       <a class="btn btn-ghost" href="#projects">{{ $t['btn_work'] }}</a>
-      <a class="btn btn-ghost" href="/CV_Haythem_Aljane.pdf" target="_blank" rel="noopener">{{ $t['btn_cv'] }}</a>
+      <a class="cv-link" href="/cv" hreflang="en">{{ $t['btn_cv'] }}</a>
     </div>
   </section>
 
@@ -93,6 +93,16 @@
       @endforeach
     </div>
     <div class="btns"><a class="btn btn-ghost" href="/#projects" hreflang="en">{{ $t['all_projects'] }}</a></div>
+  </section>
+
+  <section id="process">
+    <span class="kicker">{{ $t['process_kicker'] }}</span>
+    <h2>{{ $t['process_title'][0] }} <span>{{ $t['process_title'][1] }}</span></h2>
+    <div class="grid">
+      @foreach($t['process'] as $i => [$name, $text])
+        <div class="card step"><span class="step-num">{{ $i + 1 }}</span><h3>{{ $name }}</h3><p>{{ $text }}</p></div>
+      @endforeach
+    </div>
   </section>
 
   <section>

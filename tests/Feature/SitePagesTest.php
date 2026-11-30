@@ -64,4 +64,22 @@ class SitePagesTest extends TestCase
         $html = $this->get('/')->getContent();
         $this->assertStringContainsString("['about','experience','resume','certs','leadership']", $html);
     }
+
+    /** @dataProvider locales */
+    public function test_translated_pages_have_how_it_works($locale)
+    {
+        $html = $this->get('/'.$locale)->assertOk()->getContent();
+        $this->assertStringContainsString('id="process"', $html);
+        $this->assertSame(4, substr_count($html, 'class="card step"'));
+        $this->assertStringNotContainsString('href="/CV_Haythem_Aljane.pdf"', $html);
+        $this->assertStringContainsString('href="/cv"', $html);
+        if ($locale === 'ar') {
+            $this->assertStringContainsString('dir="rtl"', $html);
+        }
+    }
+
+    public function locales(): array
+    {
+        return [['fr'], ['ar'], ['tr']];
+    }
 }
