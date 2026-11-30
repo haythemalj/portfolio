@@ -92,4 +92,25 @@ class SitePagesTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/\.portfolio-main>[^{]*\{order:/', $html, $path);
         }
     }
+
+    public function test_quote_button_keeps_its_label_after_an_error()
+    {
+        $html = $this->get('/')->getContent();
+        $this->assertStringNotContainsString('Send Message', $html);
+    }
+
+    public function test_delivery_claim_matches_the_packages()
+    {
+        // Landing page 5 days, business site 10, shop 15 (config/pricing.php).
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString('<h3>5–15</h3><p>Days to launch</p>', $html);
+    }
+
+    /** @dataProvider locales */
+    public function test_translated_pages_describe_the_same_service($locale)
+    {
+        $html = $this->get('/'.$locale)->getContent();
+        $this->assertStringContainsString('"name":"Haythem Aljane, Web Design"', $html);
+        $this->assertStringNotContainsString('Game UI design', $html);
+    }
 }

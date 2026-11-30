@@ -149,7 +149,7 @@
         <a href="#projects" class="btn btn-outline"><i class="fas fa-layer-group"></i>See my work</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><h3>5</h3><p>Days to launch</p></div>
+        <div class="hero-stat"><h3>5–15</h3><p>Days to launch</p></div>
         <div class="hero-stat"><h3>€290</h3><p>Prices from</p></div>
         <div class="hero-stat"><h3>Mobile</h3><p>First design</p></div>
         <div class="hero-stat"><h3>3</h3><p>Languages</p></div>
@@ -349,7 +349,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
     msg.style.display = 'block';
     msg.style.color = 'var(--red)';
     msg.textContent = '⚠ ' + (err.message || 'Could not send. Check mail settings.');
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    btn.innerHTML = '<i class="fas fa-paper-plane"></i>Ask for a quote';
     btn.disabled = false;
   }
 });
