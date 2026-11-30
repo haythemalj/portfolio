@@ -113,4 +113,16 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('"name":"Haythem Aljane, Web Design"', $html);
         $this->assertStringNotContainsString('Game UI design', $html);
     }
+
+    /** @dataProvider locales */
+    public function test_translated_why_list_speaks_to_business_owners($locale)
+    {
+        $why = config('landing.'.$locale.'.why');
+        $this->assertCount(5, $why);
+        foreach (['jeux', 'الألعاب', 'oyun'] as $gameWord) {
+            $this->assertStringNotContainsString($gameWord, implode(' ', $why));
+        }
+        $html = $this->get('/'.$locale)->getContent();
+        $this->assertStringContainsString(e($why[0]), $html);
+    }
 }
