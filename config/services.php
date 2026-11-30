@@ -30,4 +30,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    // OpenBot routine that forwards contact messages and chat leads to WhatsApp.
+    // Both values come from the routine in the OpenBot app; leave them empty to turn it off.
+    'openbot' => [
+        'webhook_url' => env('OPENBOT_WEBHOOK_URL'),
+        'webhook_secret' => env('OPENBOT_WEBHOOK_SECRET'),
+    ],
+
 ];

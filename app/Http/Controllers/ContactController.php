@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactMessageMail;
 use App\Models\ContactMessage;
+use App\Services\OpenBotWebhook;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
@@ -37,6 +38,15 @@ class ContactController extends Controller
             'name' => Str::limit($validated['name'], 60),
             'subject' => Str::limit($validated['subject'], 120),
         ]);
+
+        // Forward to OpenBot (WhatsApp) after the visitor gets their answer,
+        // so a slow or offline OpenBot never delays the form.
+        $openBot = app(OpenBotWebhook::class);
+        if ($openBot->enabled()) {
+            dispatch(fn () => $openBot->sendContactMessage(
+                $validated['name'], $validated['email'], $validated['subject'], $validated['message']
+            ))->afterResponse();
+        }
 
         $mailSent = true;
 

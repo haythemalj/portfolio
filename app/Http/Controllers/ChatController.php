@@ -7,6 +7,7 @@ use Anthropic\Core\Exceptions\APIConnectionException;
 use Anthropic\Core\Exceptions\APIStatusException;
 use Anthropic\Core\Exceptions\RateLimitException;
 use App\Models\Project;
+use App\Services\OpenBotWebhook;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -31,6 +32,8 @@ class ChatController extends Controller
             'history.*.role' => 'required|in:user,assistant',
             'history.*.content' => "required|string|max:4000",
         ]);
+
+        $this->forwardLeadToOpenBot($validated['history'] ?? [], $validated['message']);
 
         $apiKey = config('chatbot.api_key');
         if (empty($apiKey)) {
@@ -76,6 +79,36 @@ class ChatController extends Controller
         }
 
         return response()->json(['reply' => trim($text) !== '' ? trim($text) : $this->offlineReply()]);
+    }
+
+    /**
+     * When the visitor leaves an email address or phone number, send the chat to
+     * OpenBot (WhatsApp) so Haythem can follow up. Runs after the response is sent.
+     */
+    private function forwardLeadToOpenBot(array $history, string $message): void
+    {
+        $openBot = app(OpenBotWebhook::class);
+        if (!$openBot->enabled()) {
+            return;
+        }
+
+        $hasEmail = preg_match('/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/', $message, $emailMatch);
+        $hasPhone = preg_match('/\+?\d[\d\s().-]{7,}\d/', $message);
+        if (!$hasEmail && !$hasPhone) {
+            return;
+        }
+
+        $transcript = collect($history)
+            ->map(fn (array $turn) => ($turn['role'] === 'user' ? 'Visitor: ' : 'Assistant: ') . $turn['content'])
+            ->push('Visitor: ' . $message)
+            ->implode("\n\n");
+
+        dispatch(fn () => $openBot->sendContactMessage(
+            'Website chat visitor',
+            $hasEmail ? $emailMatch[0] : 'not given (see the chat)',
+            'Lead from the website chat',
+            "A visitor left contact details in the chat on haythemdev.site. Full chat:\n\n" . $transcript
+        ))->afterResponse();
     }
 
     /**
