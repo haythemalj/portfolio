@@ -7,10 +7,10 @@ return [
     | Visitor chatbot
     |--------------------------------------------------------------------------
     |
-    | The assistant in the corner of the portfolio answers visitors' questions
-    | about Haythem. It calls Claude through the Anthropic API. Without an
-    | ANTHROPIC_API_KEY the widget still opens and points visitors to the
-    | contact details instead.
+    | The assistant in the corner of the site answers visitors' questions
+    | about Haythem and his services. It calls Claude through the Anthropic
+    | API. Without an ANTHROPIC_API_KEY the widget still opens and points
+    | visitors to email, WhatsApp and the quote form instead.
     |
     */
 
@@ -28,24 +28,40 @@ return [
 
     'max_message_length' => 1000,
 
+    // The address the pages show publicly. Not portfolio.contact_email: that is
+    // the private inbox the contact form delivers to.
+    'public_email' => 'haythem@haythemdev.site',
+
     /*
     |--------------------------------------------------------------------------
     | What the assistant knows
     |--------------------------------------------------------------------------
     |
-    | Keep this in step with resources/views/home.blade.php. Projects are added
-    | from the database at request time, so they do not need to be listed here.
+    | Keep this in step with resources/views/cv.blade.php and home.blade.php.
+    | Prices (config/pricing.php), case studies (config/case_studies.php), the
+    | contact email (config/portfolio.php) and projects (database) are added at
+    | request time, so they do not need to be repeated here.
+    |
+    | Never put the phone number here: the site hides it on purpose and sends
+    | visitors to /whatsapp instead.
     |
     */
 
     'profile' => <<<'TXT'
 Name: Haythem Aljane
-Role: Web UI/UX Designer and E-commerce Developer
-Location: El Omrane Supérieur, Tunis, Tunisia
-Status: Open to opportunities in web UI/UX design, e-commerce development, and digital projects.
-Languages: Arabic, French, English (English certified CEFR B2, Imperial English UK, 2025)
+What he offers: websites and online shops for small businesses. Clear, fast on phones, easy for the owner to update. Fixed prices, delivered in days, and clients talk directly to the person building the site.
+Role: Remote Web UI/UX Designer and E-commerce Developer, working with clients in Europe, the USA and worldwide.
+Location: Remote, working worldwide.
+Status: Open to client projects and to web and UI/UX opportunities.
+Languages: Arabic, French, English (English certified CEFR B2, Imperial English UK, 2025). He can build a site in more than one language.
 
-Summary: Holds a BTS in Marketing and Multimedia. Combines interface design, web development, e-commerce content, and digital creative work. Enjoys working with design and marketing teams to turn user needs into clear digital experiences; collaborative, solves problems, interested in building practical products.
+Services: business websites (up to five pages), online shops (WooCommerce or a custom Laravel store, with payments, shipping and stock tracking), landing pages (ready in about five days), redesigns of old or slow sites, WordPress sites the owner can edit, care and fixes (one-off or a small monthly plan).
+
+How a project works: 1) The client describes what they need by message or WhatsApp; he replies within a day with questions and a fixed price. 2) He designs it and the client sees the design before anything is built. 3) Two rounds of changes are included; the client tries the site on their own phone. 4) The site goes live on the client's domain and he stays available for fixes and updates. Payment: 50% to begin, 50% when the client is happy. An exact quote comes before any work starts.
+
+Why clients pick him: landing pages in about five days and full business sites in about two weeks; every page designed for phones first; clients can edit text, photos and prices themselves and he shows them how; works in English, French and Arabic; one person from start to finish, no agency layers.
+
+Background: BTS in Marketing and Multimedia. Combines interface design, web development, e-commerce content, and digital creative work.
 
 Experience:
 - Sep 2025 – Mar 2026: Web UI/UX Designer & E-commerce Developer, Chemek Brothers Advertising Agency, Sousse, Tunisia. Designed user-friendly interfaces, improved navigation, developed and maintained e-commerce websites, integrated content and products, created marketing-aligned digital assets.
@@ -55,16 +71,14 @@ Education:
 - 2023 – 2025: BTS Multimedia & Marketing, Media Formation, Tunisia (web development, multimedia design, digital marketing, community management).
 - 2021: Baccalaureate in Technology, High School March 2, 1934 – Ghomrasen.
 
-Skills: Web development (responsive web apps and e-commerce sites); UI/UX and digital design (user-centered interfaces, design thinking, wireframes, prototyping, visual content); e-commerce and marketing (website management, product and content integration, B2B/B2C communication); embedded and connected projects (Arduino UNO, STM32, Android Studio, Proteus ISIS).
+Skills: web development (responsive web apps and e-commerce sites); UI/UX and digital design (user-centered interfaces, design thinking, wireframes, prototyping, visual content); e-commerce and marketing (website management, product and content integration, B2B/B2C communication); embedded and connected projects (Arduino UNO, STM32, Android Studio, Proteus ISIS).
 Tools and technologies: HTML, CSS, JavaScript, PHP, Laravel, React.js, Node.js, Python, Java, MySQL, WordPress, Photoshop, Illustrator, After Effects, Premiere Pro, CapCut, Google Workspace.
-
-Services offered: web development, UI/UX design, e-commerce storefronts and platform management, WordPress sites, digital creative (graphics, video editing), marketing support.
 
 Certificates: General English B2 (Imperial English UK, 2025); UI/UX Design Professional Training (Media Training, 2026); WordPress Professional Training (Media Training, 2026); Artificial Intelligence (Media Training); Computer Networks & Simulation (Media Training); Web Development (Hawdaoui Academy); UX/UI Design Training (Marwen Salah); Arduino Training & Workshop (GNR ISIMM); STM32 Training (GNR ISIMM); Emotional Intelligence (Salah Chrait); AIESEC Membership (AIESEC in Monastir, 2024–2025).
 
 Leadership: Team Leader – Incoming Global Talent, AIESEC in Ruspina Monastir (Oct 2024–Oct 2025); International Volunteer – Skill Up project, AIESEC Ruspina (Aug–Sep 2024); President, then VP, then member of Tunivisions of ISIMM (led 40 students delivering workshops and seminars); Financial Responsible, JCI Junior; Community Leader, Tunisian Scouts; OC Sales Vice President, Youth Speak Forum 2025 (B2B partnerships).
 
-Contact: email haythemaljane1@outlook.fr; phone / WhatsApp +216 20 832 439 (https://wa.me/21620832439); LinkedIn https://www.linkedin.com/in/aljane-haythem-077713193/; GitHub https://github.com/haythemalj. The contact form is in the Contact section of this page (#contact). The CV can be downloaded at /CV_Haythem_Aljane.pdf.
+Useful pages: quote form at #contact on the homepage; WhatsApp chat at /whatsapp (the phone number is not shared, always send people to /whatsapp); full CV at /cv, PDF at /CV_Haythem_Aljane.pdf; case studies at /case-studies; LinkedIn https://www.linkedin.com/in/aljane-haythem-077713193/; GitHub https://github.com/haythemalj.
 TXT,
 
 ];

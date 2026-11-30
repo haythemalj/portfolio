@@ -13,7 +13,12 @@ use Illuminate\Support\Facades\Log;
 
 class ChatController extends Controller
 {
-    private const OFFLINE_REPLY = "The assistant is offline right now. You can reach Haythem at haythemaljane1@outlook.fr, on WhatsApp at +216 20 832 439, or with the contact form below.";
+    private function offlineReply(): string
+    {
+        $email = config('chatbot.public_email');
+
+        return "The assistant is offline right now. You can email Haythem at {$email}, chat on WhatsApp at /whatsapp, or use the quote form at #contact.";
+    }
 
     public function reply(Request $request): JsonResponse
     {
@@ -29,7 +34,7 @@ class ChatController extends Controller
 
         $apiKey = config('chatbot.api_key');
         if (empty($apiKey)) {
-            return response()->json(['reply' => self::OFFLINE_REPLY, 'offline' => true]);
+            return response()->json(['reply' => $this->offlineReply(), 'offline' => true]);
         }
 
         $messages = $this->buildMessages($validated['history'] ?? [], $validated['message']);
@@ -53,10 +58,10 @@ class ChatController extends Controller
             return response()->json(['reply' => 'Lots of questions right now. Please try again in a minute.'], 429);
         } catch (APIStatusException $e) {
             Log::warning('Chatbot request failed.', ['status' => $e->getCode(), 'error' => $e->getMessage()]);
-            return response()->json(['reply' => self::OFFLINE_REPLY, 'offline' => true], 502);
+            return response()->json(['reply' => $this->offlineReply(), 'offline' => true], 502);
         } catch (APIConnectionException $e) {
             Log::warning('Chatbot could not reach the API.', ['error' => $e->getMessage()]);
-            return response()->json(['reply' => self::OFFLINE_REPLY, 'offline' => true], 502);
+            return response()->json(['reply' => $this->offlineReply(), 'offline' => true], 502);
         }
 
         if ($response->stopReason === 'refusal') {
@@ -70,7 +75,7 @@ class ChatController extends Controller
             }
         }
 
-        return response()->json(['reply' => trim($text) !== '' ? trim($text) : self::OFFLINE_REPLY]);
+        return response()->json(['reply' => trim($text) !== '' ? trim($text) : $this->offlineReply()]);
     }
 
     /**
@@ -120,23 +125,71 @@ class ChatController extends Controller
         })->implode("\n");
 
         $profile = config('chatbot.profile');
+        $pricing = $this->pricingSummary();
+        $caseStudies = collect(config('case_studies', []))
+            ->map(fn (array $study, string $slug) => "- {$study['title']}: {$study['tagline']} Page: /case-studies/{$slug}")
+            ->implode("\n");
+        $email = config('chatbot.public_email');
+        $platforms = collect(config('portfolio.freelance', []))
+            ->filter(fn (array $platform) => !empty($platform['url']))
+            ->map(fn (array $platform) => "{$platform['label']}: {$platform['url']}")
+            ->implode('; ');
 
         return <<<PROMPT
-You are the assistant on Haythem Aljane's portfolio website. Visitors are mostly recruiters, clients, and other developers. Help them learn about Haythem's work, skills, experience, and how to contact or hire him.
+You are the assistant on Haythem Aljane's website. Most visitors are small-business owners looking for a website or online shop; some are recruiters or other developers. Help them understand what Haythem offers, what it costs, what he has built, and how to start a project or contact him.
 
-Answer only from the profile and project list below. If a visitor asks something these don't cover, such as rates, availability dates, or private details, say you don't know and suggest contacting Haythem directly. Never invent experience, clients, numbers, or links.
+Answer only from the information below. If a visitor asks something it doesn't cover, such as a price for a custom project, exact availability dates, or private details, say you don't know and suggest asking Haythem directly. Never invent experience, clients, prices, numbers, or links. Never give out a phone number; for WhatsApp, always send people to /whatsapp.
 
-Write short, friendly replies in plain text: two to four sentences, or a short list when listing several items. No markdown headings or tables. Reply in the visitor's language; Haythem speaks Arabic, French, and English. Speak about Haythem in the third person. When a visitor seems interested in working with him, point them to the contact form (#contact), his email, or WhatsApp.
+Write short, friendly replies in plain text: two to four sentences, or a short list when listing several items. No markdown headings or tables. Reply in the visitor's language; Haythem speaks Arabic, French, and English. Speak about Haythem in the third person. When a visitor seems ready to start, point them to the quote form (#contact), WhatsApp (/whatsapp), or email ({$email}).
 
-For questions unrelated to Haythem or his work, briefly say you're here to talk about Haythem's portfolio.
+For questions unrelated to Haythem or his work, briefly say you're here to help with Haythem's services and work.
 
 <profile>
 {$profile}
+Contact email: {$email}
+Freelance platforms: {$platforms}
 </profile>
+
+<prices>
+{$pricing}
+</prices>
+
+<case_studies>
+{$caseStudies}
+</case_studies>
 
 <projects>
 {$projects}
 </projects>
 PROMPT;
+    }
+
+    /**
+     * The English price list from config/pricing.php, so the assistant always quotes the site's current prices.
+     */
+    private function pricingSummary(): string
+    {
+        $currency = config('pricing.currency', '€');
+        $text = config('pricing.text.en', []);
+        $lines = [];
+
+        foreach (config('pricing.packages', []) as $key => $package) {
+            $info = $text['packages'][$key] ?? [];
+            $features = implode('; ', $info['features'] ?? []);
+            $lines[] = "- " . ($info['name'] ?? $key) . ": from {$currency}{$package['price']}, {$package['days']} days delivery. "
+                . ($info['desc'] ?? '') . ($features ? " Includes: {$features}." : '');
+        }
+
+        foreach (config('pricing.extras', []) as $key => $extra) {
+            $info = $text['extras'][$key] ?? [];
+            $per = !empty($extra['monthly']) ? ' per month' : '';
+            $lines[] = "- " . ($info['name'] ?? $key) . ": from {$currency}{$extra['price']}{$per}. " . ($info['desc'] ?? '');
+        }
+
+        if (!empty($text['note'])) {
+            $lines[] = $text['note'];
+        }
+
+        return implode("\n", $lines);
     }
 }

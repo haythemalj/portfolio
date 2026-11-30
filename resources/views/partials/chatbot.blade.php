@@ -1,9 +1,9 @@
 <!-- ===== CHATBOT ===== -->
 <style>
-.chatbot-toggle{position:fixed;right:24px;bottom:24px;z-index:900;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;font-size:1.35rem;box-shadow:0 12px 30px rgba(229,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
+.chatbot-toggle{position:fixed;left:24px;bottom:24px;z-index:900;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;font-size:1.35rem;box-shadow:0 12px 30px rgba(229,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
 .chatbot-toggle:hover{transform:translateY(-2px);background:var(--red-dark)}
 .chatbot-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.chatbot-panel{position:fixed;right:24px;bottom:96px;z-index:900;width:370px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 130px);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.chatbot-panel{position:fixed;left:24px;bottom:96px;z-index:900;width:370px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 130px);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .chatbot-panel.open{opacity:1;transform:none;pointer-events:auto}
 .chatbot-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--card2)}
 .chatbot-head img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
@@ -28,8 +28,8 @@
 .chatbot-input:focus{outline:none;border-color:var(--red)}
 .chatbot-send{background:var(--red);border:none;color:#fff;border-radius:10px;width:42px;cursor:pointer;font-size:.95rem}
 .chatbot-send:disabled{opacity:.5;cursor:not-allowed}
-/* Below 768px the site nav sits at the bottom (70px), so lift the chat above it. */
-@media (max-width:768px){.chatbot-toggle{right:16px;bottom:86px;width:52px;height:52px}.chatbot-panel{right:16px;left:16px;width:auto;bottom:148px;height:calc(100vh - 230px);max-height:none}}
+/* Bottom-left keeps clear of the WhatsApp button and language switcher on the right. Below 768px the site nav sits at the bottom (70px), so lift the chat above it. */
+@media (max-width:768px){.chatbot-toggle{left:16px;bottom:86px;width:52px;height:52px}.chatbot-panel{right:16px;left:16px;width:auto;bottom:148px;height:calc(100vh - 230px);max-height:none}}
 @media (prefers-reduced-motion:reduce){.chatbot-panel,.chatbot-toggle{transition:none}.chatbot-typing span{animation:none}}
 </style>
 
@@ -42,17 +42,17 @@
     <img src="{{ asset('images/profile.jpg') }}" alt="">
     <div>
       <div class="chatbot-head-title">Ask about Haythem</div>
-      <div class="chatbot-head-sub">AI assistant · answers from this portfolio</div>
+      <div class="chatbot-head-sub">AI assistant · prices, services and work</div>
     </div>
     <button class="chatbot-close" id="chatbotClose" aria-label="Close chat"><i class="fas fa-times"></i></button>
   </div>
   <div class="chatbot-log" id="chatbotLog" aria-live="polite">
-    <div class="chatbot-msg bot">Hi! I can tell you about Haythem's projects, skills and experience, or how to get in touch. What would you like to know?</div>
+    <div class="chatbot-msg bot">Hi! I can answer questions about Haythem's website packages and prices, his past work, or how to start a project. What would you like to know?</div>
   </div>
   <div class="chatbot-suggestions" id="chatbotSuggestions">
-    <button type="button">What does Haythem do?</button>
-    <button type="button">Show me his projects</button>
-    <button type="button">How can I hire him?</button>
+    <button type="button">How much does a website cost?</button>
+    <button type="button">Show me his recent work</button>
+    <button type="button">How do I start a project?</button>
   </div>
   <form class="chatbot-form" id="chatbotForm">
     <textarea class="chatbot-input" id="chatbotInput" rows="1" maxlength="{{ config('chatbot.max_message_length') }}" placeholder="Type your question…" aria-label="Your question"></textarea>
@@ -83,13 +83,18 @@
     if (open) setTimeout(() => input.focus(), 150);
   }
 
-  // Escape text, then turn URLs, emails and #section links into clickable links.
+  // Escape text, then turn URLs, emails, site paths and #sections into clickable links.
+  // Trailing punctuation (". , ! ?") stays outside the link.
   function linkify(text) {
     const escaped = text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     return escaped
-      .replace(/\bhttps?:\/\/[^\s<)]+/g, url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`)
-      .replace(/(^|[\s(])([\w.+-]+@[\w-]+\.[\w.]+)/g, (m, pre, mail) => `${pre}<a href="mailto:${mail}">${mail}</a>`)
-      .replace(/(^|[\s(])(#(?:contact|projects|about|experience|certs|services|resume))\b/g, (m, pre, hash) => `${pre}<a href="${hash}">${hash}</a>`);
+      .replace(/\bhttps?:\/\/[^\s<)]*[^\s<).,!?;:]/g, url => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`)
+      .replace(/(^|[\s(])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g, (m, pre, mail) => `${pre}<a href="mailto:${mail}">${mail}</a>`)
+      .replace(/(^|[\s(])(\/(?:whatsapp|cv|case-studies(?:\/[\w-]+)?|CV_Haythem_Aljane\.pdf|demos\/[\w\/-]*[\w\/]))(?![\w\/])/g, (m, pre, path) => {
+        const external = path === '/whatsapp' || path.endsWith('.pdf');
+        return `${pre}<a href="${path}"${external ? ' target="_blank" rel="noopener"' : ''}>${path}</a>`;
+      })
+      .replace(/(^|[\s(])(#(?:contact|projects|pricing|services|process|why))\b/g, (m, pre, hash) => `${pre}<a href="${hash}">${hash}</a>`);
   }
 
   function addMessage(role, text) {
