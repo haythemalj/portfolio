@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ContactMessageAdminController;
 use App\Http\Controllers\Admin\ProjectAdminController;
 use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,7 @@ Route::get('/media/visinova-video', function () {
 })->name('media.visinova-video');
 
 Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+Route::post('/chat', [ChatController::class, 'reply'])->middleware('throttle:20,1')->name('chat.reply');
 
 // WhatsApp chat: redirects to wa.me so the phone number never appears in the
 // page HTML. ?lang= picks the language of the prefilled greeting.

@@ -382,5 +382,6 @@ document.getElementById('projectModal').addEventListener('click', e => { if (e.t
 @include('partials.site-nav-script')
 @include('partials.whatsapp-button', ['pageLang' => 'en'])
 @include('partials.language-switcher', ['pageLang' => 'en'])
+@include('partials.chatbot')
 </body>
 </html>
