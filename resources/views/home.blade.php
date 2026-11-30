@@ -149,10 +149,10 @@
         <a href="#projects" class="btn btn-outline"><i class="fas fa-layer-group"></i>See my work</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><h3>5</h3><p>Days to launch a landing page</p></div>
-        <div class="hero-stat"><h3>€290</h3><p>Fixed prices from</p></div>
-        <div class="hero-stat"><h3>Mobile</h3><p>First, fast on every phone</p></div>
-        <div class="hero-stat"><h3>3</h3><p>Languages: EN · FR · AR</p></div>
+        <div class="hero-stat"><h3>5</h3><p>Days to launch</p></div>
+        <div class="hero-stat"><h3>€290</h3><p>Prices from</p></div>
+        <div class="hero-stat"><h3>Mobile</h3><p>First design</p></div>
+        <div class="hero-stat"><h3>3</h3><p>Languages</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">

@@ -229,18 +229,7 @@ a{text-decoration:none;color:inherit}
 /* ===== SECTIONS ===== */
 section{padding:100px 70px;position:relative}
 .portfolio-main{display:flex;flex-direction:column}
-.portfolio-main>section{order:10}
-.portfolio-main>#hero{order:1}
-.portfolio-main>#about{order:2}
-.portfolio-main>#services{order:3}
-.portfolio-main>#pricing{order:3}
 #pricing>.section-title{margin-bottom:22px}
-.portfolio-main>#projects{order:4}
-.portfolio-main>#stats{order:5}
-.portfolio-main>#experience{order:6}
-.portfolio-main>#certs{order:7}
-.portfolio-main>#leadership{order:8}
-.portfolio-main>#contact{order:9}
 .portfolio-main>section>.section-label,
 .portfolio-main>section>.section-title,
 .portfolio-main>section>.about-grid,

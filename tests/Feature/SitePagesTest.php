@@ -82,4 +82,14 @@ class SitePagesTest extends TestCase
     {
         return [['fr'], ['ar'], ['tr']];
     }
+
+    public function test_sections_display_in_the_order_they_are_written()
+    {
+        // CSS "order" rules once pinned old section ids, which pushed new sections
+        // (process, why) below the contact form and the CV's education to the end.
+        foreach (['/', '/cv'] as $path) {
+            $html = $this->get($path)->getContent();
+            $this->assertDoesNotMatchRegularExpression('/\.portfolio-main>[^{]*\{order:/', $html, $path);
+        }
+    }
 }
