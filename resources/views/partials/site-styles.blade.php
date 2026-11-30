@@ -427,6 +427,10 @@ h2.section-title span{color:var(--red)}
 .service-card i{font-size:2rem;color:var(--red);margin-bottom:16px}
 .service-card h3{color:var(--white);font-size:1.05rem;margin-bottom:10px}
 .service-card p{color:var(--muted);font-size:.85rem;line-height:1.7}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(229,0,0,.12);color:var(--red);font-weight:700;font-size:1.1rem;margin-bottom:16px}
+.why-cv{margin-top:28px;color:var(--muted);font-size:.92rem}
+.why-cv a{color:var(--red);font-weight:600;text-decoration:none}
+.why-cv a:hover{text-decoration:underline}
 
 /* ===== STATS ===== */
 .stats-section{background:rgba(229,0,0,.03);padding:80px 70px}

@@ -36,4 +36,32 @@ class SitePagesTest extends TestCase
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));
     }
+
+    public function test_homepage_speaks_to_business_owners()
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('Websites for small businesses', $html);
+        foreach (['hero', 'services', 'pricing', 'projects', 'process', 'why', 'contact', 'hire'] as $id) {
+            $this->assertStringContainsString('id="'.$id.'"', $html);
+        }
+        $this->assertStringContainsString('href="/cv"', $html);
+        $this->assertStringContainsString('id="contactForm"', $html);
+        $this->assertStringContainsString(route('contact.send'), $html);
+    }
+
+    public function test_homepage_no_longer_holds_the_cv()
+    {
+        $html = $this->get('/')->getContent();
+        foreach (['experience', 'resume', 'certs', 'leadership', 'stats'] as $id) {
+            $this->assertStringNotContainsString('id="'.$id.'"', $html);
+        }
+        $this->assertStringNotContainsString('Open to Web', $html);
+        $this->assertStringNotContainsString('typed-text', $html);
+    }
+
+    public function test_old_cv_anchors_forward_to_cv_page()
+    {
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString("['about','experience','resume','certs','leadership']", $html);
+    }
 }
