@@ -1,7 +1,7 @@
 # Small-business homepage, CV on its own page
 
 Date: 2026-11-30
-Status: draft, waiting for the owner's approval
+Status: approved by the owner on 2026-11-30
 
 ## Intent
 
