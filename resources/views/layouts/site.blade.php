@@ -112,6 +112,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;justify-content:space-bet
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer a:hover{color:#fff}
 .card-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+/* Motion: cards lift on hover, screenshots zoom a little, grids slide in one card after another. */
+.grid>.card{transition:border-color .25s,transform .25s,box-shadow .25s}
+.grid>.card:hover{border-color:rgba(229,0,0,.55);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.card .thumb img{transition:transform .6s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.card.pre{opacity:0;transform:translateY(24px)}
+.card.rise{transition:opacity .6s ease,transform .6s ease}
+/* Phones: long card lists become a swipe row (one card plus a peek of the next). */
+@media(max-width:640px){
+  .grid.row-phone{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 2px 18px;margin:-6px -2px -18px;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+  [dir="rtl"] .grid.row-phone{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 22px),transparent)}
+  .grid.row-phone::-webkit-scrollbar{display:none}
+  .grid.row-phone>*{flex:0 0 82%;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid>.card,.card .thumb img{transition:none}.grid>.card:hover,.card:hover .thumb img{transform:none}}
 /* Right-to-left (Arabic) */
 [dir="rtl"] body{font-family:'Cairo','Outfit',sans-serif}
 [dir="rtl"] h1,[dir="rtl"] h2{font-family:'Cairo',sans-serif;font-weight:800;letter-spacing:0;line-height:1.3}
@@ -160,6 +176,29 @@ footer a:hover{color:#fff}
 </footer>
 @include('partials.whatsapp-button', ['pageLang' => $lang])
 @include('partials.language-switcher', ['pageLang' => $lang])
+<script>
+// Cards in each grid slide in one after another when the grid scrolls into view.
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      obs.unobserve(x.target);
+      [].slice.call(x.target.children).forEach(function (card, i) {
+        setTimeout(function () {
+          card.classList.add('rise'); card.classList.remove('pre');
+          setTimeout(function () { card.classList.remove('rise'); }, 650);
+        }, Math.min(i, 6) * 90);
+      });
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.grid').forEach(function (grid) {
+    if (grid.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen
+    [].slice.call(grid.children).forEach(function (c) { if (c.classList.contains('card')) c.classList.add('pre'); });
+    obs.observe(grid);
+  });
+})();
+</script>
 @stack('scripts')
 </body>
 </html>

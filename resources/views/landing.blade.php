@@ -78,7 +78,7 @@
     <span class="kicker">{{ $t['projects_kicker'] }}</span>
     <h2>{{ $t['projects_title'][0] }} <span>{{ $t['projects_title'][1] }}</span></h2>
     <p>{{ $t['projects_intro'] }}</p>
-    <div class="grid">
+    <div class="grid row-phone">
       @foreach($studies as $slug => $s)
         @php $loc = $s['i18n'][$locale] ?? ['title' => $s['title'], 'summary' => $s['tagline']]; @endphp
         <div class="card">
@@ -99,7 +99,7 @@
   <section id="process">
     <span class="kicker">{{ $t['process_kicker'] }}</span>
     <h2>{{ $t['process_title'][0] }} <span>{{ $t['process_title'][1] }}</span></h2>
-    <div class="grid">
+    <div class="grid row-phone">
       @foreach($t['process'] as $i => [$name, $text])
         <div class="card step"><span class="step-num">{{ $i + 1 }}</span><h3>{{ $name }}</h3><p>{{ $text }}</p></div>
       @endforeach

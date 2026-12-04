@@ -222,7 +222,7 @@ a{text-decoration:none;color:inherit}
   .services-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .project-card,.service-card,.lead-card{border-radius:18px}
-  .project-card:hover{box-shadow:0 34px 70px rgba(0,0,0,.45);transform:translateY(-8px)}
+  .project-card:hover{box-shadow:0 34px 70px rgba(0,0,0,.45),0 12px 40px rgba(229,0,0,.12);transform:translateY(-8px)}
   .nav-links{justify-content:center}
 }
 
@@ -326,9 +326,43 @@ h2.section-title span{color:var(--red)}
 .filter-btn.active,.filter-btn:hover{border-color:var(--red);color:var(--red)}
 .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
 .project-card{background:linear-gradient(180deg,rgba(22,22,22,.98),rgba(17,17,17,.96));border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden;transition:.4s;box-shadow:0 18px 40px rgba(0,0,0,.14)}
-.project-card:hover{transform:translateY(-6px);border-color:var(--border);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(229,0,0,.45);box-shadow:0 24px 60px rgba(0,0,0,.35),0 10px 36px rgba(229,0,0,.12)}
 .project-card.hidden{display:none}
-.project-thumb{height:170px;background:linear-gradient(135deg,#191919 0%,#222 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.project-thumb{height:170px;background:linear-gradient(135deg,#191919 0%,#222 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.project-thumb img{transition:transform .6s ease}
+.project-card:hover .project-thumb img{transform:scale(1.06)}
+/* Projects in one sideways row: native scroll-snap, swipe on phones, arrows on desktop. */
+.proj-row-bar{max-width:1180px;margin:-28px auto 14px;display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.proj-row-count{font-size:.75rem;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.proj-row-track{position:relative;flex:0 1 160px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.proj-row-thumb{position:absolute;top:0;bottom:0;inset-inline-start:0;width:30%;background:var(--red);border-radius:2px;transition:inset-inline-start .15s linear,width .2s}
+.row-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .25s,background .25s,color .25s,opacity .25s,transform .25s}
+.row-arrow:hover:not(:disabled){border-color:var(--red);background:rgba(229,0,0,.12);color:var(--red);transform:scale(1.06)}
+.row-arrow:disabled{opacity:.3;cursor:default}
+.row-arrow:focus-visible,.projects-row:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* The edge fade sits on the wrapper: changing a class on the scrolling row itself
+   makes Chrome re-snap and cancels arrow-button scrolling. No custom properties here
+   either: the row would inherit them and re-snap too. */
+.proj-row-wrap{max-width:1180px;margin:-12px auto -30px;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+.proj-row-wrap.at-start{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent 100%)}
+.proj-row-wrap.at-end{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 56px);mask-image:linear-gradient(to right,transparent 0,#000 56px)}
+.proj-row-wrap.at-start.at-end{-webkit-mask-image:none;mask-image:none}
+.projects-row{display:flex;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:12px 2px 30px;margin:0 -2px}
+.projects-row::-webkit-scrollbar{display:none}
+.projects-row>.project-card{flex:0 0 calc((100% - 66px) / 3.35);min-width:0;scroll-snap-align:start}
+.projects-row img{-webkit-user-drag:none;user-select:none}
+.projects-row.dragging{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.projects-row.dragging .project-card{pointer-events:none}
+@media(max-width:1200px){.projects-row>.project-card{flex-basis:calc((100% - 44px) / 2.3)}}
+@media(max-width:768px){
+  .proj-row-bar{margin:-30px 0 12px;justify-content:space-between}
+  .proj-row-track{flex:1 1 auto}
+  .row-arrow{display:none}
+  .projects-row{gap:14px}
+  .projects-row>.project-card{flex-basis:82%}
+}
 .project-visual{position:absolute;inset:0;overflow:hidden;display:flex;align-items:flex-end;padding:22px;background:linear-gradient(135deg,#241010,#101010 58%,#351010)}
 .project-visual::before,.project-visual::after{content:'';position:absolute;border:1px solid rgba(255,255,255,.12);transform:rotate(-18deg);border-radius:14px}
 .project-visual::before{width:180px;height:120px;right:-35px;top:-28px;background:rgba(229,0,0,.14);box-shadow:-28px 28px 0 rgba(255,255,255,.04)}
@@ -462,6 +496,41 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:36px 70
 @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visible{opacity:1;transform:translateY(0)}
+/* Cards inside a grid slide in one after another (--i is set by site-nav-script). */
+.reveal-stagger>*{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease,border-color .3s,box-shadow .3s;transition-delay:calc(var(--i,0) * 90ms)}
+.reveal-stagger.visible>*{opacity:1;transform:translateY(0)}
+.reveal-stagger.done>*{transition-delay:0s}
+.reveal-stagger.done>.service-card:hover{transform:translateY(-4px)}
+.service-card:hover{border-color:rgba(229,0,0,.4);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.service-card i,.service-card .step-num{transition:transform .3s ease}
+.service-card:hover i,.service-card:hover .step-num{transform:scale(1.12)}
+/* Red line under each section title draws in when the title scrolls into view. */
+h2.section-title::after{content:'';display:block;width:64px;height:3px;margin-top:16px;background:var(--red);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1) .15s}
+h2.section-title.inview::after{transform:scaleX(1)}
+/* Light sweep across buttons on hover. */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);pointer-events:none;transition:left .6s ease}
+.btn:hover::after{left:130%}
+/* Reading progress bar at the top of the page. */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1001;background:linear-gradient(90deg,var(--red-dark),var(--red),#ff4d4d);transform:scaleX(0);transform-origin:left;pointer-events:none;box-shadow:0 0 12px rgba(229,0,0,.5)}
+.swipe-hint{display:none;align-items:center;gap:8px;margin:-36px 0 16px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.swipe-hint i{color:var(--red);font-size:.8rem;animation:nudge 1.6s ease-in-out infinite}
+@media(max-width:768px){
+  /* Phones: "How it works" and "Why work with me" become swipe rows instead of tall stacks. */
+  .services-grid.phone-swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 2px 18px;margin:-6px -2px -18px;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
+  .services-grid.phone-swipe::-webkit-scrollbar{display:none}
+  .services-grid.phone-swipe>*{flex:0 0 80%;scroll-snap-align:start;padding:26px}
+  .swipe-hint{display:flex}
+}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}
+  h2.section-title::after{transform:none}
+  .btn::after,.scroll-progress{display:none}
+}
 
 /* ===== MOBILE ===== */
 @media(max-width:960px){

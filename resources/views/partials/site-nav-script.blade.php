@@ -10,8 +10,39 @@ window.addEventListener('scroll',()=>{
     }
   });
 });
-const revealObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(e=>revealObs.observe(e));
+// Reveal on scroll. Elements that come into view together appear one after another;
+// once shown, the reveal classes are removed so hover effects run without delay.
+const revealObs=new IntersectionObserver(entries=>{
+  entries.filter(x=>x.isIntersecting).forEach((x,i)=>{
+    const el=x.target;
+    revealObs.unobserve(el);
+    if(el.classList.contains('reveal-stagger')){
+      el.classList.add('visible');
+      setTimeout(()=>el.classList.add('done'),700+el.children.length*90);
+      return;
+    }
+    const delay=Math.min(i,6)*90;
+    el.style.transitionDelay=delay+'ms';
+    el.classList.add('visible');
+    setTimeout(()=>{el.style.transitionDelay='';el.classList.remove('reveal','visible')},750+delay);
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal-stagger').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,6))));
+document.querySelectorAll('.reveal,.reveal-stagger').forEach(e=>revealObs.observe(e));
+// Red underline under section titles.
+const titleObs=new IntersectionObserver(entries=>{entries.forEach(x=>{if(x.isIntersecting){x.target.classList.add('inview');titleObs.unobserve(x.target)}})},{threshold:.6});
+document.querySelectorAll('h2.section-title').forEach(t=>titleObs.observe(t));
+// Reading progress bar.
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const bar=document.createElement('div');
+  bar.className='scroll-progress';bar.setAttribute('aria-hidden','true');
+  document.body.appendChild(bar);
+  let ticking=false;
+  const paint=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}},{passive:true});
+  addEventListener('resize',paint);paint();
+})();
 // MODERN NAVBAR FUNCTIONALITY
 const navbar = document.querySelector('.leftnav');
 const toggleBtn = document.querySelector('.nav-mob-toggle');

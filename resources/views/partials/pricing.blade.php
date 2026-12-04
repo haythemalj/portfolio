@@ -58,10 +58,15 @@
 .pr-wrap{max-width:1180px;margin:0 auto;--pr-red:var(--red,#e50000);--pr-card:var(--card,#161616);--pr-muted:var(--muted,#8a8a8a)}
 .pr-intro{color:var(--pr-muted);max-width:640px;margin:0 0 34px;line-height:1.7}
 .pr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
-.pr-card{position:relative;display:flex;flex-direction:column;padding:30px 26px;background:var(--pr-card);border:1px solid rgba(255,255,255,.07);border-radius:16px;transition:border-color .25s,transform .25s}
-.pr-card:hover{border-color:rgba(229,0,0,.45);transform:translateY(-4px)}
+.pr-card{position:relative;display:flex;flex-direction:column;padding:30px 26px;background:var(--pr-card);border:1px solid rgba(255,255,255,.07);border-radius:16px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.pr-card:hover{border-color:rgba(229,0,0,.45);transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.35),0 8px 30px rgba(229,0,0,.12)}
 .pr-featured{border-color:var(--pr-red);box-shadow:0 18px 50px rgba(229,0,0,.16)}
-.pr-badge{position:absolute;top:-12px;inset-inline-start:26px;background:var(--pr-red);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.pr-featured:hover{box-shadow:0 24px 60px rgba(229,0,0,.26)}
+.pr-badge{position:absolute;top:-12px;inset-inline-start:26px;background:var(--pr-red);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;animation:prBadge 2.8s ease-in-out infinite}
+@keyframes prBadge{0%,100%{box-shadow:0 0 0 0 rgba(229,0,0,.45)}50%{box-shadow:0 0 0 7px rgba(229,0,0,0)}}
+.pr-icon svg{transition:transform .3s ease}
+.pr-card:hover .pr-icon svg{transform:scale(1.12) rotate(-4deg)}
+@media(prefers-reduced-motion:reduce){.pr-badge{animation:none}.pr-card,.pr-card:hover,.pr-icon svg{transition:none;transform:none}}
 .pr-icon{display:block;color:var(--pr-red);margin-bottom:14px;line-height:0}
 .pr-name{color:#fff;font-size:1.2rem;margin:0 0 6px}
 .pr-desc{color:var(--pr-muted);font-size:.88rem;line-height:1.6;margin:0 0 18px;min-height:2.8em}
