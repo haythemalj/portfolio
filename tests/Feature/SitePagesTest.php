@@ -32,6 +32,22 @@ class SitePagesTest extends TestCase
         $this->get('/about')->assertRedirect('/cv');
     }
 
+    public function test_whatsapp_opens_the_business_chat_with_a_brand_greeting()
+    {
+        foreach (['en', 'fr', 'ar', 'tr'] as $lang) {
+            $location = $this->get('/whatsapp?lang='.$lang)->assertStatus(302)->headers->get('Location');
+            $this->assertStringStartsWith('https://wa.me/'.config('portfolio.whatsapp').'?text=', $location);
+            $text = rawurldecode(substr($location, strpos($location, '?text=') + 6));
+            $this->assertStringContainsString('AH Web Design', $text);
+            $this->assertStringNotContainsString('Haythem', $text);
+        }
+    }
+
+    public function test_whatsapp_number_is_the_turkish_business_line()
+    {
+        $this->assertStringStartsWith('90', config('portfolio.whatsapp'));
+    }
+
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));

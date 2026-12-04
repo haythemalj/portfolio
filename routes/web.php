@@ -40,10 +40,10 @@ Route::post('/chat', [ChatController::class, 'reply'])->middleware('throttle:20,
 // page HTML. ?lang= picks the language of the prefilled greeting.
 Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
     $greetings = [
-        'en' => 'Hi Haythem, I found your portfolio and would like to talk about a project.',
-        'fr' => 'Bonjour Haythem, j\'ai vu votre portfolio et j\'aimerais parler d\'un projet.',
-        'ar' => 'مرحبًا Haythem، اطّلعت على أعمالك وأودّ التحدث معك عن مشروع.',
-        'tr' => 'Merhaba Haythem, portfolyonuzu gördüm ve bir proje hakkında konuşmak istiyorum.',
+        'en' => 'Hi AH Web Design, I found your website and would like to talk about a project.',
+        'fr' => 'Bonjour AH Web Design, j\'ai vu votre site et j\'aimerais parler d\'un projet.',
+        'ar' => 'مرحبًا AH Web Design، اطّلعت على موقعكم وأودّ التحدث معكم عن مشروع.',
+        'tr' => 'Merhaba AH Web Design, web sitenizi gördüm ve bir proje hakkında konuşmak istiyorum.',
     ];
     $lang = array_key_exists($request->query('lang'), $greetings) ? $request->query('lang') : 'en';
     $text = $greetings[$lang];
