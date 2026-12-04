@@ -85,13 +85,13 @@
   </div>
 
   <div class="nav-bottom">
-    <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
+    <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" rel="noopener noreferrer" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
       <i class="fab fa-linkedin-in"></i><span class="nav-social-label">LinkedIn</span>
     </a>
-    <a href="https://github.com/haythemalj" target="_blank" class="nav-social" title="GitHub" aria-label="GitHub">
+    <a href="https://github.com/haythemalj" target="_blank" rel="noopener noreferrer" class="nav-social" title="GitHub" aria-label="GitHub">
       <i class="fab fa-github"></i><span class="nav-social-label">GitHub</span>
     </a>
-    <a href="/whatsapp" target="_blank" rel="noopener nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
       <i class="fab fa-whatsapp"></i><span class="nav-social-label">WhatsApp</span>
     </a>
     <a href="/CV_Haythem_Aljane.pdf" download class="nav-social" style="color:var(--red)" aria-label="Download CV">
@@ -201,27 +201,27 @@
   <h2 class="section-title">My <span>Certificates</span></h2>
   <p class="cert-intro">Verified certificates and professional training documents. Each credential appears once with its supporting document, issuer, and date where available.</p>
   <div class="cert-gallery reveal">
-    <a class="cert-gallery-card" href="/images/certificates/english-b2.jpeg" target="_blank" rel="noopener">
+    <a class="cert-gallery-card" href="/images/certificates/english-b2.jpeg" target="_blank" rel="noopener noreferrer">
       <img loading="lazy" decoding="async" width="700" height="986" src="/images/certificates/english-b2.webp" alt="General English B2 certificate"><div class="cert-gallery-body"><div class="cert-gallery-title">General English – Intermediate (CEFR B2)</div><span class="cert-gallery-link">Imperial English UK · 2025 · View</span></div>
     </a>
-    <a class="cert-gallery-card" href="/images/certificates/ux-ui.jpeg" target="_blank" rel="noopener">
+    <a class="cert-gallery-card" href="/images/certificates/ux-ui.jpeg" target="_blank" rel="noopener noreferrer">
       <img loading="lazy" decoding="async" width="700" height="986" src="/images/certificates/ux-ui.webp" alt="UI/UX Design certificate"><div class="cert-gallery-body"><div class="cert-gallery-title">UI/UX Design Professional Training</div><span class="cert-gallery-link">Media Training · 2026 · View</span></div>
     </a>
-    <a class="cert-gallery-card" href="/images/certificates/wordpress.jpeg" target="_blank" rel="noopener">
+    <a class="cert-gallery-card" href="/images/certificates/wordpress.jpeg" target="_blank" rel="noopener noreferrer">
       <img loading="lazy" decoding="async" width="700" height="986" src="/images/certificates/wordpress.webp" alt="WordPress certificate"><div class="cert-gallery-body"><div class="cert-gallery-title">WordPress Professional Training</div><span class="cert-gallery-link">Media Training · 2026 · View</span></div>
     </a>
-    <a class="cert-gallery-card document" href="/images/certificates/artificial-intelligence.pdf" target="_blank" rel="noopener">
+    <a class="cert-gallery-card document" href="/images/certificates/artificial-intelligence.pdf" target="_blank" rel="noopener noreferrer">
       <div class="cert-gallery-body"><div class="cert-gallery-title">Artificial Intelligence</div><span class="cert-gallery-link">Media Training · Open PDF</span></div>
     </a>
-    <a class="cert-gallery-card document" href="/images/certificates/computer-networks-simulation.pdf" target="_blank" rel="noopener">
+    <a class="cert-gallery-card document" href="/images/certificates/computer-networks-simulation.pdf" target="_blank" rel="noopener noreferrer">
       <div class="cert-gallery-body"><div class="cert-gallery-title">Computer Networks & Simulation</div><span class="cert-gallery-link">Media Training · Open PDF</span></div>
     </a>
-    <a class="cert-gallery-card document" href="/images/certificates/web-development-hawdaoui.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">Web Development</div><span class="cert-gallery-link">Hawdaoui Academy · Open PDF</span></div></a>
-    <a class="cert-gallery-card document" href="/images/certificates/ux-ui-training.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">UX/UI Design Training</div><span class="cert-gallery-link">Marwen Salah · Open PDF</span></div></a>
-    <a class="cert-gallery-card document" href="/images/certificates/arduino-training.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">Arduino Training & Workshop</div><span class="cert-gallery-link">GNR ISIMM · Open PDF</span></div></a>
-    <a class="cert-gallery-card document" href="/images/certificates/stm32-training.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">STM32 Training</div><span class="cert-gallery-link">GNR ISIMM · Open PDF</span></div></a>
-    <a class="cert-gallery-card document" href="/images/certificates/emotional-intelligence.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">Emotional Intelligence</div><span class="cert-gallery-link">Salah Chrait · Open PDF</span></div></a>
-    <a class="cert-gallery-card document" href="/images/certificates/aiesec-membership.pdf" target="_blank" rel="noopener"><div class="cert-gallery-body"><div class="cert-gallery-title">AIESEC Membership</div><span class="cert-gallery-link">AIESEC in Monastir · 2024–2025 · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/web-development-hawdaoui.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">Web Development</div><span class="cert-gallery-link">Hawdaoui Academy · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/ux-ui-training.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">UX/UI Design Training</div><span class="cert-gallery-link">Marwen Salah · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/arduino-training.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">Arduino Training & Workshop</div><span class="cert-gallery-link">GNR ISIMM · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/stm32-training.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">STM32 Training</div><span class="cert-gallery-link">GNR ISIMM · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/emotional-intelligence.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">Emotional Intelligence</div><span class="cert-gallery-link">Salah Chrait · Open PDF</span></div></a>
+    <a class="cert-gallery-card document" href="/images/certificates/aiesec-membership.pdf" target="_blank" rel="noopener noreferrer"><div class="cert-gallery-body"><div class="cert-gallery-title">AIESEC Membership</div><span class="cert-gallery-link">AIESEC in Monastir · 2024–2025 · Open PDF</span></div></a>
   </div>
 </section>
 

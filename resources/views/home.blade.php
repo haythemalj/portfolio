@@ -118,13 +118,13 @@
   </div>
 
   <div class="nav-bottom">
-    <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
+    <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" rel="noopener noreferrer" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
       <i class="fab fa-linkedin-in"></i><span class="nav-social-label">LinkedIn</span>
     </a>
-    <a href="https://github.com/haythemalj" target="_blank" class="nav-social" title="GitHub" aria-label="GitHub">
+    <a href="https://github.com/haythemalj" target="_blank" rel="noopener noreferrer" class="nav-social" title="GitHub" aria-label="GitHub">
       <i class="fab fa-github"></i><span class="nav-social-label">GitHub</span>
     </a>
-    <a href="/whatsapp" target="_blank" rel="noopener nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+    <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
       <i class="fab fa-whatsapp"></i><span class="nav-social-label">WhatsApp</span>
     </a>
     <a href="/cv" class="nav-social" style="color:var(--red)" aria-label="My CV">
@@ -260,22 +260,22 @@
         <p>You can also book me on a freelance platform with payment protection.</p>
         <div class="hire-links">
           @foreach($hireLinks as $i => $link)
-            <a href="{{ $link['url'] }}" class="hire-link {{ $i === 0 ? 'primary' : '' }}" target="_blank" rel="noopener"><i class="{{ $link['icon'] }}"></i>{{ $i === 0 ? 'Hire me on ' : '' }}{{ $link['label'] }}</a>
+            <a href="{{ $link['url'] }}" class="hire-link {{ $i === 0 ? 'primary' : '' }}" target="_blank" rel="noopener noreferrer"><i class="{{ $link['icon'] }}"></i>{{ $i === 0 ? 'Hire me on ' : '' }}{{ $link['label'] }}</a>
           @endforeach
         </div>
       </div>
       @endif
-      <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
+      <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · Europe, USA &amp; worldwide</div></div></div>
       <div class="contact-socials">
-        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://github.com/haythemalj" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        <a href="/whatsapp" class="social-link" target="_blank" rel="noopener nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+        <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
         @foreach($hireLinks as $link)
-        <a href="{{ $link['url'] }}" class="social-link" target="_blank" rel="noopener" title="{{ $link['label'] }}"><i class="{{ $link['icon'] }}"></i></a>
+        <a href="{{ $link['url'] }}" class="social-link" target="_blank" rel="noopener noreferrer" title="{{ $link['label'] }}"><i class="{{ $link['icon'] }}"></i></a>
         @endforeach
       </div>
     </div>
@@ -462,8 +462,8 @@ document.querySelectorAll('.project-card[data-modal]').forEach(card => {
     tech.innerHTML = (card.dataset.tech || '').split(',').filter(Boolean).map(t => `<span>${t.trim()}</span>`).join('');
     const links = document.getElementById('modalLinks');
     links.innerHTML = '';
-    if (card.dataset.url) links.innerHTML += `<a href="${card.dataset.url}" target="_blank" class="btn btn-primary">View Live</a>`;
-    if (card.dataset.github) links.innerHTML += `<a href="${card.dataset.github}" target="_blank" class="btn btn-outline">GitHub</a>`;
+    if (card.dataset.url) links.innerHTML += `<a href="${card.dataset.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Live</a>`;
+    if (card.dataset.github) links.innerHTML += `<a href="${card.dataset.github}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>`;
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
   });

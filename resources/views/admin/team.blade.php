@@ -17,7 +17,7 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <input type="text" readonly value="{{ $inv['link'] }}" id="inviteLink" style="flex:1;min-width:220px;padding:10px 12px;background:#0f0f0f;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font:inherit;font-size:.85rem" onclick="this.select()">
       <button class="btn btn-primary" type="button" data-copy-target="inviteLink"><i class="fa-regular fa-copy"></i> Copy link</button>
-      <a class="btn btn-ghost" href="https://wa.me/?text={{ rawurlencode($shareText) }}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</a>
+      <a class="btn btn-ghost" href="https://wa.me/?text={{ rawurlencode($shareText) }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</a>
       <a class="btn btn-ghost" href="mailto:{{ $inv['email'] }}?subject={{ rawurlencode('Your access to my portfolio dashboard') }}&body={{ rawurlencode($shareText) }}"><i class="fa-solid fa-envelope"></i> Send by email</a>
     </div>
   </div>

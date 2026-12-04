@@ -60,6 +60,17 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('https://www.instagram.com/ah_web_design/', $home);
     }
 
+    public function test_new_tab_links_use_noopener()
+    {
+        foreach (['/', '/cv', '/fr', '/ar', '/tr', '/case-studies'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match_all('/<a\b[^>]*target=["\']_blank["\'][^>]*>/i', $html, $links);
+            foreach ($links[0] as $link) {
+                $this->assertMatchesRegularExpression('/rel=["\'][^"\']*noopener[^"\']*noreferrer|rel=["\'][^"\']*noreferrer[^"\']*noopener/i', $link, "$url: $link");
+            }
+        }
+    }
+
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));
