@@ -4,7 +4,7 @@
     $labels = ['ai' => 'AI / Tech', 'design' => 'Design', 'web' => 'Web Dev', 'wordpress' => 'WordPress'];
     $techStr = is_array($project->technologies) ? implode(',', $project->technologies) : '';
 @endphp
-<div class="project-card reveal" data-cat="{{ $category }}"
+<div class="project-card" data-cat="{{ $category }}"
      data-modal="1"
      data-title="{{ $project->title }}"
      data-desc="{{ $project->description }}"

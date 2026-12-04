@@ -93,6 +93,36 @@ class SitePagesTest extends TestCase
         }
     }
 
+    public function test_projects_scroll_sideways_in_one_row()
+    {
+        $user = \App\Models\User::factory()->create();
+        foreach (['First project', 'Second project'] as $title) {
+            \App\Models\Project::create(['user_id' => $user->id, 'title' => $title, 'description' => 'Demo', 'active' => true]);
+        }
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('id="projectsRow"', $html);
+        $this->assertSame(2, substr_count($html, 'class="project-card"'));
+        $this->assertStringContainsString('aria-label="Next projects"', $html);
+        $this->assertStringContainsString('aria-label="Previous projects"', $html);
+    }
+
+    public function test_how_it_works_and_why_swipe_on_phones()
+    {
+        $html = $this->get('/')->getContent();
+        $this->assertSame(2, substr_count($html, 'reveal-stagger phone-swipe'));
+        foreach (['fr', 'ar', 'tr'] as $locale) {
+            // Projects and How it works become phone swipe rows; services stay a grid.
+            $this->assertSame(2, substr_count($this->get('/'.$locale)->getContent(), 'class="grid row-phone"'), $locale);
+        }
+    }
+
+    public function test_animations_respect_reduced_motion()
+    {
+        foreach (['/', '/cv', '/fr', '/case-studies'] as $path) {
+            $this->assertStringContainsString('prefers-reduced-motion', $this->get($path)->getContent(), $path);
+        }
+    }
+
     public function test_quote_button_keeps_its_label_after_an_error()
     {
         $html = $this->get('/')->getContent();

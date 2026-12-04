@@ -168,7 +168,7 @@
 <section class="services" id="services">
   <div class="section-label">What I Build</div>
   <h2 class="section-title">Websites for <span>your business</span></h2>
-  <div class="services-grid reveal">
+  <div class="services-grid reveal-stagger">
     <div class="service-card"><i class="fas fa-briefcase"></i><h3>Business website</h3><p>A professional site of up to five pages that tells people what you do and makes it easy to contact you.</p></div>
     <div class="service-card"><i class="fas fa-store"></i><h3>Online shop</h3><p>Sell online with payments, shipping and stock tracking, on WooCommerce or a custom Laravel store.</p></div>
     <div class="service-card"><i class="fas fa-rocket"></i><h3>Landing page</h3><p>One focused page for a product, an offer or a campaign, ready in about five days.</p></div>
@@ -199,20 +199,31 @@
     <button class="filter-btn" data-filter="design">Design</button>
     <button class="filter-btn" data-filter="ai">AI / Tech</button>
   </div>
-  <div class="projects-grid">
-    @forelse($projects as $project)
-      @include('partials.project-card', ['project' => $project])
-    @empty
-      <p style="grid-column:1/-1;color:var(--muted);text-align:center;padding:40px">No projects yet.</p>
-    @endforelse
+  @if($projects->isEmpty())
+    <p style="color:var(--muted);text-align:center;padding:40px">No projects yet.</p>
+  @else
+  <div class="proj-row-bar">
+    <span class="proj-row-count" id="projCount" aria-live="polite"></span>
+    <div class="proj-row-track" aria-hidden="true"><span class="proj-row-thumb" id="projThumb"></span></div>
+    <button type="button" class="row-arrow" id="projPrev" aria-label="Previous projects" aria-controls="projectsRow"><i class="fas fa-arrow-left"></i></button>
+    <button type="button" class="row-arrow" id="projNext" aria-label="Next projects" aria-controls="projectsRow"><i class="fas fa-arrow-right"></i></button>
   </div>
+  <div class="proj-row-wrap at-start" id="projRowWrap">
+    <div class="projects-row" id="projectsRow" tabindex="0" role="region" aria-label="Projects, scroll sideways to see more">
+      @foreach($projects as $project)
+        @include('partials.project-card', ['project' => $project])
+      @endforeach
+    </div>
+  </div>
+  @endif
 </section>
 
 <!-- ===== HOW IT WORKS ===== -->
 <section class="services process" id="process">
   <div class="section-label">How It Works</div>
   <h2 class="section-title">From idea to <span>launch</span></h2>
-  <div class="services-grid reveal">
+  <p class="swipe-hint" aria-hidden="true">Swipe <i class="fas fa-arrow-right"></i></p>
+  <div class="services-grid reveal-stagger phone-swipe">
     <div class="service-card"><span class="step-num">1</span><h3>Tell me what you need</h3><p>Send a message or a WhatsApp. I reply within a day with questions and a fixed price.</p></div>
     <div class="service-card"><span class="step-num">2</span><h3>I design it</h3><p>You see the design before anything is built, so there are no surprises.</p></div>
     <div class="service-card"><span class="step-num">3</span><h3>You review</h3><p>Two rounds of changes are included. I build the site and you try it on your own phone.</p></div>
@@ -224,7 +235,8 @@
 <section class="services why" id="why">
   <div class="section-label">Why Work With Me</div>
   <h2 class="section-title">Simple, fast, <span>personal</span></h2>
-  <div class="services-grid reveal">
+  <p class="swipe-hint" aria-hidden="true">Swipe <i class="fas fa-arrow-right"></i></p>
+  <div class="services-grid reveal-stagger phone-swipe">
     <div class="service-card"><i class="fas fa-bolt"></i><h3>Fast delivery</h3><p>Landing pages in about five days, full business sites in about two weeks.</p></div>
     <div class="service-card"><i class="fas fa-mobile-screen"></i><h3>Mobile-first</h3><p>Most of your customers will find you on a phone, so every page is designed for phones first.</p></div>
     <div class="service-card"><i class="fas fa-pen-to-square"></i><h3>Easy to edit</h3><p>You can update text, photos and prices yourself, and I show you how.</p></div>
@@ -315,8 +327,91 @@ document.querySelectorAll('.filter-btn').forEach(btn=>{
     btn.classList.add('active');
     const f=btn.dataset.filter;
     document.querySelectorAll('.project-card').forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f));
+    const row=document.getElementById('projectsRow');
+    if(row){row.scrollLeft=0;row.dispatchEvent(new Event('scroll'));}
   });
 });
+
+// PROJECTS ROW: arrows, counter, progress line, and drag-to-scroll with a mouse.
+// Touch swipe, trackpads, shift+wheel and arrow keys use the browser's own scrolling.
+(function(){
+  const row=document.getElementById('projectsRow');
+  if(!row)return;
+  const wrap=document.getElementById('projRowWrap');
+  const prev=document.getElementById('projPrev'),next=document.getElementById('projNext');
+  const count=document.getElementById('projCount'),thumb=document.getElementById('projThumb');
+  const smooth=window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  const gap=()=>parseFloat(getComputedStyle(row).columnGap)||0;
+  const cards=()=>[...row.querySelectorAll('.project-card:not(.hidden)')];
+  const step=()=>{const c=cards()[0];return c?c.getBoundingClientRect().width+gap():row.clientWidth};
+  function update(){
+    const list=cards(),n=list.length,max=row.scrollWidth-row.clientWidth,x=Math.abs(row.scrollLeft);
+    const atStart=x<4,atEnd=x>=max-4;
+    wrap.classList.toggle('at-start',atStart);wrap.classList.toggle('at-end',atEnd);
+    prev.disabled=atStart;next.disabled=atEnd;
+    const w=step(),vis=Math.max(1,Math.floor((row.clientWidth+gap()+8)/w));
+    let first=Math.min(n,Math.round(x/w)+1),last=Math.min(n,first+vis-1);
+    if(atEnd){last=n;first=Math.max(1,n-vis+1);}
+    count.textContent=n?(first===last?first+' / '+n:first+'–'+last+' / '+n):'';
+    thumb.style.width=(row.scrollWidth?Math.min(100,row.clientWidth/row.scrollWidth*100):100)+'%';
+    thumb.style.insetInlineStart=(row.scrollWidth?x/row.scrollWidth*100:0)+'%';
+  }
+  // Aim from where the row is heading, so quick repeated clicks add up instead of being lost.
+  let target=null,settle=0;
+  function page(dir){
+    const w=step(),vis=Math.max(1,Math.floor((row.clientWidth+gap()+8)/w));
+    const max=row.scrollWidth-row.clientWidth;
+    const from=target===null?row.scrollLeft:target;
+    target=Math.max(0,Math.min(max,Math.round((from+dir*w*Math.max(1,vis-1))/w)*w));
+    row.scrollTo({left:target,behavior:smooth});
+  }
+  row.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(()=>{target=null},180)},{passive:true});
+  prev.addEventListener('click',()=>page(-1));
+  next.addEventListener('click',()=>page(1));
+  let raf=0;
+  row.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)},{passive:true});
+  addEventListener('resize',update);
+  // Mouse drag. A drag of more than 6px does not open the card or follow a link.
+  let down=null,dragged=false;
+  row.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    down={x:e.clientX,left:row.scrollLeft};dragged=false;
+  });
+  addEventListener('pointermove',e=>{
+    if(!down)return;
+    const dx=e.clientX-down.x;
+    if(!dragged&&Math.abs(dx)>6){dragged=true;row.classList.add('dragging');}
+    if(dragged){row.scrollLeft=down.left-dx;e.preventDefault();}
+  });
+  addEventListener('pointerup',()=>{
+    if(!down)return;
+    down=null;
+    if(!dragged)return;
+    row.classList.remove('dragging');
+    // Snap to the nearest card after a drag.
+    const w=step();row.scrollTo({left:Math.round(row.scrollLeft/w)*w,behavior:smooth});
+    // Swallow only the click that ends this drag (it fires in the same task as pointerup).
+    const eat=ev=>{ev.preventDefault();ev.stopPropagation();};
+    row.addEventListener('click',eat,true);
+    setTimeout(()=>{row.removeEventListener('click',eat,true);dragged=false},0);
+  });
+  row.addEventListener('dragstart',e=>e.preventDefault());
+  // Entrance: the cards in view slide in one after another, once. This uses the Web
+  // Animations API, not classes: a class change on a card while the row scrolls makes
+  // Chrome re-snap and stops the arrow buttons mid-scroll.
+  if(row.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(es=>{
+      if(!es.some(x=>x.isIntersecting))return;
+      io.disconnect();
+      const box=row.getBoundingClientRect();
+      cards().filter(c=>c.getBoundingClientRect().left<box.right).forEach((c,i)=>c.animate(
+        [{opacity:0,transform:'translateY(32px)'},{opacity:1,transform:'none'}],
+        {duration:650,delay:i*110,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+    },{threshold:.12});
+    io.observe(row);
+  }
+  update();
+})();
 
 // CONTACT FORM
 document.getElementById('contactForm').addEventListener('submit', async function(e) {
