@@ -269,9 +269,9 @@
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · Europe, USA &amp; worldwide</div></div></div>
       <div class="contact-socials">
-        <a href="https://www.facebook.com/haythem.aljane" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank"><i class="fab fa-facebook-f"></i></a>
         <a href="https://github.com/haythemalj" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://www.instagram.com/haythem_alj" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank"><i class="fab fa-instagram"></i></a>
         <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
         @foreach($hireLinks as $link)

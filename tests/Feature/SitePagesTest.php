@@ -48,6 +48,18 @@ class SitePagesTest extends TestCase
         $this->assertStringStartsWith('90', config('portfolio.whatsapp'));
     }
 
+    public function test_social_links_point_to_the_business_accounts()
+    {
+        foreach (['/', '/cv', '/fr', '/ar', '/tr', '/case-studies'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringNotContainsString('facebook.com/haythem.aljane', $html, $url);
+            $this->assertStringNotContainsString('instagram.com/haythem_alj', $html, $url);
+        }
+        $home = $this->get('/')->getContent();
+        $this->assertStringContainsString('https://www.facebook.com/ahwebdesign.studio', $home);
+        $this->assertStringContainsString('https://www.instagram.com/ah_web_design/', $home);
+    }
+
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));
