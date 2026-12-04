@@ -35,10 +35,10 @@
         @if($project->url || $project->github_url)
             <div class="project-links">
                 @if($project->url)
-                    <a href="{{ $project->url }}" target="_blank" rel="noopener" class="project-link" onclick="event.stopPropagation()">View Live <i class="fas fa-arrow-right"></i></a>
+                    <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">View Live <i class="fas fa-arrow-right"></i></a>
                 @endif
                 @if($project->github_url)
-                    <a href="{{ $project->github_url }}" target="_blank" rel="noopener" class="project-link" onclick="event.stopPropagation()">GitHub <i class="fab fa-github"></i></a>
+                    <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">GitHub <i class="fab fa-github"></i></a>
                 @endif
             </div>
         @else

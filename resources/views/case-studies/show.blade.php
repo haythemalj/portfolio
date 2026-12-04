@@ -58,7 +58,7 @@
     </div>
     <div class="shot"><img src="{{ $study['image'] }}" alt="{{ $study['title'] }} screenshot" width="1200" height="750" decoding="async" fetchpriority="high"></div>
     <div class="btns">
-      <a class="btn btn-primary" href="{{ $study['demo'] }}" target="_blank" rel="noopener">Open the live demo ↗</a>
+      <a class="btn btn-primary" href="{{ $study['demo'] }}" target="_blank" rel="noopener noreferrer">Open the live demo ↗</a>
       <a class="btn btn-ghost" href="/#contact">Work with me</a>
     </div>
   </section>
@@ -85,7 +85,7 @@
     <div class="cs-gallery">
       @foreach($study['gallery'] as $shot)
         <figure class="{{ !empty($shot['wide']) ? 'wide' : '' }}{{ !empty($shot['tall']) ? 'tall' : '' }}">
-          <a href="{{ $shot['src'] }}" target="_blank" rel="noopener"><img src="{{ $shot['src'] }}" alt="{{ $shot['alt'] }}" loading="lazy" decoding="async" width="{{ $shot['w'] }}" height="{{ $shot['h'] }}"></a>
+          <a href="{{ $shot['src'] }}" target="_blank" rel="noopener noreferrer"><img src="{{ $shot['src'] }}" alt="{{ $shot['alt'] }}" loading="lazy" decoding="async" width="{{ $shot['w'] }}" height="{{ $shot['h'] }}"></a>
           <figcaption><b>{{ $shot['title'] }}</b>{{ $shot['caption'] }}</figcaption>
         </figure>
       @endforeach

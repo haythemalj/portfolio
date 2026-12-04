@@ -187,7 +187,7 @@ a{color:inherit;text-decoration:none}
         <div class="grow"><div class="me-name ellipsis">{{ $me->name }}</div><div class="me-role">{{ \App\Models\User::ROLES[$me->effectiveRole()] }}</div></div>
       </div>
       <div class="me-links">
-        <a href="{{ route('landing') }}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Site</a>
+        <a href="{{ route('landing') }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Site</a>
         <form action="{{ route('logout') }}" method="POST" style="flex:1;display:flex">@csrf<button type="submit"><i class="fa-solid fa-right-from-bracket"></i> Log out</button></form>
       </div>
     </div>

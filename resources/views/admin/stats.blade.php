@@ -44,7 +44,7 @@
         <thead><tr><th>Page</th><th style="text-align:right">Views</th><th style="text-align:right">Visitors</th></tr></thead>
         <tbody>
           @foreach($topPages as $p)
-            <tr><td class="ellipsis" style="max-width:260px"><a href="{{ url($p['path']) }}" target="_blank" rel="noopener">{{ $p['path'] }}</a></td><td style="text-align:right">{{ $p['views'] }}</td><td style="text-align:right" class="muted">{{ $p['visitors'] }}</td></tr>
+            <tr><td class="ellipsis" style="max-width:260px"><a href="{{ url($p['path']) }}" target="_blank" rel="noopener noreferrer">{{ $p['path'] }}</a></td><td style="text-align:right">{{ $p['views'] }}</td><td style="text-align:right" class="muted">{{ $p['visitors'] }}</td></tr>
           @endforeach
         </tbody>
       </table>
@@ -93,9 +93,9 @@
     </div>
     <p class="small muted" style="margin:12px 0">Your position in Google results and search impressions are only available in Google's own tools:</p>
     <div class="head-actions">
-      <a class="btn btn-ghost btn-sm" href="https://search.google.com/search-console" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Search Console</a>
-      <a class="btn btn-ghost btn-sm" href="https://www.bing.com/webmasters" target="_blank" rel="noopener"><i class="fa-brands fa-microsoft"></i> Bing Webmaster</a>
-      <a class="btn btn-ghost btn-sm" href="https://pagespeed.web.dev/analysis?url={{ urlencode(url('/')) }}" target="_blank" rel="noopener"><i class="fa-solid fa-gauge-high"></i> PageSpeed test</a>
+      <a class="btn btn-ghost btn-sm" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google"></i> Search Console</a>
+      <a class="btn btn-ghost btn-sm" href="https://www.bing.com/webmasters" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-microsoft"></i> Bing Webmaster</a>
+      <a class="btn btn-ghost btn-sm" href="https://pagespeed.web.dev/analysis?url={{ urlencode(url('/')) }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-gauge-high"></i> PageSpeed test</a>
     </div>
   </div>
 

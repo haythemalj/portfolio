@@ -64,6 +64,8 @@
         let links = document.querySelectorAll(".new_Window");
         links.forEach(function(link){
             link.setAttribute("target", "_blank");
+            // Keep any existing rel (e.g. nofollow) and add noopener noreferrer.
+            link.relList.add("noopener", "noreferrer");
         });
 
 

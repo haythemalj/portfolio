@@ -33,7 +33,7 @@
           @foreach($copy['features'] as $feature)<li>{{ $feature }}</li>@endforeach
         </ul>
         <a href="#contact" class="pr-btn" data-plan-subject="{{ $subject }}">{{ $pt['cta'] }}</a>
-        <a href="/whatsapp?lang={{ $pl }}&amp;plan={{ $key }}" class="pr-wa" target="_blank" rel="noopener nofollow">{!! $prWa !!} {{ $pt['whatsapp'] }}</a>
+        <a href="/whatsapp?lang={{ $pl }}&amp;plan={{ $key }}" class="pr-wa" target="_blank" rel="noopener noreferrer nofollow">{!! $prWa !!} {{ $pt['whatsapp'] }}</a>
       </article>
     @endforeach
   </div>

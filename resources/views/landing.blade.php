@@ -87,7 +87,7 @@
           <p>{{ $loc['summary'] }}</p>
           <div class="tags" dir="ltr">@foreach(array_slice($s['tools'], 0, 4) as $tool)<span>{{ $tool }}</span>@endforeach</div>
           <div class="card-links">
-            <a class="more" href="{{ $s['demo'] }}" target="_blank" rel="noopener">{{ $t['live_demo'] }}</a>
+            <a class="more" href="{{ $s['demo'] }}" target="_blank" rel="noopener noreferrer">{{ $t['live_demo'] }}</a>
             <a class="more" href="/case-studies/{{ $slug }}" hreflang="en">{{ $t['case_study'] }}</a>
           </div>
         </div>
@@ -130,7 +130,7 @@
       </form>
       @if(count($hireLinks))
         <p style="margin-top:22px;font-size:.92rem;color:var(--muted)">{{ $t['platforms'] }}
-          @foreach($hireLinks as $link)<a href="{{ $link['url'] }}" target="_blank" rel="noopener" style="color:#fff;margin-inline-start:8px">{{ $link['label'] }} ↗</a>@endforeach
+          @foreach($hireLinks as $link)<a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" style="color:#fff;margin-inline-start:8px">{{ $link['label'] }} ↗</a>@endforeach
         </p>
       @endif
     </div>

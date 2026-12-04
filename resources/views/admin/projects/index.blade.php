@@ -31,7 +31,7 @@
               <div style="width:64px;height:40px;border-radius:6px;overflow:hidden;background:#222;flex-shrink:0">@if($project->image)<img src="{{ $project->image }}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">@endif</div>
               <div style="min-width:0">
                 <div style="font-weight:600" class="ellipsis">{{ $project->title }}</div>
-                @if($project->url)<a href="{{ $project->url }}" target="_blank" rel="noopener" class="small muted ellipsis" style="display:block;max-width:320px">{{ $project->url }}</a>@endif
+                @if($project->url)<a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="small muted ellipsis" style="display:block;max-width:320px">{{ $project->url }}</a>@endif
               </div>
             </div>
           </td>
