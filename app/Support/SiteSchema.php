@@ -25,8 +25,8 @@ class SiteSchema
             'sameAs' => [
                 'https://github.com/haythemalj',
                 'https://www.linkedin.com/in/aljane-haythem-077713193/',
-                'https://www.instagram.com/haythem_alj',
-                'https://www.facebook.com/haythem.aljane',
+                'https://www.instagram.com/ah_web_design/',
+                'https://www.facebook.com/ahwebdesign.studio',
             ],
         ];
     }
