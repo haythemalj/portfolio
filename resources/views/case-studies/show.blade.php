@@ -1,6 +1,10 @@
 @php
   $siteUrl = rtrim(config('app.url'), '/');
   $url = $siteUrl.'/case-studies/'.$slug;
+  $brand = $study['brand'] ?? null;
+  $authorNode = $brand
+    ? ['@type' => 'Organization', 'name' => $brand, 'url' => $siteUrl.'/']
+    : ['@type' => 'Person', '@id' => $siteUrl.'/#person', 'name' => 'Haythem Aljane', 'url' => $siteUrl.'/'];
   $img = \Illuminate\Support\Str::endsWith($study['image'], '.svg') ? '/images/og-cover.jpg' : $study['image'];
   $schema = [
     '@context' => 'https://schema.org',
@@ -14,14 +18,14 @@
         'mainEntityOfPage' => $url,
         'image' => $siteUrl.$img,
         'inLanguage' => 'en',
-        'author' => ['@type' => 'Person', '@id' => $siteUrl.'/#person', 'name' => 'Haythem Aljane', 'url' => $siteUrl.'/'],
-        'publisher' => ['@id' => $siteUrl.'/#person'],
+        'author' => $authorNode,
+        'publisher' => $brand ? $authorNode : ['@id' => $siteUrl.'/#person'],
         'about' => [
           '@type' => 'CreativeWork',
           'name' => $study['title'],
           'url' => $siteUrl.$study['demo'],
           'keywords' => implode(', ', $study['tools']),
-          'creator' => ['@id' => $siteUrl.'/#person'],
+          'creator' => $brand ? $authorNode : ['@id' => $siteUrl.'/#person'],
         ],
       ],
       [
@@ -42,6 +46,7 @@
   'ogType' => 'article',
   'ogImage' => $study['image'],
   'schema' => $schema,
+  'brand' => $study['brand'] ?? null,
 ])
 
 @section('content')
@@ -126,8 +131,12 @@
 
   <div class="cta">
     <h2>Need something <span>similar?</span></h2>
+    @if(!empty($study['brand']))
+    <p>{{ $study['brand'] }} builds websites and online shops for small businesses. Tell us about your shop and get a fixed price.</p>
+    @else
     <p>I'm Haythem Aljane, a remote web UI/UX designer and e-commerce developer working with clients in Europe, the USA and worldwide.</p>
-    <div class="btns"><a class="btn btn-primary" href="/#contact">Contact me</a><a class="btn btn-ghost" href="/case-studies">All case studies</a></div>
+    @endif
+    <div class="btns"><a class="btn btn-primary" href="/#contact">{{ !empty($study['brand']) ? 'Contact us' : 'Contact me' }}</a><a class="btn btn-ghost" href="/case-studies">All case studies</a></div>
   </div>
 </div>
 @endsection

@@ -1,114 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nova Store Storefront | Demo by Haythem Aljane</title>
+<title>Nova Café · Boutique en ligne | Démo AH Web Design</title>
 <!-- SEO (data-ha-seo) -->
 <link rel="canonical" href="https://haythemdev.site/demos/react-store/">
-<meta name="author" content="Haythem Aljane">
+<meta name="author" content="AH Web Design">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Haythem Aljane">
-<meta property="og:title" content="Nova Store Storefront | Demo by Haythem Aljane">
-<meta property="og:description" content="Interactive storefront demo: product grid, filters, cart drawer and checkout summary, built with a component-style state/render loop.">
+<meta property="og:site_name" content="AH Web Design">
+<meta property="og:title" content="Nova Café · Boutique en ligne | Démo AH Web Design">
+<meta property="og:description" content="Démo de boutique en ligne pour un torréfacteur : photos produits, recherche, filtres, tri et panier, en français avec prix en euros.">
 <meta property="og:url" content="https://haythemdev.site/demos/react-store/">
 <meta property="og:image" content="https://haythemdev.site/images/projects/react-store.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Nova Store Storefront | Demo by Haythem Aljane">
-<meta name="twitter:description" content="Interactive storefront demo: product grid, filters, cart drawer and checkout summary, built with a component-style state/render loop.">
+<meta name="twitter:title" content="Nova Café · Boutique en ligne | Démo AH Web Design">
+<meta name="twitter:description" content="Démo de boutique en ligne pour un torréfacteur : photos produits, recherche, filtres, tri et panier, en français avec prix en euros.">
 <meta name="twitter:image" content="https://haythemdev.site/images/projects/react-store.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Nova Store Storefront", "description": "Interactive storefront demo: product grid, filters, cart drawer and checkout summary, built with a component-style state/render loop.", "url": "https://haythemdev.site/demos/react-store/", "image": "https://haythemdev.site/images/projects/react-store.png", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "JavaScript, HTML, CSS, localStorage"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Nova Café · Boutique en ligne (démo)", "inLanguage": "fr", "description": "Démo de boutique en ligne pour un torréfacteur : photos produits, recherche, filtres, tri et panier, en français avec prix en euros.", "url": "https://haythemdev.site/demos/react-store/", "image": "https://haythemdev.site/images/projects/react-store.png", "author": {"@type": "Organization", "name": "AH Web Design", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "boutique en ligne, e-commerce, JavaScript, HTML, CSS, localStorage"}</script>
 
-<meta name="description" content="Interactive storefront demo: product grid, filters, cart drawer and checkout summary, built with a component-style state/render loop.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Démo de boutique en ligne pour un torréfacteur : photos produits, recherche, filtres, tri et panier, en français avec prix en euros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
 <style>
-:root{--bg:#fafafa;--ink:#141414;--line:#e6e6e6;--acc:#5b3df5;--muted:#777}
+:root{--bg:#faf7f2;--card:#fff;--ink:#1c1917;--line:#e7e1d8;--acc:#c2410c;--acc-d:#9a3412;--muted:#595959;--gold:#b7791f}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}#boutique{scroll-margin-top:72px}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.demo-bar{background:#141414;color:#bbb;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.demo-bar a{color:#c9b8ff;text-decoration:none}
-nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:16px 5vw}
-.logo{font-weight:700;font-size:22px}.logo b{color:var(--acc)}
-.cartbtn{position:relative;border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font:500 14px 'DM Sans'}
-.cartbtn i{position:absolute;top:-8px;right:-8px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
-.hero{padding:50px 5vw 20px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
-h1{font-size:clamp(30px,4.5vw,52px);line-height:1.05}h1 span{color:var(--acc)}
-.hero p{color:var(--muted);margin-top:8px}
-.tools{padding:10px 5vw 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tools button{border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font:500 13px 'DM Sans'}
+img{display:block;max-width:100%}
+.demo-bar{background:var(--ink);color:#e7e1d8;font-size:13px;padding:8px 5vw;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo-bar a{color:#fdba74;text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 5vw}
+.logo{font:700 24px 'Fraunces',Georgia,serif;letter-spacing:-.01em}.logo b{color:var(--acc)}
+.logo small{font:500 12px 'DM Sans';color:var(--muted);margin-left:8px;letter-spacing:.08em;text-transform:uppercase}
+.cartbtn{position:relative;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font:600 14px 'DM Sans'}
+.cartbtn i{position:absolute;top:-8px;right:-8px;background:var(--acc);color:#fff;font-style:normal;font-size:12px;min-width:22px;height:22px;padding:0 4px;border-radius:999px;display:grid;place-items:center}
+.hero{padding:40px 5vw 48px;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+h1{font:700 clamp(34px,5vw,62px)/1.04 'Fraunces',Georgia,serif;letter-spacing:-.02em}h1 span{color:var(--acc)}
+.hero p{color:var(--muted);margin-top:16px;font-size:17px;max-width:30em}
+.cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:15px 30px;border-radius:999px;font:700 16px 'DM Sans';transition:background .2s}
+.btn:hover,.btn:focus-visible{background:var(--acc-d)}
+.perks{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--ink)}
+.perks span::before{content:'✓ ';color:var(--acc);font-weight:700}
+.hero-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1;max-height:72vh;width:100%;box-shadow:0 30px 60px rgba(28,25,23,.18)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-img figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.hero-img figcaption b{display:block;font-size:16px}
+.shop-head{padding:8px 5vw 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.shop-head h2{font:700 clamp(26px,3vw,34px) 'Fraunces',Georgia,serif}
+.shop-head p{color:var(--muted);font-size:14px}
+.tools{padding:16px 5vw 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;font:500 14px 'DM Sans'}
 .tools button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tools input,.tools select{padding:9px 14px;border-radius:999px;border:1px solid var(--line);font:14px 'DM Sans';background:#fff}
-.tools input{flex:1;min-width:160px}
-.grid{padding:0 5vw 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.p{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
-.p:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.08)}
-.img{aspect-ratio:1;display:grid;place-items:center;font-size:64px}
+.tools input,.tools select{padding:10px 14px;border-radius:999px;border:1px solid var(--line);font:14px 'DM Sans';background:#fff;color:var(--ink)}
+.tools input{flex:1;min-width:180px}
+.grid{padding:0 5vw 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(28,25,23,.1)}
+.ph{position:relative;aspect-ratio:1;background:#efe9e0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.p:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 .pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pb small{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
-.pb h3{font-size:16px;font-weight:600}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
-.price{font-weight:700}.price s{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
-.add{border:0;background:var(--acc);color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;font:600 13px 'DM Sans'}
-.add.done{background:#1cb56a}
-.stars{color:#f5a623;font-size:12px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.3s;z-index:30}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;transform:translateX(100%);transition:.35s;z-index:31;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.1)}
+.pb small{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:500}
+.pb h3{font-size:17px;font-weight:700;line-height:1.3}
+.pb .sub{color:var(--muted);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:6px}
+.price{font-weight:700;font-size:18px}.price s{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
+.add{border:0;background:var(--acc);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font:700 14px 'DM Sans';white-space:nowrap}
+.add:hover{background:var(--acc-d)}
+.add.done{background:#166534}
+.stars{color:var(--gold);font-size:14px;letter-spacing:1px}.stars em{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px;letter-spacing:0}
+.overlay{position:fixed;inset:0;background:rgba(28,25,23,.45);opacity:0;pointer-events:none;transition:.3s;z-index:30}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;transform:translateX(100%);transition:.35s;z-index:31;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.12)}
 .open .overlay{opacity:1;pointer-events:auto}.open .drawer{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
-.dh button{border:0;background:none;font-size:22px;cursor:pointer}
-.items{flex:1;overflow:auto;padding:10px 20px}
+.dh strong{font:700 20px 'Fraunces',Georgia,serif}
+.dh button{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+.items{flex:1;overflow:auto;padding:6px 20px}
 .it{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.it .img{width:60px;font-size:32px;background:#f3f1ff;border-radius:12px}
+.it img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none}
+.it .nm{font-weight:500;font-size:14px;line-height:1.3}
+.it .nm small{display:block;color:var(--muted);font-size:13px}
 .it .q{margin-left:auto;display:flex;align-items:center;gap:8px}
-.it .q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer}
+.it .q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
 .sum{padding:20px;border-top:1px solid var(--line);font-size:14px}
 .sum div{display:flex;justify-content:space-between;margin-bottom:6px}.sum .t{font-weight:700;font-size:18px;margin-top:8px}
-.co{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 15px 'DM Sans';cursor:pointer}
-.empty{text-align:center;color:var(--muted);padding:60px 0}
-.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#141414;color:#fff;padding:14px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:40;font-size:14px}
+.sum .note{color:var(--muted);font-size:13px}
+.co{width:100%;margin-top:14px;padding:15px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:700 15px 'DM Sans';cursor:pointer}
+.co:disabled{opacity:.5;cursor:not-allowed}
+.empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px;grid-column:1/-1}
+.toast{position:fixed;bottom:70px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:40;font-size:14px;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-footer{padding:24px 5vw;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer{padding:24px 5vw 70px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:var(--muted)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+body.cart-open [data-ha-seo]{display:none!important}
+@media (max-width:820px){
+ .hero{grid-template-columns:1fr;padding-top:24px;gap:26px}
+ .hero-img{aspect-ratio:4/3;border-radius:22px}
+ .hero p{font-size:16px}
+}
+@media (max-width:560px){
+ body{padding-bottom:48px}
+ .hero-img figcaption{bottom:auto;top:12px;left:12px}
+ body [data-ha-seo]{font-size:12px!important;padding:5px 10px!important;left:8px!important;bottom:8px!important;box-shadow:none!important}
+ nav{padding:12px 4vw}.logo small{display:none}
+ .hero,.shop-head,.tools,.grid{padding-left:4vw;padding-right:4vw}
+ .cats{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
+ .cats button{flex:none}
+ .tools input{min-width:0;flex:1 1 55%}.tools select{flex:1 1 40%}
+ .grid{grid-template-columns:1fr 1fr;gap:12px}
+ .pb{padding:10px 12px 12px}.pb h3{font-size:15px}.pb .sub{display:none}
+ .row{flex-direction:column;align-items:stretch}
+ .price{font-size:16px}
+ .add{width:100%;padding:10px}
+ .btn{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
-<div class="demo-bar"><span>Portfolio demo · Nova Store — concept storefront with a React-style state → render architecture (dependency-free build for this portfolio). No payments are processed; the cart is stored in your browser only.</span><a href="/#projects">← Back to portfolio</a></div>
+<div class="demo-bar"><span>Démo portfolio · Nova Café est une boutique fictive. Aucun paiement n'est traité ; le panier reste dans votre navigateur.</span><a href="/#projects">← Retour au portfolio</a></div>
 <div id="root"></div>
-<footer><span>Component state → render loop · localStorage · Responsive CSS Grid</span><span>Built by Haythem Aljane</span></footer>
+<footer><span>Nova Café · torréfacteur fictif · Démo réalisée par AH Web Design</span><span>Photos : <a href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash</a> (Nadia Valko, With Mahdy, Declan Cronin, Ashkan Forouzani, Zarak Khan, Devin Avery, Hrushi Chavhan, Paul Esch-Laurent, Brent Ninaber, Mediamodifier, Ante Samarzija)</span></footer>
 <script>
-const PRODUCTS=[{id:1,n:'Aurora Headphones',c:'audio',p:129,o:169,e:'🎧',r:5},{id:2,n:'Pulse Smartwatch',c:'wearables',p:199,e:'⌚',r:4},{id:3,n:'Drift Mechanical Keyboard',c:'desk',p:89,e:'⌨️',r:5},{id:4,n:'Orbit Wireless Mouse',c:'desk',p:39,o:49,e:'🖱️',r:4},{id:5,n:'Beam Portable Speaker',c:'audio',p:79,e:'🔊',r:4},{id:6,n:'Halo Fitness Band',c:'wearables',p:59,e:'📿',r:3},{id:7,n:'Lumen Desk Lamp',c:'desk',p:45,e:'💡',r:5},{id:8,n:'Echo Earbuds',c:'audio',p:69,o:89,e:'🎵',r:4},{id:9,n:'Nimbus Webcam 4K',c:'desk',p:109,e:'📷',r:4}];
-const CATS=['all','audio','wearables','desk'];
+const CATS=[['all','Tout'],['cafe','Cafés'],['prep','Préparation'],['equip','Équipement']];
+const PRODUCTS=[
+ {id:1,n:'Éthiopie Yirgacheffe',s:'Café en grains · 250 g · notes florales',c:'cafe',p:12.9,r:5,v:128,img:'ethiopie',alt:'Grains de café torréfiés dans un sachet blanc',tag:'Nouveau'},
+ {id:2,n:'Brésil Cerrado',s:'Café en grains · 1 kg · chocolat, noisette',c:'cafe',p:34.9,o:39.9,r:4,v:96,img:'bresil',alt:'Sachet de café en papier kraft sur une table blanche'},
+ {id:3,n:'Machine espresso Duo',s:'Double chaudière · buse vapeur',c:'equip',p:449,o:499,r:5,v:41,img:'espresso',alt:'Machine espresso blanche et moulin sur un plan de travail'},
+ {id:4,n:'Moulin manuel en bois',s:'Meules en acier · réglage fin',c:'equip',p:39,r:4,v:57,img:'moulin',alt:'Moulin à café manuel en bois avec des grains'},
+ {id:5,n:'Carafe Chemex 6 tasses',s:'Verre borosilicaté · col en bois',c:'prep',p:49,r:5,v:73,img:'chemex',alt:'Carafe en verre remplie de café filtre'},
+ {id:6,n:'Dripper céramique + 100 filtres',s:'Pour la méthode douce',c:'prep',p:24,r:4,v:64,img:'dripper',alt:'Filtre papier avec du café moulu vu du dessus'},
+ {id:7,n:'Cafetière à piston 1 L',s:'Verre et inox · 8 tasses',c:'prep',p:35,o:42,r:4,v:88,img:'piston',alt:'Cafetière à piston sur une table en bois'},
+ {id:8,n:'Bouilloire col de cygne',s:'Température réglable · 0,9 L',c:'equip',p:89,r:5,v:52,img:'bouilloire',alt:'Bouilloire noire à col de cygne'},
+ {id:9,n:'Cafetière italienne 6 tasses',s:'Aluminium · tous feux sauf induction',c:'prep',p:32,r:4,v:110,img:'italienne',alt:'Cafetière italienne en métal argenté'},
+ {id:10,n:'Tasse en grès 30 cl',s:'Faite main · passe au lave-vaisselle',c:'equip',p:14,r:5,v:69,img:'tasse',alt:'Tasse blanche en céramique sur une table blanche'}
+];
+const FREE=49,SHIP=4.9;
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' €';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let state={cart:(()=>{try{return JSON.parse(localStorage.getItem('nova-cart')||'[]')}catch(e){return[]}})(),open:false,cat:'all',q:'',sort:'pop',toast:'',added:null};
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const load=()=>{try{return JSON.parse(localStorage.getItem('nova-cafe-cart')||'[]').filter(i=>byId(i.id)&&i.qty>0)}catch(e){return[]}};
+let state={cart:load(),open:false,cat:'all',q:'',sort:'pop',toast:'',added:null};
 let toastT;
-function set(patch){Object.assign(state,patch);try{localStorage.setItem('nova-cart',JSON.stringify(state.cart))}catch(e){}render()}
-function toast(msg){clearTimeout(toastT);set({toast:msg});toastT=setTimeout(()=>set({toast:''}),1800)}
-function add(id){const p=PRODUCTS.find(x=>x.id===id);const f=state.cart.find(i=>i.id===id);const cart=f?state.cart.map(i=>i.id===id?{...i,qty:i.qty+1}:i):[...state.cart,{...p,qty:1}];set({cart,added:id});setTimeout(()=>set({added:null}),900);toast(p.n+' added to cart')}
+function set(patch){Object.assign(state,patch);try{localStorage.setItem('nova-cafe-cart',JSON.stringify(state.cart.map(i=>({id:i.id,qty:i.qty}))))}catch(e){}render()}
+function toast(msg){clearTimeout(toastT);set({toast:msg});toastT=setTimeout(()=>set({toast:''}),2000)}
+function add(id){const p=byId(id);const f=state.cart.find(i=>i.id===id);const cart=f?state.cart.map(i=>i.id===id?{...i,qty:i.qty+1}:i):[...state.cart,{id,qty:1}];set({cart,added:id});setTimeout(()=>set({added:null}),900);toast(p.n+' ajouté au panier')}
 function chg(id,d){set({cart:state.cart.map(i=>i.id===id?{...i,qty:i.qty+d}:i).filter(i=>i.qty>0)})}
+const stars=r=>`<div class="stars" role="img" aria-label="Note : ${r} sur 5">${'★'.repeat(r)}${'☆'.repeat(5-r)}</div>`;
 const root=document.getElementById('root');
-function render(){
- const s=state;let list=PRODUCTS.filter(p=>(s.cat==='all'||p.c===s.cat)&&p.n.toLowerCase().includes(s.q.toLowerCase()));
- if(s.sort==='lo')list.sort((a,b)=>a.p-b.p);if(s.sort==='hi')list.sort((a,b)=>b.p-a.p);
- const count=s.cart.reduce((a,i)=>a+i.qty,0),sub=s.cart.reduce((a,i)=>a+i.qty*i.p,0),ship=sub>100||sub===0?0:7.9;
- const focus=document.activeElement&&document.activeElement.id==='q';const selStart=focus?document.activeElement.selectionStart:0;
- root.className=s.open?'open':'';
- root.innerHTML=`
-  <nav><div class="logo">nova<b>.</b></div><button class="cartbtn" data-a="open">Cart${count?`<i>${count}</i>`:''}</button></nav>
-  <div class="hero"><div><h1>Tech that <span>feels good</span> to own.</h1><p>Curated audio, wearables and desk gear. Free shipping over $100.</p></div></div>
-  <div class="tools">${CATS.map(c=>`<button class="${s.cat===c?'on':''}" data-a="cat" data-v="${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}<input id="q" placeholder="Search products…" value="${esc(s.q)}"><select id="sort"><option value="pop"${s.sort==='pop'?' selected':''}>Most popular</option><option value="lo"${s.sort==='lo'?' selected':''}>Price: low to high</option><option value="hi"${s.sort==='hi'?' selected':''}>Price: high to low</option></select></div>
-  <div class="grid">${list.length?list.map(p=>`<div class="p"><div class="img" style="background:${['#f3f1ff','#fff4e8','#e9f8f1'][p.id%3]}">${p.e}</div><div class="pb"><small>${p.c}</small><h3>${esc(p.n)}</h3><div class="stars">${'★'.repeat(p.r)}${'☆'.repeat(5-p.r)}</div><div class="row"><span class="price">$${p.p}${p.o?`<s>$${p.o}</s>`:''}</span><button class="add${s.added===p.id?' done':''}" data-a="add" data-v="${p.id}">${s.added===p.id?'Added ✓':'Add'}</button></div></div></div>`).join(''):'<p class="empty">No products match your search.</p>'}</div>
+root.innerHTML=`
+  <nav><div class="logo">nova<b>.</b><small>Café &amp; torréfaction</small></div><button class="cartbtn" id="cartbtn" data-a="open"></button></nav>
+  <header class="hero">
+   <div>
+    <span class="eyebrow">Torréfié cette semaine</span>
+    <h1>Un café de spécialité, <span>frais</span> chaque matin.</h1>
+    <p>Grains torréfiés par petits lots, matériel de préparation choisi pour la maison. Livraison offerte dès ${eur(FREE)}.</p>
+    <div class="cta"><a class="btn" href="#boutique">Acheter</a></div>
+    <div class="perks"><span>Expédié sous 48 h</span><span>Torréfaction artisanale</span><span>Retours 30 jours</span></div>
+   </div>
+   <figure class="hero-img"><img src="img/hero.jpg" width="1000" height="1100" alt="Tasse de café posée sur des grains torréfiés" fetchpriority="high"><figcaption><b>Éthiopie Yirgacheffe</b>Notre café du moment · ${eur(12.9)}</figcaption></figure>
+  </header>
+  <section id="boutique" aria-labelledby="shop-title">
+   <div class="shop-head"><h2 id="shop-title">La boutique</h2><p id="n" aria-live="polite"></p></div>
+   <div class="tools"><div class="cats" id="cats" role="group" aria-label="Catégories"></div><input id="q" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher un produit"><select id="sort" aria-label="Trier les produits"><option value="pop">Les plus vendus</option><option value="lo">Prix croissant</option><option value="hi">Prix décroissant</option></select></div>
+   <div class="grid" id="grid"></div>
+  </section>
   <div class="overlay" data-a="close"></div>
-  <aside class="drawer"><div class="dh"><strong>Your cart (${count})</strong><button data-a="close">×</button></div>
-   <div class="items">${s.cart.length?s.cart.map(i=>`<div class="it"><div class="img">${i.e}</div><div><div>${esc(i.n)}</div><small style="color:#777">$${i.p}</small></div><div class="q"><button data-a="dec" data-v="${i.id}">−</button>${i.qty}<button data-a="inc" data-v="${i.id}">+</button></div></div>`).join(''):'<p class="empty">Your cart is empty.</p>'}</div>
-   <div class="sum"><div><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div><span>Shipping</span><span>${ship?'$'+ship.toFixed(2):'Free'}</span></div><div class="t"><span>Total</span><span>$${(sub+ship).toFixed(2)}</span></div><button class="co" data-a="checkout" ${s.cart.length?'':'disabled'}>Checkout</button></div></aside>
-  <div class="toast${s.toast?' on':''}">${esc(s.toast)}</div>`;
- if(focus){const q=document.getElementById('q');q.focus();q.setSelectionRange(selStart,selStart)}
+  <aside class="drawer" id="drawer" aria-label="Panier"><div class="dh"><strong id="dt"></strong><button data-a="close" aria-label="Fermer le panier">×</button></div>
+   <div class="items" id="items"></div>
+   <div class="sum" id="sum"></div></aside>
+  <div class="toast" id="toast" role="status"></div>`;
+const $=id=>document.getElementById(id);
+function render(){
+ const s=state,q=norm(s.q.trim());
+ let list=PRODUCTS.filter(p=>(s.cat==='all'||p.c===s.cat)&&(!q||norm(p.n+' '+p.s).includes(q)));
+ if(s.sort==='lo')list.sort((a,b)=>a.p-b.p);else if(s.sort==='hi')list.sort((a,b)=>b.p-a.p);else list.sort((a,b)=>b.v-a.v);
+ const lines=s.cart.map(i=>({...byId(i.id),qty:i.qty}));
+ const count=lines.reduce((a,i)=>a+i.qty,0),sub=lines.reduce((a,i)=>a+i.qty*i.p,0),ship=sub>=FREE||sub===0?0:SHIP;
+ root.className=s.open?'open':'';document.body.classList.toggle('cart-open',s.open);
+ $('drawer').toggleAttribute('inert',!s.open);$('drawer').setAttribute('aria-hidden',String(!s.open));
+ $('cartbtn').innerHTML='Panier'+(count?`<i>${count}</i>`:'');
+ $('cartbtn').setAttribute('aria-label',`Ouvrir le panier, ${count} article${count>1?'s':''}`);
+ $('n').textContent=`${list.length} produit${list.length>1?'s':''}`;
+ $('cats').innerHTML=CATS.map(([k,l])=>`<button class="${s.cat===k?'on':''}" data-a="cat" data-v="${k}" aria-pressed="${s.cat===k}">${l}</button>`).join('');
+ $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><div class="ph"><img src="img/${p.img}.jpg" width="640" height="640" loading="lazy" alt="${esc(p.alt)}">${p.o?'<span class="tag">Promo</span>':(p.tag?`<span class="tag">${p.tag}</span>`:'')}</div><div class="pb"><small>${CATS.find(c=>c[0]===p.c)[1]}</small><h3>${esc(p.n)}</h3><span class="sub">${esc(p.s)}</span>${stars(p.r)}<div class="row"><span class="price">${eur(p.p)}${p.o?`<s>${eur(p.o)}</s>`:''}</span><button class="add${s.added===p.id?' done':''}" data-a="add" data-v="${p.id}" aria-label="Ajouter ${esc(p.n)} au panier">${s.added===p.id?'Ajouté ✓':'Ajouter'}</button></div></div></article>`).join(''):'<p class="empty">Aucun produit ne correspond à votre recherche.</p>';
+ $('dt').textContent=`Votre panier (${count})`;
+ $('items').innerHTML=lines.length?lines.map(i=>`<div class="it"><img src="img/${i.img}.jpg" width="64" height="64" alt=""><div class="nm">${esc(i.n)}<small>${eur(i.p)}</small></div><div class="q"><button data-a="dec" data-v="${i.id}" aria-label="Retirer un ${esc(i.n)}">−</button>${i.qty}<button data-a="inc" data-v="${i.id}" aria-label="Ajouter un ${esc(i.n)}">+</button></div></div>`).join(''):'<p class="empty">Votre panier est vide.</p>';
+ $('sum').innerHTML=`<div><span>Sous-total</span><span>${eur(sub)}</span></div><div><span>Livraison</span><span>${sub===0?'—':(ship?eur(ship):'Offerte')}</span></div>${sub>0&&sub<FREE?`<div class="note">Plus que ${eur(+(FREE-sub).toFixed(2))} pour la livraison offerte.</div>`:''}<div class="t"><span>Total</span><span>${eur(+(sub+ship).toFixed(2))}</span></div><button class="co" data-a="checkout" ${lines.length?'':'disabled aria-disabled="true"'}>Commander</button>`;
+ $('toast').className='toast'+(s.toast?' on':'');$('toast').textContent=s.toast;
 }
-root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v;({open:()=>set({open:true}),close:()=>set({open:false}),cat:()=>set({cat:v}),add:()=>add(+v),inc:()=>chg(+v,1),dec:()=>chg(+v,-1),checkout:()=>toast('Demo only — checkout is not connected to a payment provider.')})[b.dataset.a]()});
-root.addEventListener('input',e=>{if(e.target.id==='q')set({q:e.target.value});if(e.target.id==='sort')set({sort:e.target.value})});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v;({open:()=>set({open:true}),close:()=>set({open:false}),cat:()=>set({cat:v}),add:()=>add(+v),inc:()=>chg(+v,1),dec:()=>chg(+v,-1),checkout:()=>state.cart.length&&toast('Démo : la commande n’est reliée à aucun moyen de paiement.')})[b.dataset.a]()});
+$('q').addEventListener('input',e=>set({q:e.target.value}));
+$('sort').addEventListener('change',e=>set({sort:e.target.value}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.open)set({open:false})});
 render();
 </script>
 
-<a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
+<a data-ha-seo href="https://haythemdev.site/#projects" title="Plus de réalisations AH Web Design" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Démo · AH Web Design ↗</a>
 </body>
 </html>

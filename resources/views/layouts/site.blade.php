@@ -20,7 +20,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="Haythem Aljane">
+<meta name="author" content="{{ $brand ?? 'Haythem Aljane' }}">
 <link rel="canonical" href="{{ $canonical }}">
 @foreach(($alternates ?? []) as $hreflang => $href)
 <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">
@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#080808">
 <meta property="og:type" content="{{ $ogType ?? 'website' }}">
 <meta property="og:locale" content="{{ $ogLocale ?? 'en_US' }}">
-<meta property="og:site_name" content="Haythem Aljane">
+<meta property="og:site_name" content="{{ $brand ?? 'Haythem Aljane' }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">

@@ -117,9 +117,9 @@ class ProjectSeeder extends Seeder
                 'order' => 11,
             ],
             [
-                'title' => 'Nova Store Storefront (Demo)',
-                'description' => 'Interactive storefront concept with product filters, search, sorting, a cart drawer, and an order summary.',
-                'details' => 'A front-end commerce demo built around a component-style state and render loop in vanilla JavaScript, with the cart saved in the browser using localStorage. No payments or real orders are processed; this is a concept project.',
+                'title' => 'Nova Café Online Shop (Demo)',
+                'description' => 'Demo online shop for a fictional coffee roaster: real product photos, search, filters, sorting and a cart, in French with euro prices.',
+                'details' => 'A front-end shop demo in plain JavaScript, with the cart saved in the browser using localStorage. Nova Café is a fictional shop: there are no real customers, orders or payments. Product photos come from Unsplash.',
                 'image' => '/images/projects/react-store.png',
                 'url' => '/demos/react-store/',
                 'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/react-store',
