@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700{{ $rtl ? '&family=Cairo:wght@400;600;700;800' : '' }}&display=swap" rel="stylesheet">
 <style>
-:root{--red:#e50000;--red-dark:#b30000;--black:#080808;--card:#141414;--border:rgba(229,0,0,.2);--text:#d8d8d8;--muted:#8a8a8a;--white:#fff}
+:root{--red:#e50000;--red-dark:#b30000;--black:#080808;--card:#141414;--border:rgba(229,0,0,.2);--text:#d8d8d8;--muted:#a3a3a3;--white:#fff}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Outfit',sans-serif;background:radial-gradient(circle at top,rgba(229,0,0,.08),transparent 30%),var(--black);color:var(--text);line-height:1.65;font-size:17px}
@@ -170,6 +170,10 @@ footer a:hover{color:#fff}
       <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/case-studies">{{ $ui['cases'] }}</a>
       @foreach(['en' => 'English', 'fr' => 'Français', 'ar' => 'العربية', 'tr' => 'Türkçe'] as $code => $name)
         @if($code !== $lang)<a href="{{ $code === 'en' ? '/' : '/'.$code }}" hreflang="{{ $code }}" lang="{{ $code }}">{{ $name }}</a>@endif
+      @endforeach
+      {{-- Freelance platforms live here, away from the contact form. --}}
+      @foreach(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url'])) as $link)
+        <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>
       @endforeach
     </nav>
   </div>

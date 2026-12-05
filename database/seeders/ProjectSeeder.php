@@ -203,7 +203,7 @@ class ProjectSeeder extends Seeder
             [
                 'title' => 'Sushi by Skhiri',
                 'description' => 'One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations.',
-                'details' => 'A responsive single-page site customised for the Sushi by Skhiri brand, starting from a tutorial layout: logo and identity, dish content, gallery images, and ScrollReveal animations. Built with HTML, CSS, and vanilla JavaScript.',
+                'details' => 'A responsive single-page site customised for the Sushi by Skhiri brand: logo and identity, dish content, gallery images, and ScrollReveal animations. Built with HTML, CSS, and vanilla JavaScript.',
                 'image' => '/images/projects/sushi-skhiri.webp',
                 'url' => '/demos/sushi-by-skhiri/',
                 'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/sushi-by-skhiri',

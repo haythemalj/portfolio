@@ -1,9 +1,10 @@
 <!-- ===== CHATBOT ===== -->
 <style>
-.chatbot-toggle{position:fixed;left:24px;bottom:24px;z-index:900;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;font-size:1.35rem;box-shadow:0 12px 30px rgba(229,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
+/* Stacked above the WhatsApp button on the right, so it never sits on page text. */
+.chatbot-toggle{position:fixed;right:16px;bottom:124px;z-index:900;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;background:var(--red);color:#fff;font-size:1.35rem;box-shadow:0 12px 30px rgba(229,0,0,.35);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease}
 .chatbot-toggle:hover{transform:translateY(-2px);background:var(--red-dark)}
 .chatbot-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.chatbot-panel{position:fixed;left:24px;bottom:96px;z-index:900;width:370px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 130px);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.chatbot-panel{position:fixed;right:16px;bottom:184px;z-index:900;width:370px;max-width:calc(100vw - 32px);height:520px;max-height:calc(100vh - 130px);background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
 .chatbot-panel.open{opacity:1;transform:none;pointer-events:auto}
 .chatbot-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--card2)}
 .chatbot-head img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
@@ -29,7 +30,7 @@
 .chatbot-send{background:var(--red);border:none;color:#fff;border-radius:10px;width:42px;cursor:pointer;font-size:.95rem}
 .chatbot-send:disabled{opacity:.5;cursor:not-allowed}
 /* Bottom-left keeps clear of the WhatsApp button and language switcher on the right. Below 768px the site nav sits at the bottom (70px), so lift the chat above it. */
-@media (max-width:768px){.chatbot-toggle{left:16px;bottom:86px;width:52px;height:52px}.chatbot-panel{right:16px;left:16px;width:auto;bottom:148px;height:calc(100vh - 230px);max-height:none}}
+@media (max-width:768px){.chatbot-toggle{right:12px;bottom:118px;width:46px;height:46px;font-size:1.15rem;transition:opacity .25s ease,transform .25s ease}.chat-at-top .chatbot-toggle:not([aria-expanded="true"]){opacity:0;pointer-events:none;transform:scale(.8)}.chatbot-panel{right:16px;left:16px;width:auto;bottom:176px;height:calc(100vh - 250px);max-height:none}}
 @media (prefers-reduced-motion:reduce){.chatbot-panel,.chatbot-toggle{transition:none}.chatbot-typing span{animation:none}}
 </style>
 
@@ -66,6 +67,10 @@
   const panel = document.getElementById('chatbotPanel');
   const closeBtn = document.getElementById('chatbotClose');
   const log = document.getElementById('chatbotLog');
+  // Phones: keep the bubble off the first screen (hero prices and stats), show it once the visitor scrolls.
+  const atTop = () => document.body.classList.toggle('chat-at-top', scrollY < 320);
+  atTop();
+  addEventListener('scroll', atTop, { passive: true });
   const form = document.getElementById('chatbotForm');
   const input = document.getElementById('chatbotInput');
   const send = document.getElementById('chatbotSend');

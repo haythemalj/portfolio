@@ -40,16 +40,28 @@ Route::post('/chat', [ChatController::class, 'reply'])->middleware('throttle:20,
 // page HTML. ?lang= picks the language of the prefilled greeting.
 Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
     $greetings = [
-        'en' => 'Hi AH Web Design, I found your website and would like to talk about a project.',
-        'fr' => 'Bonjour AH Web Design, j\'ai vu votre site et j\'aimerais parler d\'un projet.',
-        'ar' => 'مرحبًا AH Web Design، اطّلعت على موقعكم وأودّ التحدث معكم عن مشروع.',
-        'tr' => 'Merhaba AH Web Design, web sitenizi gördüm ve bir proje hakkında konuşmak istiyorum.',
+        'en' => 'Hi Haythem, I saw your website and would like to talk about a project.',
+        'fr' => 'Bonjour Haythem, j\'ai vu votre site et j\'aimerais parler d\'un projet.',
+        'ar' => 'مرحبًا هيثم، رأيت موقعك وأودّ التحدث معك عن مشروع.',
+        'tr' => 'Merhaba Haythem, web sitenizi gördüm ve bir proje hakkında konuşmak istiyorum.',
+    ];
+    // From a client-work card ("I want a site like this"): names the project.
+    $likeProject = [
+        'en' => 'I would like a site like ":name".',
+        'fr' => 'Je voudrais un site comme « :name ».',
+        'ar' => 'أريد موقعًا مثل «:name».',
+        'tr' => '":name" gibi bir site istiyorum.',
     ];
     $lang = array_key_exists($request->query('lang'), $greetings) ? $request->query('lang') : 'en';
     $text = $greetings[$lang];
     // From a price card: mention the package, e.g. "I am interested in the "Online shop" package."
     if ($plan = \App\Support\Pricing::packageName($request->query('plan'), $lang)) {
         $text .= ' '.str_replace(':name', $plan, \App\Support\Pricing::text($lang)['wa_interest']);
+    }
+    // Only known project keys from config/client_work.php, never free text from the URL.
+    $project = $request->query('project');
+    if (is_string($project) && ($cw = config('client_work.'.$project)) && is_array($cw) && isset($cw['title'])) {
+        $text .= ' '.str_replace(':name', $cw['title'], $likeProject[$lang]);
     }
     try {
         \App\Http\Middleware\TrackPageView::record($request, 'whatsapp', array_key_exists($request->query('lang'), $greetings) ? $request->query('lang') : 'en');

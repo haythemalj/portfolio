@@ -32,15 +32,120 @@ class SitePagesTest extends TestCase
         $this->get('/about')->assertRedirect('/cv');
     }
 
-    public function test_whatsapp_opens_the_business_chat_with_a_brand_greeting()
+    private function whatsappText(string $query): string
     {
+        $location = $this->get('/whatsapp?'.$query)->assertStatus(302)->headers->get('Location');
+        $this->assertStringStartsWith('https://wa.me/'.config('portfolio.whatsapp').'?text=', $location);
+        return rawurldecode(substr($location, strpos($location, '?text=') + 6));
+    }
+
+    public function test_whatsapp_greets_haythem_in_each_language()
+    {
+        $this->assertStringStartsWith('Bonjour Haythem, j\'ai vu votre site', $this->whatsappText('lang=fr'));
+        $this->assertStringStartsWith('Hi Haythem, I saw your website', $this->whatsappText('lang=en'));
+        $this->assertStringStartsWith('Merhaba Haythem', $this->whatsappText('lang=tr'));
+        $this->assertStringStartsWith('مرحبًا هيثم', $this->whatsappText('lang=ar'));
         foreach (['en', 'fr', 'ar', 'tr'] as $lang) {
-            $location = $this->get('/whatsapp?lang='.$lang)->assertStatus(302)->headers->get('Location');
-            $this->assertStringStartsWith('https://wa.me/'.config('portfolio.whatsapp').'?text=', $location);
-            $text = rawurldecode(substr($location, strpos($location, '?text=') + 6));
-            $this->assertStringContainsString('AH Web Design', $text);
-            $this->assertStringNotContainsString('Haythem', $text);
+            $this->assertStringNotContainsString('AH Web Design', $this->whatsappText('lang='.$lang));
         }
+    }
+
+    public function test_whatsapp_names_a_client_project_only_from_the_known_list()
+    {
+        $this->assertStringContainsString('Je voudrais un site comme « Sushi by Skhiri ».', $this->whatsappText('lang=fr&project=sushi-by-skhiri'));
+        $this->assertSame($this->whatsappText('lang=fr'), $this->whatsappText('lang=fr&project=anything%20else'));
+    }
+
+    public function test_client_work_comes_first_with_a_whatsapp_button()
+    {
+        foreach (['/fr' => 'Je veux un site comme celui-ci', '/' => 'I want a site like this'] as $url => $cta) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $client = strpos($html, 'id="clientWork"');
+            $this->assertNotFalse($client, $url);
+            foreach (['Sushi by Skhiri', 'Darna Guest House', 'MBS Recruitment &amp; HR'] as $name) {
+                $this->assertStringContainsString($name, $html, $url);
+            }
+            $this->assertStringContainsString($cta, $html, $url);
+            $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $html, $url);
+            $this->assertStringNotContainsString('tutorial layout', $html, $url);
+        }
+        $fr = $this->get('/fr')->getContent();
+        $this->assertStringContainsString('Maison d&#039;hôte', $fr);
+        $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="clientWork"'));
+    }
+
+    public function test_client_projects_leave_the_other_work_row()
+    {
+        $user = \App\Models\User::factory()->create();
+        foreach (['Sushi by Skhiri', 'Some game'] as $title) {
+            \App\Models\Project::create(['user_id' => $user->id, 'title' => $title, 'description' => 'Demo', 'github_url' => 'https://github.com/x', 'active' => true]);
+        }
+        $html = $this->get('/')->getContent();
+        $this->assertSame(1, substr_count($html, 'class="project-card"'));
+        $this->assertStringContainsString('data-title="Some game"', $html);
+    }
+
+    public function test_hero_shows_prices_portrait_and_one_main_action()
+    {
+        $fr = $this->get('/fr')->getContent();
+        $this->assertStringContainsString('Site vitrine dès 590', $fr);
+        $this->assertStringContainsString('Landing page dès 290', $fr);
+        $this->assertStringContainsString('En ligne en 5 à 15 jours', $fr);
+        $this->assertStringContainsString('src="/images/profile.jpg"', $fr);
+        $this->assertStringContainsString('je réponds moi-même sous 24 h', $fr);
+        $this->assertStringContainsString('du monde entier, en français et en anglais', $fr);
+        $this->assertStringContainsString('Écrire sur WhatsApp', $fr);
+        $this->assertStringNotContainsString('CV (EN)', $fr);
+        $this->assertStringNotContainsString('Création de sites pour petites entreprises</span>', $fr);
+        $en = $this->get('/')->getContent();
+        $this->assertStringContainsString('Business website from €590', $en);
+        $this->assertStringContainsString('Live in 5–15 days', $en);
+        $this->assertStringContainsString('Message me on WhatsApp', $en);
+    }
+
+    public function test_pricing_has_one_button_per_plan_and_no_popular_badge()
+    {
+        foreach (['/', '/fr', '/ar', '/tr'] as $url) {
+            $html = $this->get($url)->getContent();
+            $this->assertSame(3, substr_count($html, 'class="pr-btn"'), $url);
+            $this->assertStringNotContainsString('pr-badge', $html, $url);
+            foreach (['Most popular', 'Le plus choisi', 'الأكثر طلبًا', 'En çok tercih edilen'] as $badge) {
+                $this->assertStringNotContainsString($badge, $html, $url);
+            }
+        }
+    }
+
+    public function test_contact_form_takes_an_optional_subject_and_phone()
+    {
+        $this->postJson('/contact', ['name' => 'Ana', 'email' => 'ana@example.com', 'phone' => '+33 6 12 34 56 78', 'message' => 'Un site pour mon salon'])
+            ->assertOk();
+        $saved = \App\Models\ContactMessage::latest('id')->first();
+        $this->assertSame('Website enquiry', $saved->subject);
+        $this->assertStringContainsString('Phone / WhatsApp: +33 6 12 34 56 78', $saved->message);
+        $this->postJson('/contact', ['name' => 'Ana', 'email' => 'ana@example.com', 'phone' => '<script>', 'message' => 'x'])
+            ->assertStatus(422);
+        $fr = $this->get('/fr')->getContent();
+        $this->assertStringContainsString('Réponse sous 24 h, devis gratuit, sans engagement.', $fr);
+        $this->assertStringContainsString('<span>Téléphone ou WhatsApp (facultatif)</span>', $fr);
+        $this->assertDoesNotMatchRegularExpression('/name="subject"[^>]*required/', $fr);
+        $this->assertDoesNotMatchRegularExpression('/name="subject"[^>]*required/', $this->get('/')->getContent());
+    }
+
+    public function test_freelance_platforms_sit_in_the_footer()
+    {
+        foreach (['/', '/fr'] as $url) {
+            $html = $this->get($url)->getContent();
+            $upwork = strpos($html, 'upwork.com');
+            $this->assertNotFalse($upwork, $url);
+            $this->assertGreaterThan(strpos($html, '<footer'), $upwork, $url);
+        }
+    }
+
+    public function test_muted_text_is_readable()
+    {
+        // #a3a3a3 on the #080808 background is about 7.9:1 (WCAG AA needs 4.5:1).
+        $this->assertStringContainsString('--muted:#a3a3a3', $this->get('/')->getContent());
+        $this->assertStringContainsString('--muted:#a3a3a3', $this->get('/fr')->getContent());
     }
 
     public function test_whatsapp_number_is_the_turkish_business_line()
@@ -111,7 +216,12 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('id="process"', $html);
         $this->assertSame(4, substr_count($html, 'class="card step"'));
         $this->assertStringNotContainsString('href="/CV_Haythem_Aljane.pdf"', $html);
-        $this->assertStringContainsString('href="/cv"', $html);
+        if ($locale === 'fr') {
+            // The French page is for business owners: no CV link.
+            $this->assertStringNotContainsString('href="/cv"', $html);
+        } else {
+            $this->assertStringContainsString('href="/cv"', $html);
+        }
         if ($locale === 'ar') {
             $this->assertStringContainsString('dir="rtl"', $html);
         }
