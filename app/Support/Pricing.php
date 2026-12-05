@@ -53,6 +53,28 @@ class Pricing
         return ['@type' => 'OfferCatalog', 'name' => $t['title'][0].' '.$t['title'][1], 'itemListElement' => $offers];
     }
 
+    /**
+     * Hero proof line, from the live prices: e.g. ["Site vitrine dès 590 €",
+     * "Landing page dès 290 €", "En ligne en 5 à 15 jours"].
+     * $item uses :name and :price, $days uses :min and :max.
+     */
+    public static function proof(string $lang, string $item, string $days, array $keys = ['business', 'landing']): array
+    {
+        $packages = config('pricing.packages', []);
+        $t = self::text($lang);
+        $parts = [];
+        foreach ($keys as $key) {
+            if (isset($packages[$key], $t['packages'][$key]['name'])) {
+                $parts[] = str_replace([':name', ':price'], [$t['packages'][$key]['name'], self::money($packages[$key]['price'], $lang)], $item);
+            }
+        }
+        $allDays = array_filter(array_column($packages, 'days'));
+        if ($allDays) {
+            $parts[] = str_replace([':min', ':max'], [min($allDays), max($allDays)], $days);
+        }
+        return $parts;
+    }
+
     /** Package name for a WhatsApp greeting, or null when the key is unknown. */
     public static function packageName(?string $key, string $lang): ?string
     {

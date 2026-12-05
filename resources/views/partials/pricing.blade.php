@@ -20,10 +20,8 @@
       @php
         $copy = $pt['packages'][$key];
         $price = \App\Support\Pricing::money($p['price'], $pl);
-        $subject = str_replace(':name', $copy['name'].' ('.$pt['from'].' '.$price.')', $pt['subject']);
       @endphp
       <article class="pr-card{{ !empty($p['featured']) ? ' pr-featured' : '' }}">
-        @if(!empty($p['featured']))<span class="pr-badge">{{ $pt['popular'] }}</span>@endif
         <span class="pr-icon">{!! $prSvg($prIcons[$p['icon']] ?? $prIcons['briefcase']) !!}</span>
         <h3 class="pr-name">{{ $copy['name'] }}</h3>
         <p class="pr-desc">{{ $copy['desc'] }}</p>
@@ -32,8 +30,8 @@
         <ul class="pr-list">
           @foreach($copy['features'] as $feature)<li>{{ $feature }}</li>@endforeach
         </ul>
-        <a href="#contact" class="pr-btn" data-plan-subject="{{ $subject }}">{{ $pt['cta'] }}</a>
-        <a href="/whatsapp?lang={{ $pl }}&amp;plan={{ $key }}" class="pr-wa" target="_blank" rel="noopener noreferrer nofollow">{!! $prWa !!} {{ $pt['whatsapp'] }}</a>
+        {{-- One action per plan: WhatsApp, with the package named in the message. --}}
+        <a href="/whatsapp?lang={{ $pl }}&amp;plan={{ $key }}" class="pr-btn" target="_blank" rel="noopener noreferrer nofollow">{!! $prWa !!} {{ $pt['whatsapp'] }}</a>
       </article>
     @endforeach
   </div>
@@ -62,11 +60,9 @@
 .pr-card:hover{border-color:rgba(229,0,0,.45);transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.35),0 8px 30px rgba(229,0,0,.12)}
 .pr-featured{border-color:var(--pr-red);box-shadow:0 18px 50px rgba(229,0,0,.16)}
 .pr-featured:hover{box-shadow:0 24px 60px rgba(229,0,0,.26)}
-.pr-badge{position:absolute;top:-12px;inset-inline-start:26px;background:var(--pr-red);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;animation:prBadge 2.8s ease-in-out infinite}
-@keyframes prBadge{0%,100%{box-shadow:0 0 0 0 rgba(229,0,0,.45)}50%{box-shadow:0 0 0 7px rgba(229,0,0,0)}}
 .pr-icon svg{transition:transform .3s ease}
 .pr-card:hover .pr-icon svg{transform:scale(1.12) rotate(-4deg)}
-@media(prefers-reduced-motion:reduce){.pr-badge{animation:none}.pr-card,.pr-card:hover,.pr-icon svg{transition:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.pr-card,.pr-card:hover,.pr-icon svg{transition:none;transform:none}}
 .pr-icon{display:block;color:var(--pr-red);margin-bottom:14px;line-height:0}
 .pr-name{color:#fff;font-size:1.2rem;margin:0 0 6px}
 .pr-desc{color:var(--pr-muted);font-size:.88rem;line-height:1.6;margin:0 0 18px;min-height:2.8em}
@@ -78,12 +74,8 @@
 .pr-list{list-style:none;padding:0;margin:0 0 24px;flex:1}
 .pr-list li{position:relative;padding-inline-start:24px;margin-bottom:9px;color:#d6d6d6;font-size:.88rem;line-height:1.5}
 .pr-list li::before{content:"\2713";position:absolute;inset-inline-start:0;top:0;color:var(--pr-red);font-weight:700}
-.pr-btn{display:block;text-align:center;padding:13px 18px;border-radius:12px;background:var(--pr-red);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none;transition:background .2s,transform .2s}
-.pr-btn:hover{background:#b30000;transform:translateY(-2px)}
-.pr-card:not(.pr-featured) .pr-btn{background:transparent;border:1px solid rgba(255,255,255,.2)}
-.pr-card:not(.pr-featured) .pr-btn:hover{border-color:var(--pr-red);background:rgba(229,0,0,.12)}
-.pr-wa{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;color:#25d366;font-size:.84rem;font-weight:600;text-decoration:none}
-.pr-wa:hover{text-decoration:underline}
+.pr-btn{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;padding:13px 18px;border-radius:12px;background:#25d366;color:#08130c;font-weight:700;font-size:.9rem;text-decoration:none;transition:background .2s,transform .2s}
+.pr-btn:hover{background:#1ebe5b;transform:translateY(-2px)}
 .pr-extras{margin-top:28px;padding:22px 26px;background:var(--pr-card);border:1px solid rgba(255,255,255,.07);border-radius:16px}
 .pr-extras-title{color:#fff;font-size:1rem;margin:0 0 12px}
 .pr-extra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
@@ -95,18 +87,4 @@
 @media(max-width:980px){.pr-grid{grid-template-columns:minmax(0,1fr);max-width:480px}.pr-desc{min-height:0}}
 @media(max-width:560px){.pr-card{padding:26px 20px}.pr-extra{flex-direction:column;align-items:flex-start;gap:6px}.pr-extra-price{text-align:start}}
 </style>
-<script>
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest && e.target.closest('[data-plan-subject]');
-  if (!btn) return;
-  var form = document.querySelector('#contact form') || document.querySelector('form input[name="subject"]') && document.querySelector('form input[name="subject"]').form;
-  if (!form) return;
-  var subject = form.querySelector('input[name="subject"]');
-  if (subject) subject.value = btn.getAttribute('data-plan-subject');
-  setTimeout(function () {
-    var first = form.querySelector('input[name="name"]');
-    if (first && !first.value) { first.focus({ preventScroll: true }); }
-  }, 700);
-});
-</script>
 @endonce

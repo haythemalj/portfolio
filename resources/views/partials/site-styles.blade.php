@@ -1,6 +1,6 @@
 <style>
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-:root{--red:#e50000;--red-dark:#b30000;--black:#080808;--dark:#111;--card:#161616;--card2:#1c1c1c;--border:rgba(229,0,0,0.18);--text:#ddd;--muted:#666;--white:#fff;--nav-w:80px;--nav-w-exp:260px}
+:root{--red:#e50000;--red-dark:#b30000;--black:#080808;--dark:#111;--card:#161616;--card2:#1c1c1c;--border:rgba(229,0,0,0.18);--text:#ddd;--muted:#a3a3a3;--white:#fff;--nav-w:80px;--nav-w-exp:260px}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 img,svg{max-width:100%;display:block}
@@ -240,7 +240,10 @@ section{padding:100px 70px;position:relative}
 .portfolio-main>section>.stats-grid,
 .portfolio-main>section>.certs-grid,
 .portfolio-main>section>.leadership-grid,
-.portfolio-main>section>.contact-grid{max-width:1180px;margin-left:auto;margin-right:auto}
+.portfolio-main>section>.contact-grid,
+.portfolio-main>section>.cw-grid,
+.portfolio-main>section>.other-work-title,
+.portfolio-main>section>.case-links{max-width:1180px;margin-left:auto;margin-right:auto}
 .portfolio-main>section>.section-title{margin-bottom:60px}
 .section-label{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .section-label::before{content:'';width:30px;height:1px;background:var(--red)}
@@ -524,6 +527,17 @@ h2.section-title.inview::after{transform:scaleX(1)}
   .swipe-hint{display:flex}
 }
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* Conversion: price proof line in the hero, WhatsApp as the main action, form note. */
+.hero-proof{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;animation:fadeUp .7s .18s ease both}
+.hero-proof span{border:1px solid rgba(229,0,0,.45);background:rgba(229,0,0,.08);color:#fff;border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.hero-desc{margin-bottom:32px}
+.btn-wa{background:#25d366;color:#08130c;box-shadow:0 14px 26px rgba(37,211,102,.18)}
+.btn-wa:hover{background:#1ebe5b;transform:translateY(-2px)}
+.other-work-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:var(--white);font-weight:400;margin:46px 0 10px}
+.send-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.form-note{color:#e6e6e6;font-size:.88rem;margin:0}
+@media(max-width:768px){.hero-proof{justify-content:center}.send-row .btn{flex:1 1 auto;justify-content:center}}
+@media(max-width:560px){.hero-btns{flex-direction:column}.hero-btns .btn{width:100%;justify-content:center}.hero-stats{padding:0 40px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}

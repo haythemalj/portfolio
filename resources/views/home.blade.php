@@ -143,10 +143,12 @@
       <div class="hero-tag"><span class="hero-dot"></span>Web design for small businesses</div>
       <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Websites for small businesses</span></h1>
       <div class="hero-typed-wrap"><span>Websites for small businesses</span></div>
-      <p class="hero-desc">I design and build websites and online shops that bring you customers: clear, fast on phones, and easy for you to update. Fixed prices, delivered in days, and you talk directly to the person building it.</p>
+      {{-- Proof line: prices and delivery times from config/pricing.php. --}}
+      <p class="hero-proof">@foreach(\App\Support\Pricing::proof('en', ':name from :price', 'Live in :min–:max days') as $part)<span>{{ $part }}</span>@endforeach</p>
+      <p class="hero-desc">Clear websites and online shops, fast on phones and easy to update, at a fixed price. I work remotely with businesses worldwide, in English and French, and reply myself within 24 h.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i>Get a quote</a>
-        <a href="#projects" class="btn btn-outline"><i class="fas fa-layer-group"></i>See my work</a>
+        <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow"><i class="fab fa-whatsapp"></i>Message me on WhatsApp</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i>Get a quote</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><h3>5–15</h3><p>Days to launch</p></div>
@@ -189,6 +191,13 @@
 <section class="projects" id="projects">
   <div class="section-label">Recent Work</div>
   <h2 class="section-title">Recent <span>work</span></h2>
+  @include('partials.client-work', ['cwLang' => 'en'])
+  @php
+    // Client sites are shown above; the row below holds everything else.
+    $clientTitles = array_column(config('client_work', []), 'project');
+    $otherProjects = $projects->reject(fn ($p) => in_array($p->title, $clientTitles, true));
+  @endphp
+  <h3 class="other-work-title">Other work</h3>
   <p class="case-links">Case studies:
     @foreach(config('case_studies') as $csSlug => $cs)<a href="/case-studies/{{ $csSlug }}">{{ \Illuminate\Support\Str::before($cs['title'], ':') }}</a>@endforeach
     <a href="/case-studies" class="all">All case studies →</a>
@@ -199,7 +208,7 @@
     <button class="filter-btn" data-filter="design">Design</button>
     <button class="filter-btn" data-filter="ai">AI / Tech</button>
   </div>
-  @if($projects->isEmpty())
+  @if($otherProjects->isEmpty())
     <p style="color:var(--muted);text-align:center;padding:40px">No projects yet.</p>
   @else
   <div class="proj-row-bar">
@@ -210,7 +219,7 @@
   </div>
   <div class="proj-row-wrap at-start" id="projRowWrap">
     <div class="projects-row" id="projectsRow" tabindex="0" role="region" aria-label="Projects, scroll sideways to see more">
-      @foreach($projects as $project)
+      @foreach($otherProjects as $project)
         @include('partials.project-card', ['project' => $project])
       @endforeach
     </div>
@@ -254,29 +263,15 @@
     <div class="reveal">
       <p class="contact-intro">Tell me what your business does and what you need. I reply within a day with a fixed price and a timeline. No obligation.</p>
       @php $hireLinks = array_values(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url']))); @endphp
-      @if(count($hireLinks))
-      <div class="hire" id="hire">
-        <div class="hire-head"><span class="dot"></span>Prefer to hire through a platform?</div>
-        <p>You can also book me on a freelance platform with payment protection.</p>
-        <div class="hire-links">
-          @foreach($hireLinks as $i => $link)
-            <a href="{{ $link['url'] }}" class="hire-link {{ $i === 0 ? 'primary' : '' }}" target="_blank" rel="noopener noreferrer"><i class="{{ $link['icon'] }}"></i>{{ $i === 0 ? 'Hire me on ' : '' }}{{ $link['label'] }}</a>
-          @endforeach
-        </div>
-      </div>
-      @endif
       <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
-      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · Europe, USA &amp; worldwide</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English and French</div></div></div>
       <div class="contact-socials">
         <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
         <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
         <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
         <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-        @foreach($hireLinks as $link)
-        <a href="{{ $link['url'] }}" class="social-link" target="_blank" rel="noopener noreferrer" title="{{ $link['label'] }}"><i class="{{ $link['icon'] }}"></i></a>
-        @endforeach
       </div>
     </div>
     <div class="reveal">
@@ -286,9 +281,16 @@
           <div class="form-group"><label class="form-label">Your Name</label><input type="text" name="name" class="form-input" placeholder="John Doe" id="cName" required></div>
           <div class="form-group"><label class="form-label">Your Email</label><input type="email" name="email" class="form-input" placeholder="john@example.com" id="cEmail" required></div>
         </div>
-        <div class="form-group"><label class="form-label">Subject</label><input type="text" name="subject" class="form-input" placeholder="Website for my business" id="cSubject" required></div>
-        <div class="form-group"><label class="form-label">Message</label><textarea name="message" class="form-textarea" placeholder="What does your business do, and what do you need?" id="cMsg" required></textarea></div>
-        <button type="submit" class="btn btn-primary" id="sendBtn" style="align-self:flex-start"><i class="fas fa-paper-plane"></i>Ask for a quote</button>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="cPhone">Phone or WhatsApp (optional)</label><input type="tel" name="phone" class="form-input" id="cPhone" maxlength="40" autocomplete="tel"></div>
+          <div class="form-group"><label class="form-label" for="cSubject">Subject (optional)</label><input type="text" name="subject" class="form-input" placeholder="Website for my business" id="cSubject" maxlength="200"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="cMsg">Message</label><textarea name="message" class="form-textarea" placeholder="What does your business do, and what do you need?" id="cMsg" required></textarea></div>
+        <div class="send-row">
+          <button type="submit" class="btn btn-primary" id="sendBtn"><i class="fas fa-paper-plane"></i>Ask for a quote</button>
+          <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        </div>
+        <p class="form-note">Reply within 24 h, free quote, no obligation.</p>
         <div id="formMsg" style="font-size:.82rem;display:none;margin-top:8px"></div>
       </form>
     </div>
@@ -315,6 +317,13 @@
   <div class="footer-links">
     <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a><a href="/fr" hreflang="fr" lang="fr">Français</a><a href="/ar" hreflang="ar" lang="ar">العربية</a><a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
   </div>
+  @if(count($hireLinks))
+  {{-- Freelance platforms, moved here from the contact section. --}}
+  <div class="footer-links" id="hire">
+    @foreach($hireLinks as $link)<a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>@endforeach
+  </div>
+  @endif
+
 </footer>
 
 <script>

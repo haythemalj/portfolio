@@ -18,7 +18,8 @@ class ContactController extends Controller
             $validated = $request->validate([
             'name' => 'required|string|max:120',
             'email' => 'required|email|max:180',
-            'subject' => 'required|string|max:200',
+            'subject' => 'nullable|string|max:200',
+            'phone' => ['nullable', 'string', 'max:40', 'regex:/^[0-9+()\s.\-]{6,40}$/'],
             'message' => 'required|string|max:5000',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -26,6 +27,17 @@ class ContactController extends Controller
                 return response()->json(['message' => $e->validator->errors()->first()], 422);
             }
             throw $e;
+        }
+
+        // Subject is optional on the form; the phone/WhatsApp number (optional) is
+        // added to the message so the inbox, email and OpenBot all show it.
+        if (blank($validated['subject'] ?? null)) {
+            $validated['subject'] = 'Website enquiry';
+        }
+        $phone = trim((string) ($validated['phone'] ?? ''));
+        unset($validated['phone']);
+        if ($phone !== '') {
+            $validated['message'] .= "\n\nPhone / WhatsApp: ".$phone;
         }
 
         $message = ContactMessage::create($validated);
