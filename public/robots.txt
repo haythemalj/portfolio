@@ -2,5 +2,6 @@ User-agent: *
 Disallow: /admin
 Disallow: /login
 Disallow: /whatsapp
+Disallow: /demo/
 
 Sitemap: https://haythemdev.site/sitemap.xml
