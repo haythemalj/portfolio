@@ -260,6 +260,21 @@ class ProjectSeeder extends Seeder
                 'featured' => true,
                 'order' => 21,
             ],
+            [
+                // Hidden on purpose: created with active = false. Show it later with the
+                // eye switch in /admin/projects; the seeder keeps that choice on deploys.
+                'title' => 'Les Terrasses de Sax — maison d\'hôte (prototype)',
+                'description' => 'Maison d\'hôte. Prototype gratuit, non commandé : site vitrine FR/NL avec chambres, tarifs, plan et demande de réservation.',
+                'details' => 'Free, unsolicited prototype for a guest house in Dinant (Belgium), not a paid client project. French and Dutch, rooms, prices table, a schematic map and a booking request form. Photos, room names and prices are placeholders to confirm with the owner; the form and WhatsApp button send nothing.',
+                'image' => '/images/projects/terrasses-de-sax.webp',
+                'url' => '/demo/terrasses-de-sax-qwfee8wh/',
+                'github_url' => null,
+                'technologies' => ['HTML', 'CSS', 'JavaScript', 'FR / NL'],
+                'category' => 'web',
+                'featured' => false,
+                'active' => false,
+                'order' => 23,
+            ],
         ];
 
         $titles = array_column($projects, 'title');
