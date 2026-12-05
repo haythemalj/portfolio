@@ -278,8 +278,8 @@
       <form class="contact-form" id="contactForm" action="{{ route('contact.send') }}" method="POST">
         @csrf
         <div class="form-row">
-          <div class="form-group"><label class="form-label">Your Name</label><input type="text" name="name" class="form-input" placeholder="John Doe" id="cName" required></div>
-          <div class="form-group"><label class="form-label">Your Email</label><input type="email" name="email" class="form-input" placeholder="john@example.com" id="cEmail" required></div>
+          <div class="form-group"><label class="form-label" for="cName">Your Name</label><input type="text" name="name" class="form-input" placeholder="John Doe" id="cName" required></div>
+          <div class="form-group"><label class="form-label" for="cEmail">Your Email</label><input type="email" name="email" class="form-input" placeholder="john@example.com" id="cEmail" required></div>
         </div>
         <div class="form-row">
           <div class="form-group"><label class="form-label" for="cPhone">Phone or WhatsApp (optional)</label><input type="tel" name="phone" class="form-input" id="cPhone" maxlength="40" autocomplete="tel"></div>
