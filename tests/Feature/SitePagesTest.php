@@ -185,6 +185,7 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('Aljane', $head[0]);
         $this->assertStringContainsString('<meta name="author" content="AH Web Design">', $html);
         $this->assertStringContainsString('"author":{"@type":"Organization","name":"AH Web Design"', $html);
+        $this->assertStringContainsString('>Contact us</a>', $html);
 
         // Other case studies keep the default author.
         $this->assertStringContainsString('<meta name="author" content="Haythem Aljane">', $this->get('/case-studies/visinova-smart-glasses')->getContent());

@@ -136,7 +136,7 @@
     @else
     <p>I'm Haythem Aljane, a remote web UI/UX designer and e-commerce developer working with clients in Europe, the USA and worldwide.</p>
     @endif
-    <div class="btns"><a class="btn btn-primary" href="/#contact">Contact me</a><a class="btn btn-ghost" href="/case-studies">All case studies</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/#contact">{{ !empty($study['brand']) ? 'Contact us' : 'Contact me' }}</a><a class="btn btn-ghost" href="/case-studies">All case studies</a></div>
   </div>
 </div>
 @endsection
