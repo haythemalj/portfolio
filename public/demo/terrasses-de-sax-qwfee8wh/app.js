@@ -27,7 +27,7 @@ const NL = {
   bookNote: "Reserveer direct, zonder platformcommissie. De eigenaar bevestigt per e-mail.",
   fIn: "Aankomst", fOut: "Vertrek", fRoom: "Kamer", fGuests: "Personen", noPref: "Geen voorkeur",
   fName: "Naam", fEmail: "E-mail", fMsg: "Bericht (optioneel)", send: "Aanvraag versturen",
-  formNote: "Demo: het formulier verstuurt niets (not built).",
+  formNote: "Demo: het formulier verstuurt niets.",
   doneTitle: "Bedankt, uw aanvraag is klaar.",
   doneNote: "Demo: er is geen aanvraag verstuurd. Op de echte site krijgt de eigenaar een e-mail.",
   again: "Nieuwe aanvraag",
@@ -41,14 +41,14 @@ const MSG = {
     dates: "La date de départ doit être après la date d'arrivée.",
     email: "Adresse e-mail non valide.",
     summary: (d) => `${d.room} · du ${d.in} au ${d.out} · ${d.guests} pers. · au nom de ${d.name}`,
-    wa: "WhatsApp : pas encore relié (not built). Le numéro du propriétaire est à confirmer."
+    wa: "WhatsApp : pas encore relié. Le numéro du propriétaire est à confirmer."
   },
   nl: {
     missing: "Vul in: ",
     dates: "De vertrekdatum moet na de aankomstdatum liggen.",
     email: "Ongeldig e-mailadres.",
     summary: (d) => `${d.room} · van ${d.in} tot ${d.out} · ${d.guests} pers. · op naam van ${d.name}`,
-    wa: "WhatsApp: nog niet gekoppeld (not built). Nummer van de eigenaar te bevestigen."
+    wa: "WhatsApp: nog niet gekoppeld. Nummer van de eigenaar te bevestigen."
   }
 };
 
@@ -114,7 +114,7 @@ document.getElementById("again").addEventListener("click", () => {
   form.reset(); last = null; done.hidden = true; form.hidden = false; form.in.focus();
 });
 
-// WhatsApp (not built)
+// WhatsApp
 const toast = document.getElementById("toast");
 let t;
 document.getElementById("wa").addEventListener("click", () => {
