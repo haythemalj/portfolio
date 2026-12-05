@@ -176,6 +176,28 @@ class SitePagesTest extends TestCase
         }
     }
 
+    public function test_nova_cafe_case_study_uses_the_brand_not_the_full_name()
+    {
+        $html = $this->get('/case-studies/react-store')->assertOk()->getContent();
+        $this->assertStringContainsString('Nova Café', $html);
+        $this->assertStringNotContainsString('Nova Store', $html);
+        preg_match('/<head>.*<\/head>/s', $html, $head);
+        $this->assertStringNotContainsString('Aljane', $head[0]);
+        $this->assertStringContainsString('<meta name="author" content="AH Web Design">', $html);
+        $this->assertStringContainsString('"author":{"@type":"Organization","name":"AH Web Design"', $html);
+
+        // Other case studies keep the default author.
+        $this->assertStringContainsString('<meta name="author" content="Haythem Aljane">', $this->get('/case-studies/visinova-smart-glasses')->getContent());
+    }
+
+    public function test_nova_cafe_demo_has_no_full_name()
+    {
+        $html = file_get_contents(public_path('demos/react-store/index.html'));
+        $this->assertStringNotContainsString('Aljane', $html);
+        $this->assertStringContainsString('Démo · AH Web Design', $html);
+        $this->assertStringContainsString('aria-label="Trier les produits"', $html);
+    }
+
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));

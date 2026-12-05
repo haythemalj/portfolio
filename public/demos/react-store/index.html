@@ -107,6 +107,9 @@ body.cart-open [data-ha-seo]{display:none!important}
  .hero p{font-size:16px}
 }
 @media (max-width:560px){
+ body{padding-bottom:44px}
+ .hero-img figcaption{bottom:auto;top:12px;left:12px}
+ body [data-ha-seo]{font-size:10.5px!important;padding:5px 9px!important;left:8px!important;bottom:8px!important;box-shadow:none!important}
  nav{padding:12px 4vw}.logo small{display:none}
  .hero,.shop-head,.tools,.grid{padding-left:4vw;padding-right:4vw}
  .cats{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none}
@@ -191,10 +194,10 @@ function render(){
  $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><div class="ph"><img src="img/${p.img}.jpg" width="640" height="640" loading="lazy" alt="${esc(p.alt)}">${p.o?'<span class="tag">Promo</span>':(p.tag?`<span class="tag">${p.tag}</span>`:'')}</div><div class="pb"><small>${CATS.find(c=>c[0]===p.c)[1]}</small><h3>${esc(p.n)}</h3><span class="sub">${esc(p.s)}</span>${stars(p.r)}<div class="row"><span class="price">${eur(p.p)}${p.o?`<s>${eur(p.o)}</s>`:''}</span><button class="add${s.added===p.id?' done':''}" data-a="add" data-v="${p.id}" aria-label="Ajouter ${esc(p.n)} au panier">${s.added===p.id?'Ajouté ✓':'Ajouter'}</button></div></div></article>`).join(''):'<p class="empty">Aucun produit ne correspond à votre recherche.</p>';
  $('dt').textContent=`Votre panier (${count})`;
  $('items').innerHTML=lines.length?lines.map(i=>`<div class="it"><img src="img/${i.img}.jpg" width="64" height="64" alt=""><div class="nm">${esc(i.n)}<small>${eur(i.p)}</small></div><div class="q"><button data-a="dec" data-v="${i.id}" aria-label="Retirer un ${esc(i.n)}">−</button>${i.qty}<button data-a="inc" data-v="${i.id}" aria-label="Ajouter un ${esc(i.n)}">+</button></div></div>`).join(''):'<p class="empty">Votre panier est vide.</p>';
- $('sum').innerHTML=`<div><span>Sous-total</span><span>${eur(sub)}</span></div><div><span>Livraison</span><span>${ship?eur(ship):'Offerte'}</span></div>${sub>0&&sub<FREE?`<div class="note">Plus que ${eur(+(FREE-sub).toFixed(2))} pour la livraison offerte.</div>`:''}<div class="t"><span>Total</span><span>${eur(+(sub+ship).toFixed(2))}</span></div><button class="co" data-a="checkout" ${lines.length?'':'disabled'}>Commander</button>`;
+ $('sum').innerHTML=`<div><span>Sous-total</span><span>${eur(sub)}</span></div><div><span>Livraison</span><span>${sub===0?'—':(ship?eur(ship):'Offerte')}</span></div>${sub>0&&sub<FREE?`<div class="note">Plus que ${eur(+(FREE-sub).toFixed(2))} pour la livraison offerte.</div>`:''}<div class="t"><span>Total</span><span>${eur(+(sub+ship).toFixed(2))}</span></div><button class="co" data-a="checkout" ${lines.length?'':'disabled aria-disabled="true"'}>Commander</button>`;
  $('toast').className='toast'+(s.toast?' on':'');$('toast').textContent=s.toast;
 }
-root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v;({open:()=>set({open:true}),close:()=>set({open:false}),cat:()=>set({cat:v}),add:()=>add(+v),inc:()=>chg(+v,1),dec:()=>chg(+v,-1),checkout:()=>toast('Démo : la commande n’est reliée à aucun moyen de paiement.')})[b.dataset.a]()});
+root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=b.dataset.v;({open:()=>set({open:true}),close:()=>set({open:false}),cat:()=>set({cat:v}),add:()=>add(+v),inc:()=>chg(+v,1),dec:()=>chg(+v,-1),checkout:()=>state.cart.length&&toast('Démo : la commande n’est reliée à aucun moyen de paiement.')})[b.dataset.a]()});
 $('q').addEventListener('input',e=>set({q:e.target.value}));
 $('sort').addEventListener('change',e=>set({sort:e.target.value}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.open)set({open:false})});
