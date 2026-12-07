@@ -147,6 +147,8 @@
       <span class="kicker">{{ $t['contact_kicker'] }}</span>
       <h2>{{ $t['contact_title'][0] }} <span>{{ $t['contact_title'][1] }}</span></h2>
       <p>{{ $t['contact_text'] }}</p>
+      <div class="contact-pair">
+      @include('partials.faq', ['faqLang' => $locale])
       <form class="form" id="landingForm" action="{{ route('contact.send') }}" method="POST">
         @csrf
         <div class="row">
@@ -165,6 +167,7 @@
         <p class="form-note">{{ $t['f_note'] }}</p>
         <div id="landingMsg" role="status" style="display:none;font-size:.92rem"></div>
       </form>
+      </div>
     </div>
   </section>
 </div>

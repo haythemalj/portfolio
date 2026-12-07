@@ -316,6 +316,38 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('Game UI design', $html);
     }
 
+    public function test_contact_faq_repeats_only_facts_already_on_the_site()
+    {
+        $pages = ['/' => 'en', '/fr' => 'fr', '/ar' => 'ar', '/tr' => 'tr'];
+        foreach ($pages as $url => $lang) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $faq = \App\Support\Faq::text($lang);
+            $this->assertGreaterThanOrEqual(5, count($faq['items']), $url);
+            $this->assertLessThanOrEqual(7, count($faq['items']), $url);
+            $this->assertTrue($faq['schema'], $url);
+            $this->assertSame(count($faq['items']), substr_count($html, 'class="faq-item"'), $url);
+            $this->assertStringContainsString('id="faq"', $html, $url);
+            $this->assertStringContainsString('min-height:44px', $html, $url);
+            $this->assertStringContainsString('summary:focus-visible', $html, $url);
+            $this->assertStringContainsString('#ff4d4d', $html, $url);
+            $this->assertStringContainsString('"@type":"FAQPage"', $html, $url);
+            $this->assertStringNotContainsString('[CONFIRM', $html, $url);
+            $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html, $url);
+            $this->assertStringNotContainsString('wa.me', $html, $url);
+            $this->assertStringContainsString('/whatsapp?lang='.$lang, $html, $url);
+            $this->assertStringContainsString(config('pricing.text.'.$lang.'.note'), $html, $url);
+            $contactAt = strpos($html, 'id="contact"');
+            $contact = substr($html, $contactAt, strpos($html, '</section>', $contactAt) - $contactAt);
+            $formId = $url === '/' ? 'id="contactForm"' : 'id="landingForm"';
+            $this->assertLessThan(strpos($contact, $formId), strpos($contact, 'id="faq"'), $url);
+            foreach ($faq['items'] as $item) {
+                $this->assertStringContainsString(e($item['q']), $html, $url);
+                $this->assertStringContainsString(e($item['a']), $html, $url);
+                $this->assertStringNotContainsString('[CONFIRM', $item['a'], $url);
+            }
+        }
+    }
+
     /** @dataProvider locales */
     public function test_translated_why_list_speaks_to_business_owners($locale)
     {

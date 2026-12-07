@@ -259,8 +259,8 @@
 <section class="contact" id="contact">
   <div class="section-label">Get a Quote</div>
   <h2 class="section-title">Tell me about <span>your project</span></h2>
-  <div class="contact-grid">
-    <div class="reveal">
+  <div class="contact-grid contact-with-faq">
+    <div class="reveal contact-aside">
       <p class="contact-intro">Tell me what your business does and what you need. I reply within a day with a fixed price and a timeline. No obligation.</p>
       @php $hireLinks = array_values(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url']))); @endphp
       <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
@@ -274,7 +274,10 @@
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
-    <div class="reveal">
+    <div class="faq-slot">
+      @include('partials.faq', ['faqLang' => 'en'])
+    </div>
+    <div class="reveal form-slot">
       <form class="contact-form" id="contactForm" action="{{ route('contact.send') }}" method="POST">
         @csrf
         <div class="form-row">
