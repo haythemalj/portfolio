@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use Illuminate\Support\Facades\Log;
+
 /**
  * Homepage contact-form FAQ. Answers are built from the English homepage
  * and the English price list. The /fr, /ar, and /tr pages do not use it.
@@ -77,9 +79,11 @@ class Faq
                     self::snippet($lang, 'process_review'),
                 ]);
             case 'after':
+                $support = self::feature($shop['features'], '30 days of support');
+
                 return self::join([
                     self::snippet($lang, 'process_launch'),
-                    $shop['name'].': '.self::feature($shop['features'], '30 days of support'),
+                    $support === '' ? '' : $shop['name'].': '.$support,
                     self::snippet($lang, 'care'),
                     self::extraLine('fix', $lang),
                     self::extraLine('care', $lang),
@@ -99,6 +103,7 @@ class Faq
     /**
      * Pricing features are a list of sentences, not a keyed map.
      * Match a stable phrase so a reordered list still resolves.
+     * A missing phrase is left out of the answer so the homepage stays up.
      */
     private static function feature(array $features, string $phrase): string
     {
@@ -108,7 +113,9 @@ class Faq
             }
         }
 
-        throw new \InvalidArgumentException('Pricing feature not found: '.$phrase);
+        Log::warning('FAQ pricing feature is missing.', ['phrase' => $phrase]);
+
+        return '';
     }
 
     /** "Landing page from €290 (5 days delivery)" using that language's price card. */
