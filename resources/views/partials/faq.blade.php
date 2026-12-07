@@ -3,7 +3,7 @@
   $faqLang = $faqLang ?? 'en';
   $faq = \App\Support\Faq::text($faqLang);
 @endphp
-<div class="faq-block" id="faq">
+<div class="faq-block" id="faq" role="region" aria-labelledby="faq-label faq-title">
   <p class="faq-kicker" id="faq-label">{{ $faq['kicker'] }}</p>
   <h3 class="faq-title" id="faq-title">{{ $faq['title'] }}</h3>
   <div class="faq-list">
@@ -48,7 +48,7 @@
   .contact-with-faq .contact-socials{margin-top:0}
 }
 @media(max-width:899px){
-  .contact-grid.contact-with-faq{grid-template-columns:minmax(0,1fr);grid-template-areas:"aside" "faq" "form";gap:22px}
+  .contact-grid.contact-with-faq{grid-template-columns:minmax(0,1fr);grid-template-areas:"aside" "form" "faq";gap:22px}
 }
 .faq-block{background:var(--card,#161616);border:1px solid rgba(229,0,0,.18);border-radius:16px;padding:18px 16px 8px;min-width:0}
 .faq-kicker{margin:0 0 6px;color:#ff4d4d;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
@@ -57,6 +57,9 @@
 .faq-item{border-top:1px solid rgba(255,255,255,.08)}
 .faq-item:first-child{border-top:0}
 .faq-item summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 14px;color:#fff;font-size:1rem;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;border-radius:8px}
+@media(max-width:899px){
+  .faq-item summary{padding-inline-end:56px}
+}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:"";width:8px;height:8px;margin-inline-start:auto;flex:0 0 auto;border-right:2px solid #ff4d4d;border-bottom:2px solid #ff4d4d;transform:rotate(45deg) translateY(-2px)}
 .faq-item[open] summary::after{transform:rotate(-135deg) translateY(-1px)}

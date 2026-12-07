@@ -62,8 +62,8 @@ class Faq
                 ]);
             case 'edit':
                 return self::join([
-                    $business['features'][1],
-                    $business['features'][0],
+                    self::feature($business['features'], 'Easy to edit yourself'),
+                    self::feature($business['features'], 'Up to 5 pages'),
                     self::snippet($lang, 'why_edit'),
                     self::snippet($lang, 'wp'),
                 ]);
@@ -79,7 +79,7 @@ class Faq
             case 'after':
                 return self::join([
                     self::snippet($lang, 'process_launch'),
-                    $shop['name'].': '.$shop['features'][5],
+                    $shop['name'].': '.self::feature($shop['features'], '30 days of support'),
                     self::snippet($lang, 'care'),
                     self::extraLine('fix', $lang),
                     self::extraLine('care', $lang),
@@ -94,6 +94,21 @@ class Faq
         }
 
         throw new \InvalidArgumentException('Unknown FAQ item: '.$key);
+    }
+
+    /**
+     * Pricing features are a list of sentences, not a keyed map.
+     * Match a stable phrase so a reordered list still resolves.
+     */
+    private static function feature(array $features, string $phrase): string
+    {
+        foreach ($features as $feature) {
+            if (is_string($feature) && str_contains($feature, $phrase)) {
+                return $feature;
+            }
+        }
+
+        throw new \InvalidArgumentException('Pricing feature not found: '.$phrase);
     }
 
     /** "Landing page from €290 (5 days delivery)" using that language's price card. */

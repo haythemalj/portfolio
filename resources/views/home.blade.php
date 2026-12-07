@@ -274,9 +274,6 @@
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
-    <div class="faq-slot">
-      @include('partials.faq', ['faqLang' => 'en'])
-    </div>
     <div class="reveal form-slot">
       <form class="contact-form" id="contactForm" action="{{ route('contact.send') }}" method="POST">
         @csrf
@@ -296,6 +293,9 @@
         <p class="form-note">Reply within 24 h, free quote, no obligation.</p>
         <div id="formMsg" style="font-size:.82rem;display:none;margin-top:8px"></div>
       </form>
+    </div>
+    <div class="faq-slot">
+      @include('partials.faq', ['faqLang' => 'en'])
     </div>
   </div>
 </section>

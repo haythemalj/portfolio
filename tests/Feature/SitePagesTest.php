@@ -351,7 +351,17 @@ class SitePagesTest extends TestCase
         }
         $contactAt = strpos($html, 'id="contact"');
         $contact = substr($html, $contactAt, strpos($html, '</section>', $contactAt) - $contactAt);
-        $this->assertLessThan(strpos($contact, 'id="contactForm"'), strpos($contact, 'id="faq"'));
+        $this->assertLessThan(strpos($contact, 'id="faq"'), strpos($contact, 'id="contactForm"'));
+        $this->assertStringContainsString('grid-template-areas:"aside aside" "faq form"', $html);
+        $this->assertStringContainsString('grid-template-areas:"aside" "form" "faq"', $html);
+        $this->assertStringContainsString('padding-inline-end:56px', $html);
+        $this->assertStringContainsString('aria-labelledby="faq-label faq-title"', $html);
+        $this->assertStringContainsString('"knowsLanguage":["English"]', $html);
+        $cv = $this->get('/cv')->assertOk()->getContent();
+        $this->assertStringContainsString('"knowsLanguage":["English"]', $cv);
+        $this->assertStringContainsString('English only', $cv);
+        $this->assertStringNotContainsString('AR · EN · FR', $cv);
+        $this->assertStringNotContainsString('"knowsLanguage":["English","French","Arabic"]', $cv);
         foreach ($faq['items'] as $item) {
             $this->assertStringContainsString(e($item['q']), $html);
             $this->assertStringContainsString(e($item['a']), $html);
