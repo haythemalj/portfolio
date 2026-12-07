@@ -640,7 +640,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .page-home .hero-proof{margin-bottom:10px}
   .page-home .hero-btns{gap:10px}
   .page-home .hero-stats{margin-top:16px;padding:0}
-  .page-home .hero-tools{display:flex;justify-content:flex-end;align-self:stretch;position:relative;z-index:6;margin:0 0 4px;height:auto}
+  .page-home .hero-tools{display:flex;justify-content:flex-end;align-self:stretch;position:relative;z-index:6;margin:0 0 4px;height:auto;overflow:visible}
+  .page-home .lsw-btn{min-width:44px;min-height:44px;flex-shrink:0}
+  /* Keep carousels out of the fixed chat and WhatsApp column (48px + 16px). */
+  .page-home .projects>.cw-grid,.page-home .proj-row-wrap{margin-inline-end:64px}
   .page-home .lsw{position:relative;top:auto;right:auto;bottom:auto;left:auto}
   .page-home .lsw-menu{top:calc(100% + 8px);bottom:auto}
   .page-home .leftnav{height:72px;padding:4px 0;overflow:hidden}
