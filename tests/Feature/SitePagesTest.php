@@ -328,7 +328,7 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('summary:focus-visible', $html);
         $this->assertStringContainsString('#ff4d4d', $html);
         $this->assertStringContainsString('"@type":"FAQPage"', $html);
-        $this->assertStringContainsString('"text":"The site is in English, and visitors can translate it into any language with the Translate button."', $html);
+        $this->assertStringContainsString('"text":"The site is in English, and visitors can translate it into other languages with the globe button."', $html);
         $this->assertStringNotContainsString('"text":"I work with clients in English only."', $html);
         $this->assertStringNotContainsString('[CONFIRM', $html);
         $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html);
@@ -368,7 +368,7 @@ class SitePagesTest extends TestCase
             $this->assertStringContainsString(e($item['a']), $html);
         }
         $language = collect($faq['items'])->firstWhere('q', 'Which languages can the site be in?');
-        $this->assertSame('The site is in English, and visitors can translate it into any language with the Translate button.', $language['a']);
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $language['a']);
 
         foreach (['fr', 'ar', 'tr'] as $locale) {
             $page = $this->get('/'.$locale)->assertOk()->getContent();
@@ -412,7 +412,7 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('30 days of support', $after['a']);
         $this->assertStringNotContainsString('Online shop:', $after['a']);
         $this->assertStringContainsString('Your site goes live on your domain, and I stay available for fixes and updates.', $after['a']);
-        $this->assertSame('The site is in English, and visitors can translate it into any language with the Translate button.', $items->firstWhere('q', 'Which languages can the site be in?')['a']);
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $items->firstWhere('q', 'Which languages can the site be in?')['a']);
 
         $html = $this->get('/')->assertOk()->getContent();
         $this->assertStringNotContainsString('Pricing feature not found', $html);

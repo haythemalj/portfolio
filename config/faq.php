@@ -17,7 +17,7 @@ return [
         'snippets' => [
             'why_fast' => 'Landing pages in about five days, full business sites in about two weeks.',
             'why_edit' => 'You can update text, photos and prices yourself, and I show you how.',
-            'why_lang' => 'The site is in English, and visitors can translate it into any language with the Translate button.',
+            'why_lang' => 'The site is in English, and visitors can translate it into other languages with the globe button.',
             'wp' => 'A site you can edit yourself: change text, photos and prices without calling a developer.',
             'care' => 'Updates, backups and quick fixes, as a one-off job or a small monthly plan.',
             'process_design' => 'You see the design before anything is built, so there are no surprises.',
