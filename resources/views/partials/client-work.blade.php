@@ -29,6 +29,9 @@
       </a>
       <div class="cw-body">
         <span class="cw-type-text">{{ $cw['type'][$cwl] ?? $cw['type']['en'] }}</span>
+        @if(!empty($cw['badge']))
+          <span class="cw-badge">{{ $cw['badge'][$cwl] ?? $cw['badge']['en'] }}</span>
+        @endif
         <h3 class="cw-title" dir="ltr">{{ $cw['title'] }}</h3>
         <p class="cw-desc">{{ $cw['summary'][$cwl] ?? $cw['summary']['en'] }}</p>
         @if(!empty($cw['result'][$cwl]))
@@ -54,6 +57,7 @@
 .cw-heading{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:#fff;font-weight:400;margin:36px 0 12px}
 h3.cw-heading:first-of-type{margin-top:4px}
 .cw-note{color:var(--muted,#a3a3a3);font-size:.95rem;line-height:1.6;max-width:44rem;margin:0 0 16px}
+@media(max-width:960px){.cw-note{padding-inline-end:76px}}
 .cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:6px 0 10px}
 .cw-grid.cw-single{grid-template-columns:minmax(0,420px)}
 .cw-card{position:relative;display:flex;flex-direction:column;background:var(--card,#161616);border:1px solid rgba(229,0,0,.22);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
@@ -62,6 +66,7 @@ h3.cw-heading:first-of-type{margin-top:4px}
 .cw-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .cw-card:hover .cw-thumb img{transform:scale(1.05)}
 .cw-type{position:absolute;top:12px;inset-inline-start:12px;background:rgba(8,8,8,.85);color:#fff;border:1px solid rgba(229,0,0,.5);border-radius:999px;padding:4px 11px;font-size:.72rem;font-weight:600;letter-spacing:.06em}
+.cw-badge{display:inline-flex;align-self:flex-start;margin:0 0 8px;background:#ff4d4d;color:#1a0505;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:700;letter-spacing:.02em;line-height:1.3}
 .cw-type-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cw-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
 .cw-title{color:#fff;font-size:1.12rem;font-weight:600;margin:0 0 6px;text-align:start}

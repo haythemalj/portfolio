@@ -54,7 +54,7 @@ return [
             'fr' => ['title' => 'Visinova : lunettes connectées et plateforme de vision IA', 'summary' => 'Lunettes intelligentes pour personnes malvoyantes : site produit, téléchargement de l\'application, comptes utilisateurs et écran caméra IA en direct.'],
             'ar' => ['title' => 'Visinova: نظارات ذكية ومنصة رؤية بالذكاء الاصطناعي', 'summary' => 'نظارات ذكية لضعاف البصر: موقع تعريفي بالمنتج، وتحميل التطبيق، وحسابات المستخدمين، وشاشة كاميرا مباشرة بالذكاء الاصطناعي.'],
         ],
-        'challenge' => 'This unofficial concept needed one place to present the glasses, let people buy them and download the companion app, and show what the device sees in real time, for users with very different levels of vision. It was not commissioned by Visinova.',
+        'challenge' => 'This final study project needed one place to present the glasses, let people buy them and download the companion app, and show what the device sees in real time, for users with very different levels of vision. It is not a client commission.',
         'approach' => [
             'A product landing page that explains the device simply, with clear paths to buy and download.',
             'Separate buy and download pages instead of one long page.',
@@ -67,7 +67,7 @@ return [
             'A live camera screen fed by a Python YOLO v8 / OpenCV vision server.',
         ],
         'shows' => 'Product UI/UX for an accessibility use case, plus the full-stack skills to connect a web app to an AI vision service.',
-        'note' => 'Unofficial concept using Visinova\'s public branding and photos. Not commissioned by the brand. The live link is an online preview of the interface. Accounts, forms and the live camera stream need the full back end and the device.',
+        'note' => 'Final study project: landing page, app download, accounts and a live AI camera screen. Not a client commission. The live link is an online preview of the interface. Accounts, forms and the live camera stream need the full back end and the device.',
         'gallery' => [
             ['src' => '/images/case-studies/visinova/features.jpg', 'w' => 1200, 'h' => 533, 'wide' => true, 'title' => 'Features at a glance', 'caption' => 'Six features in equal blue cards, each with one icon, a short title and one sentence.', 'alt' => 'Visinova features section: six blue cards for reading text, recognising faces, identifying products, money notes, colour recognition and obstacle detection'],
             ['src' => '/images/case-studies/visinova/look-inside.jpg', 'w' => 1200, 'h' => 575, 'wide' => true, 'title' => 'A look inside the device', 'caption' => 'An exploded view of the device beside a plain-language explanation of what it does.', 'alt' => 'Section titled A Look Inside Visinova with text on the left and an exploded view of the device components on the right'],

@@ -14,8 +14,8 @@ class LabelConceptProjects extends Migration
     {
         $rows = [
             'Smart Glasses & Vision AI Platform' => [
-                'description' => 'Unofficial Visinova concept: assistive smart glasses for visually impaired users, with a web platform to present the product, download the companion app, and view the live vision stream. Not commissioned by the brand.',
-                'details' => 'Self-initiated portfolio concept using Visinova\'s public branding and photos. Full-stack web application built with Laravel, Inertia.js, and React with Tailwind CSS: product landing page, buy and download pages, contact form with an admin inbox, user accounts, and a camera-stream screen fed by a Python YOLO V8 / OpenCV vision server. The live link is an online preview of the interface; accounts, forms, and the live camera stream require the full backend and the device. Not a paid client project.',
+                'description' => 'Final study project: landing page, app download, accounts and a live AI camera screen for assistive smart glasses. Not a client commission.',
+                'details' => 'Haythem\'s final study project, not a paid client project. Full-stack web application built with Laravel, Inertia.js, and React with Tailwind CSS: product landing page, buy and download pages, contact form with an admin inbox, user accounts, and a camera-stream screen fed by a Python YOLO V8 / OpenCV vision server. The live link is an online preview of the interface; accounts, forms, and the live camera stream require the full backend and the device.',
             ],
             'Chinchin Restaurant Website' => [
                 'description' => 'Unofficial Chin Chin concept: a dessert-shop site that presents the brand, menu, and customer experience. Uses the shop\'s public photos. Not commissioned by the brand.',

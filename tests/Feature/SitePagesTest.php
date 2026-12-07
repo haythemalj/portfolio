@@ -86,8 +86,8 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('Non commandés par les marques présentées.', $fr);
         $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="clientWork"'));
         $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
-        $this->assertStringContainsString('not commissioned by Visinova', $case);
-        $this->assertStringContainsString('Not commissioned by the brand.', $case);
+        $this->assertStringContainsString('Final study project', $case);
+        $this->assertStringNotContainsString('not commissioned by Visinova', $case);
     }
 
     public function test_seeded_business_sites_are_concepts_except_mbs()
@@ -102,7 +102,42 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
         $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
         $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
-        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail()->description);
+        $visinova = \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail();
+        $this->assertStringContainsString('Final study project', $visinova->description);
+        $this->assertStringNotContainsString('Unofficial Visinova concept', $visinova->description);
+    }
+
+    public function test_visinova_is_a_final_study_project_not_client_work()
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $clientAt = strpos($html, 'id="clientWork"');
+        $conceptAt = strpos($html, 'id="conceptWork"');
+        $client = substr($html, $clientAt, $conceptAt - $clientAt);
+        $concept = substr($html, $conceptAt);
+        $this->assertStringNotContainsString('Visinova', $client);
+        $this->assertStringContainsString('class="cw-badge"', $concept);
+        $this->assertStringContainsString('Final study project', $concept);
+        $this->assertStringContainsString('Final study project: landing page, app download, accounts and a live AI camera screen.', $concept);
+
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+        $row = \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail();
+        $this->assertStringContainsString('Final study project', $row->description);
+        $this->assertStringContainsString('final study project', $row->details);
+        $this->assertStringNotContainsString('portfolio concept', $row->details);
+
+        $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
+        $this->assertStringContainsString('Final study project: landing page, app download, accounts and a live AI camera screen.', $case);
+        $this->assertStringNotContainsString('Unofficial concept', $case);
+
+        $demo = file_get_contents(public_path('demos/visinova-smart-glasses/index.html'));
+        $this->assertStringContainsString('Final study project', $demo);
+        $this->assertStringContainsString('Not a client commission', $demo);
+        $this->assertStringNotContainsString('Unofficial Visinova concept', $demo);
+        $this->assertStringContainsString('"@type": "CreativeWork"', $demo);
+
+        $brief = config('chatbot.profile');
+        $this->assertStringContainsString('Visinova is his final study project', $brief);
+        $this->assertStringNotContainsString('Chin Chin and Visinova', $brief);
     }
 
     public function test_client_projects_leave_the_other_work_row()
