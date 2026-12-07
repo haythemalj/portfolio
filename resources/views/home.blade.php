@@ -200,11 +200,26 @@
 <section class="projects" id="projects">
   <div class="section-label">Recent Work</div>
   <h2 class="section-title">Recent <span>work</span></h2>
-  @include('partials.client-work', ['cwLang' => 'en'])
+  @include('partials.client-work', [
+    'cwLang' => 'en',
+    'cwItems' => config('client_work'),
+    'cwId' => 'clientWork',
+    'cwHeading' => config('work_labels.client.en'),
+  ])
+  @include('partials.client-work', [
+    'cwLang' => 'en',
+    'cwItems' => config('concept_work'),
+    'cwId' => 'conceptWork',
+    'cwHeading' => config('work_labels.concept.en'),
+    'cwNote' => config('work_labels.concept_note.en'),
+  ])
   @php
-    // Client sites are shown above; the row below holds everything else.
-    $clientTitles = array_column(config('client_work', []), 'project');
-    $otherProjects = $projects->reject(fn ($p) => in_array($p->title, $clientTitles, true));
+    // Sites already shown above stay out of the row below.
+    $shownTitles = array_merge(
+      array_column(config('client_work', []), 'project'),
+      array_column(config('concept_work', []), 'project')
+    );
+    $otherProjects = $projects->reject(fn ($p) => in_array($p->title, $shownTitles, true));
   @endphp
   <h3 class="other-work-title">Other work</h3>
   <p class="case-links">Case studies:

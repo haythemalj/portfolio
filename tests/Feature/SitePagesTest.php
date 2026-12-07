@@ -56,22 +56,53 @@ class SitePagesTest extends TestCase
         $this->assertSame($this->whatsappText('lang=fr'), $this->whatsappText('lang=fr&project=anything%20else'));
     }
 
-    public function test_client_work_comes_first_with_a_whatsapp_button()
+    public function test_only_mbs_is_shown_as_client_work()
     {
         foreach (['/fr' => 'Je veux un site comme celui-ci', '/' => 'I want a site like this'] as $url => $cta) {
             $html = $this->get($url)->assertOk()->getContent();
-            $client = strpos($html, 'id="clientWork"');
-            $this->assertNotFalse($client, $url);
-            foreach (['Sushi by Skhiri', 'Darna Guest House', 'MBS Recruitment &amp; HR'] as $name) {
-                $this->assertStringContainsString($name, $html, $url);
+            $clientAt = strpos($html, 'id="clientWork"');
+            $conceptAt = strpos($html, 'id="conceptWork"');
+            $this->assertNotFalse($clientAt, $url);
+            $this->assertNotFalse($conceptAt, $url);
+            $this->assertLessThan($conceptAt, $clientAt, $url);
+            $client = substr($html, $clientAt, $conceptAt - $clientAt);
+            $this->assertStringContainsString('MBS Recruitment &amp; HR', $client, $url);
+            $this->assertSame(1, substr_count($client, 'class="cw-card"'), $url);
+            foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova', 'Makhlouf'] as $name) {
+                $this->assertStringNotContainsString($name, $client, $url.' '.$name);
             }
+            $concept = substr($html, $conceptAt);
+            foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova'] as $name) {
+                $this->assertStringContainsString($name, $concept, $url.' '.$name);
+            }
+            $this->assertStringContainsString('Not commissioned by the brands shown.', $url === '/' ? $html : $this->get('/')->getContent());
             $this->assertStringContainsString($cta, $html, $url);
-            $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $html, $url);
+            $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $concept, $url);
+            $this->assertStringNotContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $client, $url);
             $this->assertStringNotContainsString('tutorial layout', $html, $url);
         }
         $fr = $this->get('/fr')->getContent();
         $this->assertStringContainsString('Maison d&#039;hôte', $fr);
+        $this->assertStringContainsString('Non commandés par les marques présentées.', $fr);
         $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="clientWork"'));
+        $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
+        $this->assertStringContainsString('not commissioned by Visinova', $case);
+        $this->assertStringContainsString('Not commissioned by the brand.', $case);
+    }
+
+    public function test_seeded_business_sites_are_concepts_except_mbs()
+    {
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+        $sushi = \App\Models\Project::where('title', 'Sushi by Skhiri')->firstOrFail();
+        $makhlouf = \App\Models\Project::where('title', 'Makhlouf Rent Car Website Maintenance')->firstOrFail();
+        $this->assertStringContainsString('Not commissioned', $sushi->description);
+        $this->assertStringContainsString('Not a paid client project', $sushi->details);
+        $this->assertStringNotContainsString('took it over', $makhlouf->details);
+        $this->assertNull($makhlouf->url);
+        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
+        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
+        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
+        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail()->description);
     }
 
     public function test_client_projects_leave_the_other_work_row()

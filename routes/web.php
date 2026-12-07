@@ -58,10 +58,11 @@ Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
     if ($plan = \App\Support\Pricing::packageName($request->query('plan'), $lang)) {
         $text .= ' '.str_replace(':name', $plan, \App\Support\Pricing::text($lang)['wa_interest']);
     }
-    // Only known project keys from config/client_work.php, never free text from the URL.
+    // Only known keys from the client and concept lists, never free text from the URL.
     $project = $request->query('project');
-    if (is_string($project) && ($cw = config('client_work.'.$project)) && is_array($cw) && isset($cw['title'])) {
-        $text .= ' '.str_replace(':name', $cw['title'], $likeProject[$lang]);
+    $known = is_string($project) ? (config('client_work.'.$project) ?: config('concept_work.'.$project)) : null;
+    if (is_array($known) && isset($known['title'])) {
+        $text .= ' '.str_replace(':name', $known['title'], $likeProject[$lang]);
     }
     try {
         \App\Http\Middleware\TrackPageView::record($request, 'whatsapp', array_key_exists($request->query('lang'), $greetings) ? $request->query('lang') : 'en');

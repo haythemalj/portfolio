@@ -1,8 +1,11 @@
-{{-- Client websites (config/client_work.php), shown first in the projects section.
-     Usage: @include('partials.client-work', ['cwLang' => 'fr']). Each card ends with a
-     WhatsApp button that names the project in the pre-filled message. --}}
+{{-- Featured project cards. Client work is config/client_work.php. Concept
+     projects are config/concept_work.php. Each card ends with a WhatsApp
+     button that names the project in the pre-filled message.
+     Usage: @include('partials.client-work', ['cwLang' => 'fr', 'cwItems' => config('client_work'), 'cwId' => 'clientWork', 'cwHeading' => 'Travail client']) --}}
 @php
   $cwl = $cwLang ?? 'en';
+  $cwItems = $cwItems ?? config('client_work');
+  $cwId = $cwId ?? 'clientWork';
   $cwText = [
     'en' => ['view' => 'View the site', 'cta' => 'I want a site like this', 'result' => 'Result'],
     'fr' => ['view' => 'Voir le site', 'cta' => 'Je veux un site comme celui-ci', 'result' => 'Résultat'],
@@ -11,8 +14,14 @@
   ][$cwl] ?? null;
   $cwWa = '<svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.33 4 14.9c0 2.3.66 4.45 1.82 6.28L4 29l8.05-1.78a12.2 12.2 0 0 0 3.99.67C22.68 27.9 28 22.56 28 16S22.68 3 16.04 3zm5.4 15.3c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>';
 @endphp
-<div class="cw-grid" id="clientWork">
-  @foreach(config('client_work', []) as $cwKey => $cw)
+@if(!empty($cwHeading))
+  <h3 class="cw-heading" id="{{ $cwId }}Label">{{ $cwHeading }}</h3>
+@endif
+@if(!empty($cwNote))
+  <p class="cw-note">{{ $cwNote }}</p>
+@endif
+<div class="cw-grid{{ count($cwItems) === 1 ? ' cw-single' : '' }}" id="{{ $cwId }}">
+  @foreach($cwItems as $cwKey => $cw)
     <article class="cw-card">
       <a class="cw-thumb" href="{{ $cw['url'] }}" target="_blank" rel="noopener noreferrer">
         <img src="{{ $cw['image'] }}" alt="Screenshot of the {{ $cw['title'] }} website" loading="lazy" decoding="async" width="1200" height="750">
@@ -42,7 +51,11 @@
 
 @once
 <style>
+.cw-heading{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.04em;color:#fff;font-weight:400;margin:36px 0 12px}
+h3.cw-heading:first-of-type{margin-top:4px}
+.cw-note{color:var(--muted,#a3a3a3);font-size:.95rem;line-height:1.6;max-width:44rem;margin:0 0 16px}
 .cw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:6px 0 10px}
+.cw-grid.cw-single{grid-template-columns:minmax(0,420px)}
 .cw-card{position:relative;display:flex;flex-direction:column;background:var(--card,#161616);border:1px solid rgba(229,0,0,.22);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
 .cw-card:hover{border-color:rgba(229,0,0,.55);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cw-thumb{position:relative;display:block;aspect-ratio:16/10;background:#0e0e0e;overflow:hidden}

@@ -21,8 +21,8 @@ class ProjectSeeder extends Seeder
         $projects = [
             [
                 'title' => 'Smart Glasses & Vision AI Platform',
-                'description' => 'Visinova: assistive smart glasses for visually impaired users, with a web platform to present the product, download the companion app, and view the live vision stream.',
-                'details' => 'Full-stack web application built with Laravel, Inertia.js, and React with Tailwind CSS: product landing page, buy and download pages, contact form with an admin inbox, user accounts, and a camera-stream screen fed by a Python YOLO V8 / OpenCV vision server. The live link is an online preview of the real interface; accounts, forms, and the live camera stream require the full backend and the device.',
+                'description' => 'Unofficial Visinova concept: assistive smart glasses for visually impaired users, with a web platform to present the product, download the companion app, and view the live vision stream. Not commissioned by the brand.',
+                'details' => 'Self-initiated portfolio concept using Visinova\'s public branding and photos. Full-stack web application built with Laravel, Inertia.js, and React with Tailwind CSS: product landing page, buy and download pages, contact form with an admin inbox, user accounts, and a camera-stream screen fed by a Python YOLO V8 / OpenCV vision server. The live link is an online preview of the interface; accounts, forms, and the live camera stream require the full backend and the device. Not a paid client project.',
                 'image' => '/images/projects/visinova-home.webp',
                 'url' => '/demos/visinova-smart-glasses/',
                 'github_url' => null,
@@ -45,8 +45,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Chinchin Restaurant Website',
-                'description' => 'Responsive restaurant website that presents the brand, menu, and customer experience in a modern layout.',
-                'details' => 'Created an engaging restaurant interface with animated sections, a menu gallery, and a clear path for customer reservations.',
+                'description' => 'Unofficial Chin Chin concept: a dessert-shop site that presents the brand, menu, and customer experience. Uses the shop\'s public photos. Not commissioned by the brand.',
+                'details' => 'A self-initiated portfolio concept with animated sections, a menu gallery, and a reservation path. It uses Chin Chin\'s public name and photos. Not a paid client project.',
                 'image' => '/images/projects/chinchin-home.webp',
                 'url' => '/demos/chinchin/',
                 'github_url' => null,
@@ -57,10 +57,10 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Makhlouf Rent Car Website Maintenance',
-                'description' => 'Maintenance and updates on the existing WordPress website of Makhlouf Rent Car, a car-rental agency in Monastir.',
-                'details' => 'The site was already built when I took it over. My work was fixing issues and making content and layout modifications on the WordPress site, which offers a booking request form, a vehicle catalogue by brand, pricing, airport transfer and chauffeur services, and a blog. The link opens the live site.',
+                'description' => 'Unofficial concept using Makhlouf Rent Car\'s public branding and photos. Not a commissioned maintenance job.',
+                'details' => 'A self-initiated portfolio piece about a car-rental agency in Monastir. It uses the business\'s public name and photos. It was not commissioned, and it is not presented as the agency\'s live site.',
                 'image' => '/images/projects/makhlouf-home.webp',
-                'url' => 'https://www.tunisia-rent-car.tn/',
+                'url' => null,
                 'github_url' => null,
                 'technologies' => ['WordPress', 'PHP', 'WPBakery', 'JavaScript', 'CSS'],
                 'category' => 'wordpress',
@@ -190,8 +190,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Smoke House Restaurant Website',
-                'description' => 'Restaurant website for Smoke House in Monastir with menus, events, table booking section, and contact details.',
-                'details' => 'Adapted from the open-source Grilli restaurant template (MIT, by codewithsadee) and customised for the restaurant: branding and logo, content, contact details, and section layout. Built with semantic HTML, modern CSS, and vanilla JavaScript.',
+                'description' => 'Unofficial Smoke House concept: menus, events, a table-booking section and contact details, using the restaurant\'s public branding. Not commissioned by the brand.',
+                'details' => 'A self-initiated portfolio concept adapted from the open-source Grilli restaurant template (MIT, by codewithsadee), using the restaurant\'s public branding, logo and photos. Built with semantic HTML, modern CSS, and vanilla JavaScript. Not a paid client project.',
                 'image' => '/images/projects/smoke-house.webp',
                 'url' => '/demos/smoke-house/',
                 'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
@@ -202,8 +202,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Sushi by Skhiri',
-                'description' => 'One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations.',
-                'details' => 'A responsive single-page site customised for the Sushi by Skhiri brand: logo and identity, dish content, gallery images, and ScrollReveal animations. Built with HTML, CSS, and vanilla JavaScript.',
+                'description' => 'Unofficial Sushi by Skhiri concept: one page with popular dishes, a gallery, a newsletter section and scroll animations. Not commissioned by the brand.',
+                'details' => 'A self-initiated portfolio concept using the restaurant\'s public name, logo and photos: dish content, gallery images and ScrollReveal animations. Built with HTML, CSS, and vanilla JavaScript. Not a paid client project.',
                 'image' => '/images/projects/sushi-skhiri.webp',
                 'url' => '/demos/sushi-by-skhiri/',
                 'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/sushi-by-skhiri',
@@ -214,8 +214,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Darna Guest House Website',
-                'description' => 'Multi-page website for the Darna maison d\'hôte with accommodation listings, gallery, booking bar, and contact page.',
-                'details' => 'Adapted from a Colorlib Bootstrap template (CC BY 3.0) and customised for the guest house: logo, photography, room content, and five pages (home, about, accommodation, gallery, contact). Built with Bootstrap 4, HTML, CSS, and jQuery.',
+                'description' => 'Unofficial Darna Guest House concept: rooms, a gallery, a booking bar and a contact page. Not commissioned by the brand.',
+                'details' => 'A self-initiated portfolio concept adapted from a Colorlib Bootstrap template (CC BY 3.0), using the guest house\'s public logo, photography and room content across five pages (home, about, accommodation, gallery, contact). Built with Bootstrap 4, HTML, CSS, and jQuery. Not a paid client project.',
                 'image' => '/images/projects/darna-guest-house.webp',
                 'url' => '/demos/darna-guest-house/',
                 'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/darna-guest-house',

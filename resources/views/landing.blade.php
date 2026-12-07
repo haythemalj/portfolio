@@ -105,7 +105,19 @@
   <section id="projects">
     <span class="kicker">{{ $t['projects_kicker'] }}</span>
     <h2>{{ $t['projects_title'][0] }} <span>{{ $t['projects_title'][1] }}</span></h2>
-    @include('partials.client-work', ['cwLang' => $locale])
+    @include('partials.client-work', [
+      'cwLang' => $locale,
+      'cwItems' => config('client_work'),
+      'cwId' => 'clientWork',
+      'cwHeading' => config('work_labels.client.'.$locale),
+    ])
+    @include('partials.client-work', [
+      'cwLang' => $locale,
+      'cwItems' => config('concept_work'),
+      'cwId' => 'conceptWork',
+      'cwHeading' => config('work_labels.concept.'.$locale),
+      'cwNote' => config('work_labels.concept_note.'.$locale),
+    ])
     <h3 class="other-title">{{ $t['other_title'] }}</h3>
     <p>{{ $t['projects_intro'] }}</p>
     <div class="grid row-phone">
