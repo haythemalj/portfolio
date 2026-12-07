@@ -12,7 +12,7 @@ class SiteSchema
             '@id' => $siteUrl.'/#person',
             'name' => 'Haythem Aljane',
             'url' => $siteUrl.'/cv',
-            'image' => $siteUrl.'/images/profile.jpg',
+            'image' => $siteUrl.'/images/profile.webp',
             'jobTitle' => 'Web UI/UX Designer and E-commerce Developer',
             'description' => 'Remote Web UI/UX Designer and E-commerce Developer working with clients in Europe, the USA and worldwide.',
             'knowsLanguage' => ['English'],

@@ -115,7 +115,7 @@ return [
         'seo_description' => 'Demo online store for a fictional coffee roaster: real product photos, search, filters, sorting and a cart, in French with euro prices. Built by AH Web Design.',
         'tagline' => 'A demo online shop for a small coffee roaster, built to show how a local shop can look and sell online.',
         'brand' => 'AH Web Design',
-        'image' => '/images/projects/react-store.png',
+        'image' => '/images/projects/react-store.webp',
         'demo' => '/demos/react-store/',
         'role' => 'Design and front-end development of a demo store',
         'type' => 'E-commerce demo (fictional shop)',

@@ -14,9 +14,9 @@
 <div class="cw-grid" id="clientWork">
   @foreach(config('client_work', []) as $cwKey => $cw)
     <article class="cw-card">
-      <a class="cw-thumb" href="{{ $cw['url'] }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-        <img src="{{ $cw['image'] }}" alt="" loading="lazy" decoding="async" width="1200" height="750">
-        <span class="cw-type">{{ $cw['type'][$cwl] ?? $cw['type']['en'] }}</span>
+      <a class="cw-thumb" href="{{ $cw['url'] }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ $cw['image'] }}" alt="Screenshot of the {{ $cw['title'] }} website" loading="lazy" decoding="async" width="1200" height="750">
+        <span class="cw-type" aria-hidden="true">{{ $cw['type'][$cwl] ?? $cw['type']['en'] }}</span>
       </a>
       <div class="cw-body">
         <span class="cw-type-text">{{ $cw['type'][$cwl] ?? $cw['type']['en'] }}</span>
@@ -58,10 +58,10 @@
 .cw-ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
 .cw-ba img{border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%}
 .cw-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.cw-cta{display:inline-flex;align-items:center;gap:7px;background:#25d366;color:#08130c;font-weight:700;font-size:.86rem;padding:10px 14px;border-radius:10px;text-decoration:none;transition:background .2s,transform .2s}
+.cw-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:#25d366;color:#08130c;font-weight:700;font-size:.86rem;padding:10px 14px;border-radius:10px;text-decoration:none;transition:background .2s,transform .2s}
 .cw-cta:hover{background:#1ebe5b;transform:translateY(-2px)}
-.cw-view{color:#fff;font-size:.86rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.cw-view:hover{color:var(--red,#e50000)}
+.cw-view{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:1px solid rgba(255,255,255,.28);border-radius:10px;color:#fff;font-size:.86rem;font-weight:600;text-decoration:none}
+.cw-view:hover{border-color:var(--red,#e50000);color:#fff}
 @media(max-width:980px){.cw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
   .cw-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 2px 18px;margin:0 -2px}

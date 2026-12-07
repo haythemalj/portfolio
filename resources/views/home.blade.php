@@ -84,11 +84,13 @@
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="preload" as="image" href="{{ asset('images/profile.webp') }}" type="image/webp" media="(min-width: 768px)">
 @include('partials.site-styles')
 </head>
-<body>
+<body class="page-home">
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- ===== LEFT SIDEBAR NAV ===== -->
 <aside class="leftnav" id="leftnav">
@@ -98,68 +100,75 @@
 
   <div class="nav-links">
     <a href="#hero" class="nav-link active" data-section="hero" aria-label="Home">
-      <i class="fas fa-house"></i><span class="nav-label">Home</span>
+      {!! \App\Support\Icons::html('house', 18) !!}<span class="nav-label">Home</span>
     </a>
     <a href="#services" class="nav-link" data-section="services" aria-label="Services">
-      <i class="fas fa-code"></i><span class="nav-label">Services</span>
+      {!! \App\Support\Icons::html('code', 18) !!}<span class="nav-label">Services</span>
     </a>
     <a href="#pricing" class="nav-link" data-section="pricing" aria-label="Prices">
-      <i class="fas fa-tags"></i><span class="nav-label">Prices</span>
+      {!! \App\Support\Icons::html('tags', 18) !!}<span class="nav-label">Prices</span>
     </a>
     <a href="#projects" class="nav-link" data-section="projects" aria-label="Work">
-      <i class="fas fa-layer-group"></i><span class="nav-label">Work</span>
+      {!! \App\Support\Icons::html('layers', 18) !!}<span class="nav-label">Work</span>
     </a>
-    <a href="#process" class="nav-link" data-section="process" aria-label="How it works">
-      <i class="fas fa-list-check"></i><span class="nav-label">How it works</span>
+    <a href="#process" class="nav-link" data-section="process" aria-label="Process">
+      {!! \App\Support\Icons::html('list', 18) !!}<span class="nav-label">Process</span>
     </a>
     <a href="#contact" class="nav-link" data-section="contact" aria-label="Contact">
-      <i class="fas fa-envelope"></i><span class="nav-label">Contact</span>
+      {!! \App\Support\Icons::html('mail', 18) !!}<span class="nav-label">Contact</span>
     </a>
   </div>
 
   <div class="nav-bottom">
     <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" rel="noopener noreferrer" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
-      <i class="fab fa-linkedin-in"></i><span class="nav-social-label">LinkedIn</span>
+      {!! \App\Support\Icons::html('linkedin', 18) !!}<span class="nav-social-label">LinkedIn</span>
     </a>
     <a href="https://github.com/haythemalj" target="_blank" rel="noopener noreferrer" class="nav-social" title="GitHub" aria-label="GitHub">
-      <i class="fab fa-github"></i><span class="nav-social-label">GitHub</span>
+      {!! \App\Support\Icons::html('github', 18) !!}<span class="nav-social-label">GitHub</span>
     </a>
     <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-      <i class="fab fa-whatsapp"></i><span class="nav-social-label">WhatsApp</span>
+      {!! \App\Support\Icons::html('whatsapp', 18) !!}<span class="nav-social-label">WhatsApp</span>
     </a>
-    <a href="/cv" class="nav-social" style="color:var(--red)" aria-label="My CV">
-      <i class="fas fa-id-card"></i><span class="nav-social-label" style="color:var(--red)">CV</span>
+    <a href="/cv" class="nav-social" style="color:var(--red-label)" aria-label="My CV">
+      {!! \App\Support\Icons::html('id-card', 18) !!}<span class="nav-social-label" style="color:var(--red-label)">CV</span>
     </a>
   </div>
 </aside>
 
 <!-- ===== HERO ===== -->
-<main class="portfolio-main">
+<main class="portfolio-main" id="main-content">
 <section class="hero" id="hero">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="hero-content">
+      <div class="hero-tools">
+        @include('partials.language-switcher', ['pageLang' => 'en'])
+      </div>
       <div class="hero-tag"><span class="hero-dot"></span>Web design for small businesses</div>
-      <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Websites for small businesses</span></h1>
-      <div class="hero-typed-wrap"><span>Websites for small businesses</span></div>
+      <p class="hero-name notranslate" translate="no">Haythem <span>Aljane</span></p>
+      <h1>Websites for <span class="red">small businesses</span></h1>
       {{-- Proof line: prices and delivery times from config/pricing.php. --}}
       <p class="hero-proof">@foreach(\App\Support\Pricing::proof('en', ':name from :price', 'Live in :min–:max days') as $part)<span>{{ $part }}</span>@endforeach</p>
       <p class="hero-desc">Clear websites and online shops, fast on phones and easy to update, at a fixed price. I work remotely with businesses worldwide, in English only, and reply myself within 24 h.</p>
       <div class="hero-btns">
-        <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow"><i class="fab fa-whatsapp"></i>Message me on WhatsApp</a>
-        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i>Get a quote</a>
+        <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('whatsapp', 18) !!}Message me on WhatsApp</a>
+        <a href="#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Get a quote</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><h3>5–15</h3><p>Days to launch</p></div>
-        <div class="hero-stat"><h3>€290</h3><p>Prices from</p></div>
-        <div class="hero-stat"><h3>Mobile</h3><p>First design</p></div>
-        <div class="hero-stat"><h3>EN</h3><p>English only</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">5–15</p><p>Days to launch</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">€290</p><p>Prices from</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">Mobile</p><p>First design</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">EN</p><p>English only</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">
       <div class="hero-img-ring">
-        <img class="hero-avatar" src="{{ asset('images/profile.jpg') }}" alt="Haythem Aljane">
+        {{-- Hidden below 768px, so phones must not download the portrait. --}}
+        <picture>
+          <source media="(min-width: 768px)" srcset="{{ asset('images/profile.webp') }}" type="image/webp">
+          <img class="hero-avatar" alt="Portrait of Haythem Aljane" width="536" height="536" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        </picture>
       </div>
     </div>
   </div>
@@ -171,12 +180,12 @@
   <div class="section-label">What I Build</div>
   <h2 class="section-title">Websites for <span>your business</span></h2>
   <div class="services-grid reveal-stagger">
-    <div class="service-card"><i class="fas fa-briefcase"></i><h3>Business website</h3><p>A professional site of up to five pages that tells people what you do and makes it easy to contact you.</p></div>
-    <div class="service-card"><i class="fas fa-store"></i><h3>Online shop</h3><p>Sell online with payments, shipping and stock tracking, on WooCommerce or a custom Laravel store.</p></div>
-    <div class="service-card"><i class="fas fa-rocket"></i><h3>Landing page</h3><p>One focused page for a product, an offer or a campaign, ready in about five days.</p></div>
-    <div class="service-card"><i class="fas fa-wand-magic-sparkles"></i><h3>Redesign</h3><p>Give an old or slow site a modern look that works well on phones, without losing your content.</p></div>
-    <div class="service-card"><i class="fab fa-wordpress"></i><h3>WordPress</h3><p>A site you can edit yourself: change text, photos and prices without calling a developer.</p></div>
-    <div class="service-card"><i class="fas fa-screwdriver-wrench"></i><h3>Care &amp; fixes</h3><p>Updates, backups and quick fixes, as a one-off job or a small monthly plan.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('briefcase', 32) !!}<h3>Business website</h3><p>A professional site of up to five pages that tells people what you do and makes it easy to contact you.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('store', 32) !!}<h3>Online shop</h3><p>Sell online with payments, shipping and stock tracking, on WooCommerce or a custom Laravel store.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('rocket', 32) !!}<h3>Landing page</h3><p>One focused page for a product, an offer or a campaign, ready in about five days.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('spark', 32) !!}<h3>Redesign</h3><p>Give an old or slow site a modern look that works well on phones, without losing your content.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('wordpress', 32) !!}<h3>WordPress</h3><p>A site you can edit yourself: change text, photos and prices without calling a developer.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('wrench', 32) !!}<h3>Care &amp; fixes</h3><p>Updates, backups and quick fixes, as a one-off job or a small monthly plan.</p></div>
   </div>
 </section>
 
@@ -214,8 +223,8 @@
   <div class="proj-row-bar">
     <span class="proj-row-count" id="projCount" aria-live="polite"></span>
     <div class="proj-row-track" aria-hidden="true"><span class="proj-row-thumb" id="projThumb"></span></div>
-    <button type="button" class="row-arrow" id="projPrev" aria-label="Previous projects" aria-controls="projectsRow"><i class="fas fa-arrow-left"></i></button>
-    <button type="button" class="row-arrow" id="projNext" aria-label="Next projects" aria-controls="projectsRow"><i class="fas fa-arrow-right"></i></button>
+    <button type="button" class="row-arrow" id="projPrev" aria-label="Previous projects" aria-controls="projectsRow">{!! \App\Support\Icons::html('arrow-left', 18) !!}</button>
+    <button type="button" class="row-arrow" id="projNext" aria-label="Next projects" aria-controls="projectsRow">{!! \App\Support\Icons::html('arrow-right', 18) !!}</button>
   </div>
   <div class="proj-row-wrap at-start" id="projRowWrap">
     <div class="projects-row" id="projectsRow" tabindex="0" role="region" aria-label="Projects, scroll sideways to see more">
@@ -231,7 +240,7 @@
 <section class="services process" id="process">
   <div class="section-label">How It Works</div>
   <h2 class="section-title">From idea to <span>launch</span></h2>
-  <p class="swipe-hint" aria-hidden="true">Swipe <i class="fas fa-arrow-right"></i></p>
+  <p class="swipe-hint" aria-hidden="true">Swipe {!! \App\Support\Icons::html('arrow-right', 14) !!}</p>
   <div class="services-grid reveal-stagger phone-swipe">
     <div class="service-card"><span class="step-num">1</span><h3>Tell me what you need</h3><p>Send a message or a WhatsApp. I reply within a day with questions and a fixed price.</p></div>
     <div class="service-card"><span class="step-num">2</span><h3>I design it</h3><p>You see the design before anything is built, so there are no surprises.</p></div>
@@ -244,13 +253,13 @@
 <section class="services why" id="why">
   <div class="section-label">Why Work With Me</div>
   <h2 class="section-title">Simple, fast, <span>personal</span></h2>
-  <p class="swipe-hint" aria-hidden="true">Swipe <i class="fas fa-arrow-right"></i></p>
+  <p class="swipe-hint" aria-hidden="true">Swipe {!! \App\Support\Icons::html('arrow-right', 14) !!}</p>
   <div class="services-grid reveal-stagger phone-swipe">
-    <div class="service-card"><i class="fas fa-bolt"></i><h3>Fast delivery</h3><p>Landing pages in about five days, full business sites in about two weeks.</p></div>
-    <div class="service-card"><i class="fas fa-mobile-screen"></i><h3>Mobile-first</h3><p>Most of your customers will find you on a phone, so every page is designed for phones first.</p></div>
-    <div class="service-card"><i class="fas fa-pen-to-square"></i><h3>Easy to edit</h3><p>You can update text, photos and prices yourself, and I show you how.</p></div>
-    <div class="service-card"><i class="fas fa-language"></i><h3>English only</h3><p>I work with clients in English only.</p></div>
-    <div class="service-card"><i class="fas fa-handshake"></i><h3>One person, start to finish</h3><p>You talk directly to the person who designs and builds your site. No agency layers.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('bolt', 32) !!}<h3>Fast delivery</h3><p>Landing pages in about five days, full business sites in about two weeks.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('phone', 32) !!}<h3>Mobile-first</h3><p>Most of your customers will find you on a phone, so every page is designed for phones first.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('pen', 32) !!}<h3>Easy to edit</h3><p>You can update text, photos and prices yourself, and I show you how.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('languages', 32) !!}<h3>English only</h3><p>I work with clients in English only.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('handshake', 32) !!}<h3>One person, start to finish</h3><p>You talk directly to the person who designs and builds your site. No agency layers.</p></div>
   </div>
   <p class="why-cv">Want to know more about my background? <a href="/cv">See my CV →</a></p>
 </section>
@@ -263,15 +272,15 @@
     <div class="reveal contact-aside">
       <p class="contact-intro">Tell me what your business does and what you need. I reply within a day with a fixed price and a timeline. No obligation.</p>
       @php $hireLinks = array_values(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url']))); @endphp
-      <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
-      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
-      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English only</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">{!! \App\Support\Icons::html('whatsapp', 20) !!}</div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">{!! \App\Support\Icons::html('mail', 20) !!}</div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
+      <div class="contact-item"><div class="contact-item-icon">{!! \App\Support\Icons::html('pin', 20) !!}</div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English only</div></div></div>
       <div class="contact-socials">
-        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
-        <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
-        <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{!! \App\Support\Icons::html('facebook', 18) !!}</a>
+        <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{!! \App\Support\Icons::html('github', 18) !!}</a>
+        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{!! \App\Support\Icons::html('instagram', 18) !!}</a>
+        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{!! \App\Support\Icons::html('linkedin', 18) !!}</a>
+        <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">{!! \App\Support\Icons::html('whatsapp', 18) !!}</a>
       </div>
     </div>
     <div class="reveal form-slot">
@@ -287,8 +296,8 @@
         </div>
         <div class="form-group"><label class="form-label" for="cMsg">Message</label><textarea name="message" class="form-textarea" placeholder="What does your business do, and what do you need?" id="cMsg" required></textarea></div>
         <div class="send-row">
-          <button type="submit" class="btn btn-primary" id="sendBtn"><i class="fas fa-paper-plane"></i>Ask for a quote</button>
-          <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+          <button type="submit" class="btn btn-primary" id="sendBtn">{!! \App\Support\Icons::html('send', 16) !!}Ask for a quote</button>
+          <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('whatsapp', 16) !!}WhatsApp</a>
         </div>
         <p class="form-note">Reply within 24 h, free quote, no obligation.</p>
         <div id="formMsg" style="font-size:.82rem;display:none;margin-top:8px"></div>
@@ -305,7 +314,7 @@
 <!-- ===== PROJECT MODAL ===== -->
 <div class="modal" id="projectModal">
   <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">{!! \App\Support\Icons::html('x', 18) !!}</button>
     <h3 id="modalTitle"></h3>
     <p id="modalDesc"></p>
     <p id="modalDetails" style="font-size:.82rem"></p>
@@ -431,7 +440,7 @@ document.getElementById('contactForm').addEventListener('submit', async function
   const msg = document.getElementById('formMsg');
   const btn = document.getElementById('sendBtn');
   const formData = new FormData(this);
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+  btn.innerHTML = '{!! \App\Support\Icons::html('loader', 16, 'ico-spin') !!} Sending...';
   btn.disabled = true;
   msg.style.display = 'none';
   try {
@@ -449,14 +458,14 @@ document.getElementById('contactForm').addEventListener('submit', async function
     msg.style.display = 'block';
     msg.style.color = '#4ade80';
     msg.textContent = '✓ Message sent! I will get back to you soon.';
-    btn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+    btn.innerHTML = '{!! \App\Support\Icons::html('check', 16) !!} Sent!';
     btn.style.background = '#166534';
     this.reset();
   } catch (err) {
     msg.style.display = 'block';
     msg.style.color = 'var(--red)';
     msg.textContent = '⚠ ' + (err.message || 'Could not send. Check mail settings.');
-    btn.innerHTML = '<i class="fas fa-paper-plane"></i>Ask for a quote';
+    btn.innerHTML = '{!! \App\Support\Icons::html('send', 16) !!}Ask for a quote';
     btn.disabled = false;
   }
 });
@@ -488,7 +497,6 @@ document.getElementById('projectModal').addEventListener('click', e => { if (e.t
 </script>
 @include('partials.site-nav-script')
 @include('partials.whatsapp-button', ['pageLang' => 'en'])
-@include('partials.language-switcher', ['pageLang' => 'en'])
 @include('partials.chatbot')
 </body>
 </html>

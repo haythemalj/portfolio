@@ -75,7 +75,7 @@
     <p class="proof">@foreach(\App\Support\Pricing::proof($locale, $t['proof_item'], $t['proof_days']) as $part)<span>{{ $part }}</span>@endforeach</p>
     <p class="lead">{{ $t['lead'] }}</p>
     <div class="me">
-      <img src="/images/profile.jpg" alt="Haythem Aljane" width="80" height="80" decoding="async">
+      <img src="/images/profile.webp" alt="Portrait of Haythem Aljane" width="80" height="80" decoding="async">
       <p><b>{{ $t['portrait'] }}</b><span>{{ $t['location'] }}</span></p>
     </div>
     <div class="btns">

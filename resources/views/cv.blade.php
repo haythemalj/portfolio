@@ -48,11 +48,15 @@
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="{{ asset('images/profile.webp') }}" type="image/webp" media="(min-width: 768px)">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 @include('partials.site-styles')
 </head>
 <body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- ===== NAV ===== -->
 <aside class="leftnav" id="leftnav">
@@ -100,7 +104,7 @@
   </div>
 </aside>
 
-<main class="portfolio-main">
+<main class="portfolio-main" id="main-content">
 <section class="hero" id="cv-top">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
@@ -123,7 +127,10 @@
     </div>
     <div class="hero-img-wrap">
       <div class="hero-img-ring">
-        <img class="hero-avatar" src="{{ asset('images/profile.jpg') }}" alt="Haythem Aljane">
+        <picture>
+          <source media="(min-width: 768px)" srcset="{{ asset('images/profile.webp') }}" type="image/webp">
+          <img class="hero-avatar" alt="Portrait of Haythem Aljane" width="536" height="536" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        </picture>
       </div>
     </div>
   </div>

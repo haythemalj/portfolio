@@ -91,7 +91,7 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('Site vitrine dès 590', $fr);
         $this->assertStringContainsString('Landing page dès 290', $fr);
         $this->assertStringContainsString('En ligne en 5 à 15 jours', $fr);
-        $this->assertStringContainsString('src="/images/profile.jpg"', $fr);
+        $this->assertStringContainsString('src="/images/profile.webp"', $fr);
         $this->assertStringContainsString('je réponds moi-même sous 24 h', $fr);
         $this->assertStringContainsString('du monde entier, en français et en anglais', $fr);
         $this->assertStringContainsString('Écrire sur WhatsApp', $fr);
@@ -305,7 +305,9 @@ class SitePagesTest extends TestCase
     {
         // Landing page 5 days, business site 10, shop 15 (config/pricing.php).
         $html = $this->get('/')->getContent();
-        $this->assertStringContainsString('<h3>5–15</h3><p>Days to launch</p>', $html);
+        // The figures are plain text, not headings. 5 and 15 are the package delivery bounds.
+        $this->assertStringContainsString('<p class="hero-stat-value">5–15</p><p>Days to launch</p>', $html);
+        $this->assertStringNotContainsString('<h3>5–15</h3>', $html);
     }
 
     /** @dataProvider locales */
