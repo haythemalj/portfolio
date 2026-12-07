@@ -51,7 +51,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="{{ asset('images/profile.webp') }}" type="image/webp" media="(min-width: 768px)">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 @include('partials.site-styles')
 </head>
 <body>
@@ -66,40 +65,40 @@
 
   <div class="nav-links">
     <a href="/" class="nav-link" aria-label="Home">
-      <i class="fas fa-house"></i><span class="nav-label">Home</span>
+      {!! \App\Support\Icons::html('house', 18) !!}<span class="nav-label">Home</span>
     </a>
     <a href="#about" class="nav-link active" data-section="about" aria-label="About">
-      <i class="fas fa-user"></i><span class="nav-label">About</span>
+      {!! \App\Support\Icons::html('user', 18) !!}<span class="nav-label">About</span>
     </a>
     <a href="#experience" class="nav-link" data-section="experience" aria-label="Experience">
-      <i class="fas fa-briefcase"></i><span class="nav-label">Experience</span>
+      {!! \App\Support\Icons::html('briefcase', 18) !!}<span class="nav-label">Experience</span>
     </a>
     <a href="#resume" class="nav-link" data-section="resume" aria-label="Education">
-      <i class="fas fa-graduation-cap"></i><span class="nav-label">Education</span>
+      {!! \App\Support\Icons::html('graduation', 18) !!}<span class="nav-label">Education</span>
     </a>
     <a href="#certs" class="nav-link" data-section="certs" aria-label="Certificates">
-      <i class="fas fa-certificate"></i><span class="nav-label">Certificates</span>
+      {!! \App\Support\Icons::html('award', 18) !!}<span class="nav-label">Certificates</span>
     </a>
     <a href="#leadership" class="nav-link" data-section="leadership" aria-label="Leadership">
-      <i class="fas fa-people-group"></i><span class="nav-label">Leadership</span>
+      {!! \App\Support\Icons::html('users', 18) !!}<span class="nav-label">Leadership</span>
     </a>
     <a href="/#contact" class="nav-link" aria-label="Contact">
-      <i class="fas fa-envelope"></i><span class="nav-label">Contact</span>
+      {!! \App\Support\Icons::html('mail', 18) !!}<span class="nav-label">Contact</span>
     </a>
   </div>
 
   <div class="nav-bottom">
     <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" rel="noopener noreferrer" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
-      <i class="fab fa-linkedin-in"></i><span class="nav-social-label">LinkedIn</span>
+      {!! \App\Support\Icons::html('linkedin', 18) !!}<span class="nav-social-label">LinkedIn</span>
     </a>
     <a href="https://github.com/haythemalj" target="_blank" rel="noopener noreferrer" class="nav-social" title="GitHub" aria-label="GitHub">
-      <i class="fab fa-github"></i><span class="nav-social-label">GitHub</span>
+      {!! \App\Support\Icons::html('github', 18) !!}<span class="nav-social-label">GitHub</span>
     </a>
     <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-      <i class="fab fa-whatsapp"></i><span class="nav-social-label">WhatsApp</span>
+      {!! \App\Support\Icons::html('whatsapp', 18) !!}<span class="nav-social-label">WhatsApp</span>
     </a>
     <a href="/CV_Haythem_Aljane.pdf" download class="nav-social" style="color:var(--red)" aria-label="Download CV">
-      <i class="fas fa-download"></i><span class="nav-social-label" style="color:var(--red)">Download CV</span>
+      {!! \App\Support\Icons::html('download', 18) !!}<span class="nav-social-label" style="color:var(--red)">Download CV</span>
     </a>
   </div>
 </aside>
@@ -115,14 +114,14 @@
       <div class="hero-typed-wrap">I am a <span id="typed-text"></span><span class="cursor-blink">|</span></div>
       <p class="hero-desc">Remote Web UI/UX Designer and E-commerce Developer working with clients in Europe, the USA and worldwide. I combine interface design, web development, and marketing skills to create useful digital experiences.</p>
       <div class="hero-btns">
-        <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary"><i class="fas fa-download"></i>Download CV (PDF)</a>
-        <a href="/#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i>Contact me</a>
+        <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary">{!! \App\Support\Icons::html('download', 18) !!}Download CV (PDF)</a>
+        <a href="/#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Contact me</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><h3>UI/UX</h3><p>Interface Design</p></div>
-        <div class="hero-stat"><h3>Web</h3><p>Development</p></div>
-        <div class="hero-stat"><h3>Shop</h3><p>E-commerce</p></div>
-        <div class="hero-stat"><h3>EN</h3><p>English only</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">UI/UX</p><p>Interface Design</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">Web</p><p>Development</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">Shop</p><p>E-commerce</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">EN</p><p>English only</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">
@@ -198,7 +197,7 @@
       <h3>Ready to review my experience?</h3>
       <p>Download my latest CV for a clear overview of my education, technical skills, projects, and leadership experience.</p>
     </div>
-    <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary"><i class="fas fa-file-arrow-down"></i>Download CV</a>
+    <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary">{!! \App\Support\Icons::html('download', 18) !!}Download CV</a>
   </div>
 </section>
 

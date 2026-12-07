@@ -10,7 +10,7 @@
 .chatbot-head img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--red)}
 .chatbot-head-title{font-weight:600;color:#fff;font-size:.95rem}
 .chatbot-head-sub{font-size:.72rem;color:#9a9a9a}
-.chatbot-close{margin-left:auto;background:none;border:none;color:#aaa;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.chatbot-close{margin-left:auto;background:none;border:none;color:#aaa;cursor:pointer;width:44px;height:44px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chatbot-close:hover{color:#fff}
 .chatbot-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .chatbot-msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:.86rem;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
@@ -25,9 +25,10 @@
 .chatbot-suggestions button{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 11px;font-size:.75rem;cursor:pointer;font-family:inherit}
 .chatbot-suggestions button:hover{border-color:var(--red);color:#fff}
 .chatbot-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}
-.chatbot-input{flex:1;background:var(--dark);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:#fff;padding:10px 12px;font-family:inherit;font-size:.86rem;resize:none;max-height:90px}
-.chatbot-input:focus{outline:none;border-color:var(--red)}
-.chatbot-send{background:var(--red);border:none;color:#fff;border-radius:10px;width:44px;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.chatbot-input{flex:1;background:var(--dark);border:1px solid rgba(255,255,255,.08);border-radius:10px;color:#fff;padding:12px;font-family:inherit;font-size:.86rem;line-height:1.3;resize:none;min-height:44px;max-height:90px}
+.chatbot-input:focus{border-color:var(--red)}
+.chatbot-input:focus-visible{outline:2px solid #ff4d4d;outline-offset:3px}
+.chatbot-send{background:var(--red);border:none;color:#fff;border-radius:10px;width:44px;height:44px;min-width:44px;min-height:44px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .chatbot-send:disabled{opacity:.5;cursor:not-allowed}
 /* Bottom-left keeps clear of the WhatsApp button and language switcher on the right. Below 768px the site nav sits at the bottom (70px), so lift the chat above it. */
 .chatbot-toggle .chat-ico-close{display:none}

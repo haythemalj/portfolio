@@ -435,6 +435,7 @@ h2.section-title span{color:var(--red)}
 .contact-item-icon{width:44px;height:44px;background:rgba(229,0,0,.1);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--red-label);flex-shrink:0}
 .contact-item-label{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .contact-item-value{font-size:.88rem;color:var(--white);font-weight:500}
+.contact-item-value a{display:inline-flex;align-items:center;min-height:44px;padding:8px 0}
 .contact-socials{display:flex;gap:10px;margin-top:28px}
 .social-link{width:44px;height:44px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.3s;font-size:.88rem}
 .social-link:hover{background:var(--red);color:var(--white);border-color:var(--red);transform:translateY(-3px)}
@@ -443,6 +444,7 @@ h2.section-title span{color:var(--red)}
 .form-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .form-input,.form-textarea{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:13px 16px;color:var(--white);font-family:'Outfit',sans-serif;font-size:.9rem;transition:.3s;outline:none}
 .form-input:focus,.form-textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,0,0,.09)}
+.form-input:focus-visible,.form-textarea:focus-visible{outline:2px solid #ff4d4d;outline-offset:3px}
 .form-textarea{resize:vertical;min-height:130px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
@@ -456,7 +458,7 @@ h2.section-title span{color:var(--red)}
 .service-card p{color:var(--muted);font-size:.85rem;line-height:1.7}
 .step-num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:rgba(229,0,0,.12);color:var(--red);font-weight:700;font-size:1.1rem;margin-bottom:16px}
 .why-cv{margin-top:28px;color:var(--muted);font-size:.92rem}
-.why-cv a{color:var(--red);font-weight:600;text-decoration:none}
+.why-cv a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--red-label);font-weight:600;text-decoration:none}
 .why-cv a:hover{text-decoration:underline}
 
 /* ===== STATS ===== */
@@ -484,10 +486,10 @@ footer{background:var(--dark);border-top:1px solid var(--border);padding:36px 70
 .footer-copy span{color:var(--red)}
 .footer-links{display:flex;gap:22px}
 .case-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-6px 0 22px;font-size:.85rem;color:var(--muted)}
-.case-links a{border:1px solid var(--border);border-radius:999px;padding:4px 12px;color:#ddd;transition:border-color .2s,color .2s}
+.case-links a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--border);border-radius:999px;padding:0 14px;color:#ddd;transition:border-color .2s,color .2s}
 .case-links a:hover{border-color:var(--red);color:#fff}
 .case-links a.all{border-color:var(--red);color:#fff}
-.footer-links a{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.footer-links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 8px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .3s}
 .footer-links a:hover{color:var(--red)}
 /* Keep the footer and contact column inside small phone screens */
 .footer-links{flex-wrap:wrap;justify-content:center;gap:10px 22px}
@@ -612,7 +614,9 @@ h2.section-title.inview::after{transform:scaleX(1)}
 /* Homepage punch list: tap targets, focus, small-label contrast, phone chrome. */
 .skip-link{position:absolute;left:16px;top:0;transform:translateY(-140%);z-index:10000;background:#fff;color:#080808;font-weight:700;padding:10px 16px;border-radius:0 0 10px 10px;text-decoration:none}
 .skip-link:focus,.skip-link:focus-visible{transform:none}
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid #ff4d4d;outline-offset:3px}
+.form-input,.form-textarea,.btn,button{transition-property:background,background-color,color,border-color,box-shadow,transform,opacity}
 .ico-spin{animation:spin .8s linear infinite}
 .nav-link,.nav-social{min-width:44px;min-height:44px}
 .nav-link svg,.btn svg,.social-link svg,.swipe-hint svg{display:block;flex-shrink:0}
@@ -625,10 +629,18 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .page-home .hero h1{font-size:clamp(2.55rem,6vw,4.6rem);line-height:.95;max-width:11em}
 @media(min-width:961px){
   .page-home .hero-tools{height:0;overflow:visible}
+  .page-home .lsw{position:fixed;top:86px;right:20px;bottom:auto;left:auto}
+  .page-home .lsw-btn{min-width:44px;min-height:44px;height:44px}
+  .page-home .lsw-menu{top:calc(100% + 8px);bottom:auto}
 }
 @media(max-width:960px){
+  html{scroll-padding-top:16px;scroll-padding-bottom:104px}
   body{padding-top:0;padding-bottom:152px}
-  .page-home{padding-bottom:210px}
+  .page-home{padding-bottom:104px}
+  .page-home #contact,.page-home #faq,.page-home .faq-item,.page-home .form-textarea,.page-home footer{scroll-margin-bottom:104px}
+  .page-home .faq-a{padding-bottom:20px}
+  body.contact-clear .wa-float,
+  body.contact-clear .chatbot-toggle:not([aria-expanded="true"]){opacity:0;visibility:hidden;pointer-events:none}
   .hero{align-items:flex-start;min-height:0;padding-top:28px}
   .hero-scroll{display:none}
   .hero-stats{margin-top:18px}

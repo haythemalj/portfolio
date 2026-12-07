@@ -1,29 +1,43 @@
 <script>
 // Shared by the homepage and the CV page: active link on scroll, reveal animations, navbar.
-// Phone: the tab bar sits at the bottom, so the current item is the last section
-// whose top has entered the area above that bar. Desktop keeps a line near the top.
+// The active tab is the section under the top of the viewport, just below the
+// header. On phones the bar is at the bottom, so the probe stays near the top
+// and a section with no tab (such as "why") does not hand the highlight to the next one.
 function syncSectionNav(){
   const phone=window.matchMedia('(max-width:960px)').matches;
   const nav=document.querySelector('.leftnav');
-  const navTop=nav?nav.getBoundingClientRect().top:innerHeight;
-  const limit=phone&&navTop>0&&navTop<innerHeight?navTop:innerHeight;
-  // A section counts once its heading is well above the bottom bar, so a
-  // sliver of the next section does not steal the highlight.
-  const line=phone?Math.max(0,limit-96):120;
+  let line=24;
+  if(!phone&&nav){
+    const bottom=nav.getBoundingClientRect().bottom;
+    if(bottom>0&&bottom<innerHeight*0.45)line=bottom+8;
+  }
+  const linked=new Set([...document.querySelectorAll('.nav-link[data-section]')].map(a=>a.dataset.section));
   let current=null;
   document.querySelectorAll('section[id]').forEach(s=>{
-    const r=s.getBoundingClientRect();
-    if(phone){if(r.top<=line)current=s.id;}
-    else if(r.top<=line&&r.bottom>line)current=s.id;
+    if(s.getBoundingClientRect().top<=line&&linked.has(s.id))current=s.id;
   });
   if(!current)return;
   document.querySelectorAll('.nav-link[data-section]').forEach(a=>{
     a.classList.toggle('active',a.dataset.section===current);
   });
 }
-addEventListener('scroll',syncSectionNav,{passive:true});
-addEventListener('resize',syncSectionNav);
-syncSectionNav();
+// On phones, the chat and WhatsApp floats cover the contact form and FAQ.
+// Hide them while that section is on screen or a field in it is focused.
+function syncContactChrome(){
+  const contact=document.getElementById('contact');
+  const phone=window.matchMedia('(max-width:960px)').matches;
+  if(!contact||!phone){document.body.classList.remove('contact-clear');return;}
+  const r=contact.getBoundingClientRect();
+  const overlaps=r.top<innerHeight-72&&r.bottom>48;
+  const focused=contact.contains(document.activeElement);
+  document.body.classList.toggle('contact-clear',overlaps||focused);
+}
+function syncChrome(){syncSectionNav();syncContactChrome();}
+addEventListener('scroll',syncChrome,{passive:true});
+addEventListener('resize',syncChrome);
+addEventListener('focusin',syncContactChrome);
+addEventListener('focusout',()=>setTimeout(syncContactChrome,0));
+syncChrome();
 // Reveal on scroll. Elements that come into view together appear one after another;
 // once shown, the reveal classes are removed so hover effects run without delay.
 const revealObs=new IntersectionObserver(entries=>{
