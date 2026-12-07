@@ -118,7 +118,7 @@
         <div class="hero-stat"><h3>UI/UX</h3><p>Interface Design</p></div>
         <div class="hero-stat"><h3>Web</h3><p>Development</p></div>
         <div class="hero-stat"><h3>Shop</h3><p>E-commerce</p></div>
-        <div class="hero-stat"><h3>3</h3><p>Languages</p></div>
+        <div class="hero-stat"><h3>EN</h3><p>English only</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">
@@ -142,7 +142,7 @@
         <div class="about-info-item"><div class="label">Name</div><div class="value">Haythem Aljane</div></div>
         <div class="about-info-item"><div class="label">Location</div><div class="value">Remote · Working worldwide</div></div>
         <div class="about-info-item"><div class="label">Status</div><div class="value" style="color:var(--red)">Open to Opportunities</div></div>
-        <div class="about-info-item"><div class="label">Languages</div><div class="value">AR · EN · FR</div></div>
+        <div class="about-info-item"><div class="label">Languages</div><div class="value">English only</div></div>
         <div class="about-info-item"><div class="label">Email</div><div class="value" style="font-size:.76rem">haythem@haythemdev.site</div></div>
       </div>
     </div>

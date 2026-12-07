@@ -316,6 +316,121 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('Game UI design', $html);
     }
 
+    public function test_contact_faq_is_english_only_and_only_on_the_homepage()
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $faq = \App\Support\Faq::text('en');
+        $this->assertCount(7, $faq['items']);
+        $this->assertTrue($faq['schema']);
+        $this->assertSame(7, substr_count($html, 'class="faq-item"'));
+        $this->assertStringContainsString('id="faq"', $html);
+        $this->assertStringContainsString('min-height:44px', $html);
+        $this->assertStringContainsString('summary:focus-visible', $html);
+        $this->assertStringContainsString('#ff4d4d', $html);
+        $this->assertStringContainsString('"@type":"FAQPage"', $html);
+        $this->assertStringContainsString('"text":"The site is in English, and visitors can translate it into other languages with the globe button."', $html);
+        $this->assertStringNotContainsString('"text":"I work with clients in English only."', $html);
+        $this->assertStringNotContainsString('[CONFIRM', $html);
+        $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html);
+        $this->assertStringNotContainsString('wa.me', $html);
+        foreach ([
+            'in English only',
+            'I work with clients in English only.',
+            'English only',
+        ] as $line) {
+            $this->assertStringContainsString($line, $html);
+        }
+        foreach ([
+            'in English and French',
+            'in English, French or Arabic',
+            'Three languages',
+            'I work in English, French and Arabic',
+            'Up to 2 languages',
+            '>3</h3><p>Languages</p>',
+        ] as $old) {
+            $this->assertStringNotContainsString($old, $html);
+        }
+        $contactAt = strpos($html, 'id="contact"');
+        $contact = substr($html, $contactAt, strpos($html, '</section>', $contactAt) - $contactAt);
+        $this->assertLessThan(strpos($contact, 'id="faq"'), strpos($contact, 'id="contactForm"'));
+        $this->assertStringContainsString('grid-template-areas:"aside aside" "faq form"', $html);
+        $this->assertStringContainsString('grid-template-areas:"aside" "form" "faq"', $html);
+        $this->assertStringContainsString('padding-inline-end:56px', $html);
+        $this->assertStringContainsString('aria-labelledby="faq-label faq-title"', $html);
+        $this->assertStringContainsString('"knowsLanguage":["English"]', $html);
+        $cv = $this->get('/cv')->assertOk()->getContent();
+        $this->assertStringContainsString('"knowsLanguage":["English"]', $cv);
+        $this->assertStringContainsString('English only', $cv);
+        $this->assertStringNotContainsString('AR · EN · FR', $cv);
+        $this->assertStringNotContainsString('"knowsLanguage":["English","French","Arabic"]', $cv);
+        foreach ($faq['items'] as $item) {
+            $this->assertStringContainsString(e($item['q']), $html);
+            $this->assertStringContainsString(e($item['a']), $html);
+        }
+        $language = collect($faq['items'])->firstWhere('q', 'Which languages can the site be in?');
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $language['a']);
+
+        foreach (['fr', 'ar', 'tr'] as $locale) {
+            $page = $this->get('/'.$locale)->assertOk()->getContent();
+            $this->assertStringNotContainsString('id="faq"', $page, $locale);
+            $this->assertStringNotContainsString('FAQPage', $page, $locale);
+            $this->assertStringNotContainsString('class="faq-item"', $page, $locale);
+            $this->assertStringNotContainsString('contact-pair', $page, $locale);
+        }
+    }
+
+    public function test_contact_faq_omits_a_missing_pricing_line_instead_of_failing()
+    {
+        $current = collect(\App\Support\Faq::text('en')['items']);
+        $this->assertStringContainsString('Easy to edit yourself.', $current->firstWhere('q', 'Can I edit the site myself?')['a']);
+        $this->assertStringContainsString('Up to 5 pages (WordPress or Laravel).', $current->firstWhere('q', 'Can I edit the site myself?')['a']);
+        $this->assertStringContainsString('Online shop: 30 days of support.', $current->firstWhere('q', 'What happens after the site goes live?')['a']);
+
+        $logged = [];
+        \Illuminate\Support\Facades\Event::listen(
+            \Illuminate\Log\Events\MessageLogged::class,
+            function ($event) use (&$logged) {
+                $logged[] = $event;
+            }
+        );
+
+        config([
+            'pricing.text.en.packages.business.features' => ['A rewritten feature list'],
+            'pricing.text.en.packages.shop.features' => ['A rewritten shop list'],
+        ]);
+
+        $faq = \App\Support\Faq::text('en');
+        $items = collect($faq['items']);
+        $edit = $items->firstWhere('q', 'Can I edit the site myself?');
+        $after = $items->firstWhere('q', 'What happens after the site goes live?');
+
+        $this->assertCount(7, $faq['items']);
+        $this->assertStringNotContainsString('Easy to edit yourself', $edit['a']);
+        $this->assertStringNotContainsString('Up to 5 pages', $edit['a']);
+        $this->assertStringContainsString('You can update text, photos and prices yourself, and I show you how.', $edit['a']);
+        $this->assertStringContainsString('A site you can edit yourself: change text, photos and prices without calling a developer.', $edit['a']);
+        $this->assertStringNotContainsString('30 days of support', $after['a']);
+        $this->assertStringNotContainsString('Online shop:', $after['a']);
+        $this->assertStringContainsString('Your site goes live on your domain, and I stay available for fixes and updates.', $after['a']);
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $items->firstWhere('q', 'Which languages can the site be in?')['a']);
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringNotContainsString('Pricing feature not found', $html);
+        $this->assertStringContainsString('You can update text, photos and prices yourself, and I show you how.', $html);
+
+        $phrases = [];
+        foreach ($logged as $event) {
+            if ($event->level === 'warning' && $event->message === 'FAQ pricing feature is missing.') {
+                $phrases[] = $event->context['phrase'];
+            }
+        }
+        $this->assertEqualsCanonicalizing(
+            ['Easy to edit yourself', 'Up to 5 pages', '30 days of support'],
+            array_values(array_unique($phrases))
+        );
+        $this->assertGreaterThanOrEqual(3, count($phrases));
+    }
+
     /** @dataProvider locales */
     public function test_translated_why_list_speaks_to_business_owners($locale)
     {

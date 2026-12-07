@@ -15,7 +15,7 @@ class SiteSchema
             'image' => $siteUrl.'/images/profile.jpg',
             'jobTitle' => 'Web UI/UX Designer and E-commerce Developer',
             'description' => 'Remote Web UI/UX Designer and E-commerce Developer working with clients in Europe, the USA and worldwide.',
-            'knowsLanguage' => ['English', 'French', 'Arabic'],
+            'knowsLanguage' => ['English'],
             'hasOccupation' => [
                 '@type' => 'Occupation',
                 'name' => 'Web UI/UX Designer and E-commerce Developer',

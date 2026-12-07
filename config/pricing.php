@@ -46,7 +46,7 @@ return [
                 'business' => [
                     'name' => 'Business website',
                     'desc' => 'A complete website for a company, shop, clinic or freelancer.',
-                    'features' => ['Up to 5 pages (WordPress or Laravel)', 'Easy to edit yourself', 'SEO setup + Google Search Console', 'Contact form, WhatsApp and map', 'Up to 2 languages', '2 rounds of changes'],
+                    'features' => ['Up to 5 pages (WordPress or Laravel)', 'Easy to edit yourself', 'SEO setup + Google Search Console', 'Contact form, WhatsApp and map', 'English only', '2 rounds of changes'],
                 ],
                 'shop' => [
                     'name' => 'Online shop',

@@ -6,7 +6,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English, French or Arabic. Remote, worldwide.">
+<meta name="description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
 <title>Haythem Aljane | Websites for Small Businesses</title>
@@ -26,7 +26,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
 <meta property="og:title" content="Haythem Aljane | Websites for Small Businesses">
-<meta property="og:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English, French or Arabic. Remote, worldwide.">
+<meta property="og:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
 <meta property="og:url" content="{{ $siteUrl }}/">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,7 @@
 <meta property="og:image:alt" content="Haythem Aljane, websites for small businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Haythem Aljane | Websites for Small Businesses">
-<meta name="twitter:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English, French or Arabic. Remote, worldwide.">
+<meta name="twitter:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -145,7 +145,7 @@
       <div class="hero-typed-wrap"><span>Websites for small businesses</span></div>
       {{-- Proof line: prices and delivery times from config/pricing.php. --}}
       <p class="hero-proof">@foreach(\App\Support\Pricing::proof('en', ':name from :price', 'Live in :min–:max days') as $part)<span>{{ $part }}</span>@endforeach</p>
-      <p class="hero-desc">Clear websites and online shops, fast on phones and easy to update, at a fixed price. I work remotely with businesses worldwide, in English and French, and reply myself within 24 h.</p>
+      <p class="hero-desc">Clear websites and online shops, fast on phones and easy to update, at a fixed price. I work remotely with businesses worldwide, in English only, and reply myself within 24 h.</p>
       <div class="hero-btns">
         <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow"><i class="fab fa-whatsapp"></i>Message me on WhatsApp</a>
         <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i>Get a quote</a>
@@ -154,7 +154,7 @@
         <div class="hero-stat"><h3>5–15</h3><p>Days to launch</p></div>
         <div class="hero-stat"><h3>€290</h3><p>Prices from</p></div>
         <div class="hero-stat"><h3>Mobile</h3><p>First design</p></div>
-        <div class="hero-stat"><h3>3</h3><p>Languages</p></div>
+        <div class="hero-stat"><h3>EN</h3><p>English only</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">
@@ -249,7 +249,7 @@
     <div class="service-card"><i class="fas fa-bolt"></i><h3>Fast delivery</h3><p>Landing pages in about five days, full business sites in about two weeks.</p></div>
     <div class="service-card"><i class="fas fa-mobile-screen"></i><h3>Mobile-first</h3><p>Most of your customers will find you on a phone, so every page is designed for phones first.</p></div>
     <div class="service-card"><i class="fas fa-pen-to-square"></i><h3>Easy to edit</h3><p>You can update text, photos and prices yourself, and I show you how.</p></div>
-    <div class="service-card"><i class="fas fa-language"></i><h3>Three languages</h3><p>I work in English, French and Arabic, and can build your site in more than one.</p></div>
+    <div class="service-card"><i class="fas fa-language"></i><h3>English only</h3><p>I work with clients in English only.</p></div>
     <div class="service-card"><i class="fas fa-handshake"></i><h3>One person, start to finish</h3><p>You talk directly to the person who designs and builds your site. No agency layers.</p></div>
   </div>
   <p class="why-cv">Want to know more about my background? <a href="/cv">See my CV →</a></p>
@@ -259,13 +259,13 @@
 <section class="contact" id="contact">
   <div class="section-label">Get a Quote</div>
   <h2 class="section-title">Tell me about <span>your project</span></h2>
-  <div class="contact-grid">
-    <div class="reveal">
+  <div class="contact-grid contact-with-faq">
+    <div class="reveal contact-aside">
       <p class="contact-intro">Tell me what your business does and what you need. I reply within a day with a fixed price and a timeline. No obligation.</p>
       @php $hireLinks = array_values(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url']))); @endphp
       <div class="contact-item"><div class="contact-item-icon"><i class="fab fa-whatsapp"></i></div><div><div class="contact-item-label">WhatsApp</div><div class="contact-item-value"><a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" style="color:inherit">Chat with me on WhatsApp →</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
-      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English and French</div></div></div>
+      <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-location-dot"></i></div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English only</div></div></div>
       <div class="contact-socials">
         <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
         <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
@@ -274,7 +274,7 @@
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
       </div>
     </div>
-    <div class="reveal">
+    <div class="reveal form-slot">
       <form class="contact-form" id="contactForm" action="{{ route('contact.send') }}" method="POST">
         @csrf
         <div class="form-row">
@@ -293,6 +293,9 @@
         <p class="form-note">Reply within 24 h, free quote, no obligation.</p>
         <div id="formMsg" style="font-size:.82rem;display:none;margin-top:8px"></div>
       </form>
+    </div>
+    <div class="faq-slot">
+      @include('partials.faq', ['faqLang' => 'en'])
     </div>
   </div>
 </section>
