@@ -53,13 +53,13 @@ What he offers: websites and online shops for small businesses. Clear, fast on p
 Role: Remote Web UI/UX Designer and E-commerce Developer, working with clients in Europe, the USA and worldwide.
 Location: Remote, working worldwide.
 Status: Open to client projects and to web and UI/UX opportunities.
-Languages: Arabic, French, English (English certified CEFR B2, Imperial English UK, 2025). He can build a site in more than one language.
+Languages: English only. He works with clients in English only.
 
 Services: business websites (up to five pages), online shops (WooCommerce or a custom Laravel store, with payments, shipping and stock tracking), landing pages (ready in about five days), redesigns of old or slow sites, WordPress sites the owner can edit, care and fixes (one-off or a small monthly plan).
 
 How a project works: 1) The client describes what they need by message or WhatsApp; he replies within a day with questions and a fixed price. 2) He designs it and the client sees the design before anything is built. 3) Two rounds of changes are included; the client tries the site on their own phone. 4) The site goes live on the client's domain and he stays available for fixes and updates. Payment: 50% to begin, 50% when the client is happy. An exact quote comes before any work starts.
 
-Why clients pick him: landing pages in about five days and full business sites in about two weeks; every page designed for phones first; clients can edit text, photos and prices themselves and he shows them how; works in English, French and Arabic; one person from start to finish, no agency layers.
+Why clients pick him: landing pages in about five days and full business sites in about two weeks; every page designed for phones first; clients can edit text, photos and prices themselves and he shows them how; works with clients in English only; one person from start to finish, no agency layers.
 
 Background: BTS in Marketing and Multimedia. Combines interface design, web development, e-commerce content, and digital creative work.
 

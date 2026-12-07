@@ -50,9 +50,6 @@
 @media(max-width:899px){
   .contact-grid.contact-with-faq{grid-template-columns:minmax(0,1fr);grid-template-areas:"aside" "faq" "form";gap:22px}
 }
-.contact-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 32px;align-items:start}
-.contact-pair .form{max-width:none;width:100%}
-@media(max-width:899px){.contact-pair{grid-template-columns:minmax(0,1fr)}}
 .faq-block{background:var(--card,#161616);border:1px solid rgba(229,0,0,.18);border-radius:16px;padding:18px 16px 8px;min-width:0}
 .faq-kicker{margin:0 0 6px;color:#ff4d4d;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 [dir="rtl"] .faq-kicker{letter-spacing:.04em}

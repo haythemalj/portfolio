@@ -316,35 +316,55 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('Game UI design', $html);
     }
 
-    public function test_contact_faq_repeats_only_facts_already_on_the_site()
+    public function test_contact_faq_is_english_only_and_only_on_the_homepage()
     {
-        $pages = ['/' => 'en', '/fr' => 'fr', '/ar' => 'ar', '/tr' => 'tr'];
-        foreach ($pages as $url => $lang) {
-            $html = $this->get($url)->assertOk()->getContent();
-            $faq = \App\Support\Faq::text($lang);
-            $this->assertGreaterThanOrEqual(5, count($faq['items']), $url);
-            $this->assertLessThanOrEqual(7, count($faq['items']), $url);
-            $this->assertTrue($faq['schema'], $url);
-            $this->assertSame(count($faq['items']), substr_count($html, 'class="faq-item"'), $url);
-            $this->assertStringContainsString('id="faq"', $html, $url);
-            $this->assertStringContainsString('min-height:44px', $html, $url);
-            $this->assertStringContainsString('summary:focus-visible', $html, $url);
-            $this->assertStringContainsString('#ff4d4d', $html, $url);
-            $this->assertStringContainsString('"@type":"FAQPage"', $html, $url);
-            $this->assertStringNotContainsString('[CONFIRM', $html, $url);
-            $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html, $url);
-            $this->assertStringNotContainsString('wa.me', $html, $url);
-            $this->assertStringContainsString('/whatsapp?lang='.$lang, $html, $url);
-            $this->assertStringContainsString(config('pricing.text.'.$lang.'.note'), $html, $url);
-            $contactAt = strpos($html, 'id="contact"');
-            $contact = substr($html, $contactAt, strpos($html, '</section>', $contactAt) - $contactAt);
-            $formId = $url === '/' ? 'id="contactForm"' : 'id="landingForm"';
-            $this->assertLessThan(strpos($contact, $formId), strpos($contact, 'id="faq"'), $url);
-            foreach ($faq['items'] as $item) {
-                $this->assertStringContainsString(e($item['q']), $html, $url);
-                $this->assertStringContainsString(e($item['a']), $html, $url);
-                $this->assertStringNotContainsString('[CONFIRM', $item['a'], $url);
-            }
+        $html = $this->get('/')->assertOk()->getContent();
+        $faq = \App\Support\Faq::text('en');
+        $this->assertCount(7, $faq['items']);
+        $this->assertTrue($faq['schema']);
+        $this->assertSame(7, substr_count($html, 'class="faq-item"'));
+        $this->assertStringContainsString('id="faq"', $html);
+        $this->assertStringContainsString('min-height:44px', $html);
+        $this->assertStringContainsString('summary:focus-visible', $html);
+        $this->assertStringContainsString('#ff4d4d', $html);
+        $this->assertStringContainsString('"@type":"FAQPage"', $html);
+        $this->assertStringContainsString('"text":"I work with clients in English only."', $html);
+        $this->assertStringNotContainsString('[CONFIRM', $html);
+        $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html);
+        $this->assertStringNotContainsString('wa.me', $html);
+        foreach ([
+            'in English only',
+            'I work with clients in English only.',
+            'English only',
+        ] as $line) {
+            $this->assertStringContainsString($line, $html);
+        }
+        foreach ([
+            'in English and French',
+            'in English, French or Arabic',
+            'Three languages',
+            'I work in English, French and Arabic',
+            'Up to 2 languages',
+            '>3</h3><p>Languages</p>',
+        ] as $old) {
+            $this->assertStringNotContainsString($old, $html);
+        }
+        $contactAt = strpos($html, 'id="contact"');
+        $contact = substr($html, $contactAt, strpos($html, '</section>', $contactAt) - $contactAt);
+        $this->assertLessThan(strpos($contact, 'id="contactForm"'), strpos($contact, 'id="faq"'));
+        foreach ($faq['items'] as $item) {
+            $this->assertStringContainsString(e($item['q']), $html);
+            $this->assertStringContainsString(e($item['a']), $html);
+        }
+        $language = collect($faq['items'])->firstWhere('q', 'Which languages can the site be in?');
+        $this->assertSame('I work with clients in English only.', $language['a']);
+
+        foreach (['fr', 'ar', 'tr'] as $locale) {
+            $page = $this->get('/'.$locale)->assertOk()->getContent();
+            $this->assertStringNotContainsString('id="faq"', $page, $locale);
+            $this->assertStringNotContainsString('FAQPage', $page, $locale);
+            $this->assertStringNotContainsString('class="faq-item"', $page, $locale);
+            $this->assertStringNotContainsString('contact-pair', $page, $locale);
         }
     }
 

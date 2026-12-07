@@ -3,19 +3,18 @@
 namespace App\Support;
 
 /**
- * Contact-form FAQ. Every answer is built from copy that is already on the
- * site (pricing packages, the process steps, and the translated landing text).
+ * Homepage contact-form FAQ. Answers are built from the English homepage
+ * and the English price list. The /fr, /ar, and /tr pages do not use it.
  */
 class Faq
 {
-    public static function text(string $lang): array
+    public static function text(string $lang = 'en'): array
     {
-        $copy = config('faq.'.$lang) ?? config('faq.en');
-        $lang = config('faq.'.$lang) ? $lang : 'en';
+        $copy = config('faq.en');
         $items = [];
 
         foreach ($copy['items'] as $key => $question) {
-            $answer = self::answer($key, $lang);
+            $answer = self::answer($key, 'en');
             $items[] = [
                 'q' => $question,
                 'a' => $answer,
@@ -28,7 +27,7 @@ class Faq
         return [
             'kicker' => $copy['kicker'],
             'title' => $copy['title'],
-            'wa_label' => $lang === 'en' ? config('faq.en.wa_label') : config('landing.'.$lang.'.btn_whatsapp'),
+            'wa_label' => config('faq.en.wa_label'),
             'items' => $items,
             // FAQPage schema is only for answers with no open questions.
             'schema' => str_contains($blob, '[CONFIRM') ? null : true,
@@ -71,7 +70,6 @@ class Faq
             case 'languages':
                 return self::join([
                     self::snippet($lang, 'why_lang'),
-                    $business['name'].': '.$business['features'][4],
                 ]);
             case 'changes':
                 return self::join([
@@ -121,40 +119,15 @@ class Faq
     private static function proofDays(string $lang): string
     {
         $days = array_column(config('pricing.packages'), 'days');
-        $template = $lang === 'en'
-            ? config('faq.en.proof_days')
-            : config('landing.'.$lang.'.proof_days');
+        $template = config('faq.en.proof_days');
 
         return str_replace([':min', ':max'], [(string) min($days), (string) max($days)], $template);
     }
 
-    /**
-     * A sentence already published on the page. English lives in config/faq.php
-     * (copied from home.blade.php). Other languages come from config/landing.php.
-     */
+    /** A sentence copied from the English homepage (config/faq.php). */
     private static function snippet(string $lang, string $key): string
     {
-        if ($lang === 'en') {
-            return config('faq.en.snippets.'.$key);
-        }
-
-        $t = config('landing.'.$lang);
-
-        switch ($key) {
-            case 'why_fast': return $t['why'][0];
-            case 'why_edit': return $t['why'][2];
-            case 'why_lang': return $t['why'][3];
-            case 'wp': return $t['services'][4][1];
-            case 'care': return $t['services'][5][1];
-            case 'process_design': return $t['process'][1][1];
-            case 'process_review': return $t['process'][2][1];
-            case 'process_launch': return $t['process'][3][1];
-            case 'process_start': return $t['process'][0][1];
-            case 'contact_intro': return $t['contact_text'];
-            case 'free_quote': return $t['f_note'];
-        }
-
-        throw new \InvalidArgumentException('Unknown FAQ snippet: '.$key);
+        return config('faq.en.snippets.'.$key);
     }
 
     private static function join(array $parts): string
