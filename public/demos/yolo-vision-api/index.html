@@ -21,66 +21,144 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "YOLO Vision Detection API", "description": "Simulated demo of a YOLO object-detection REST API: send a sample scene, receive bounding boxes and JSON.", "url": "https://haythemdev.site/demos/yolo-vision-api/", "image": "https://haythemdev.site/images/projects/yolo-api.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "Python, FastAPI, YOLOv8, OpenCV, REST API"}</script>
 
 <meta name="description" content="Simulated demo of a YOLO object-detection REST API: send a sample scene, receive bounding boxes and JSON.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0f0d;--card:#10171a;--line:#1e2a2e;--acc:#39ff88;--acc2:#5ad1ff;--warn:#ffb347;--text:#e6f1ec;--muted:#7f9690}
+:root{--bg:#050807;--card:#0b100f;--card2:#0f1614;--line:rgba(160,255,200,.1);--acc:#4ade80;--acc2:#38bdf8;--warn:#fbbf24;--text:#ecf5f0;--muted:#8aa198}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
-code,pre,.mono{font-family:'JetBrains Mono',monospace}
-.demo-bar{background:#05090a;color:#9fb5ad;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.demo-bar a{color:var(--acc);text-decoration:none}
-header{padding:50px 6vw 30px}
-.tag{display:inline-block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);border:1px solid var(--acc);padding:5px 12px;border-radius:999px}
-h1{font-size:clamp(32px,5vw,58px);margin:16px 0 10px;line-height:1.05}
-header p{color:var(--muted);max-width:720px;font-size:17px}
-main{padding:20px 6vw 60px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:14px}
-.scenes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.scenes button,.run{border:1px solid var(--line);background:#0c1316;color:var(--text);padding:9px 14px;border-radius:8px;cursor:pointer;font:500 14px 'Space Grotesk'}
-.scenes button.on{border-color:var(--acc);color:var(--acc)}
-.run{background:var(--acc);color:#04210f;font-weight:700;padding:12px 20px}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+code,pre,.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{width:min(1220px,90vw);margin:0 auto}
+.bggrid{position:absolute;inset:0;height:760px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.glow{position:absolute;left:50%;top:-240px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(74,222,128,.22),transparent 65%);pointer-events:none}
+.concept{position:relative;z-index:2;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.concept .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0}
+.concept a{color:var(--acc)}
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font:600 17px 'IBM Plex Mono',monospace}
+.logo i{width:24px;height:24px;border:2px solid var(--acc);border-radius:6px;position:relative}
+.logo i::after{content:'';position:absolute;inset:5px;border:2px solid var(--acc2);border-radius:3px}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+.links a{text-decoration:none}.links a:hover{color:#fff}
+header{position:relative;z-index:2;text-align:center;padding:72px 0 56px}
+.tag{display:inline-flex;align-items:center;gap:8px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--acc);border:1px solid rgba(74,222,128,.35);background:rgba(74,222,128,.06);padding:6px 14px;border-radius:999px}
+.tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{font-size:clamp(40px,6.4vw,84px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:24px auto 20px;max-width:12em}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);max-width:640px;margin:0 auto;font-size:18px}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn.main{background:var(--acc);color:#04210f;border-color:var(--acc)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.35)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.chips span{font:500 13px 'IBM Plex Mono',monospace;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:rgba(255,255,255,.02)}
+.chips b{color:var(--text);font-weight:600}
+main{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr 1fr;gap:16px;padding-bottom:40px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.card h3{font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#1f2a27}
+.scenes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content;max-width:100%}
+.scenes button{border:0;background:none;color:var(--muted);min-height:38px;padding:0 14px;border-radius:9px;cursor:pointer;font:500 14px 'IBM Plex Sans',sans-serif}
+.scenes button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px rgba(74,222,128,.35)}
+.run{border:0;background:var(--acc);color:#04210f;font:600 14px 'IBM Plex Mono',monospace;min-height:46px;padding:0 20px;border-radius:10px;cursor:pointer}
+.run:hover{filter:brightness(1.1)}
 .run:disabled{opacity:.5;cursor:wait}
-.view{position:relative;border-radius:12px;overflow:hidden;background:#0c1316;aspect-ratio:16/9}
+.view{position:relative;border-radius:14px;overflow:hidden;background:#0c1316;aspect-ratio:16/9;border:1px solid var(--line)}
 .view svg{width:100%;height:100%;display:block}
-.box{position:absolute;border:2px solid var(--acc);border-radius:4px;opacity:0;transform:scale(1.1);transition:.35s}
+.box{position:absolute;border:2px solid var(--acc);border-radius:4px;opacity:0;transform:scale(1.1);transition:.35s;box-shadow:0 0 0 9999px rgba(0,0,0,0)}
 .box.show{opacity:1;transform:none}
-.box span{position:absolute;left:-2px;top:-24px;background:var(--acc);color:#04210f;font:600 12px 'JetBrains Mono';padding:3px 6px;border-radius:4px 4px 0 0;white-space:nowrap}
+.box span{position:absolute;left:-2px;top:-24px;background:var(--acc);color:#04210f;font:600 12px 'IBM Plex Mono',monospace;padding:3px 7px;border-radius:4px 4px 0 0;white-space:nowrap}
 .box.c2{border-color:var(--acc2)}.box.c2 span{background:var(--acc2);color:#03202c}
 .box.c3{border-color:var(--warn)}.box.c3 span{background:var(--warn);color:#2a1700}
-.scan{position:absolute;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 16px var(--acc);top:0;display:none}
+.scan{position:absolute;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 18px var(--acc);top:0;display:none}
 .scan.on{display:block;animation:scan 1.4s linear}
 @keyframes scan{to{top:100%}}
-.ctrl{display:flex;gap:14px;align-items:center;margin-top:14px;flex-wrap:wrap}
-.ctrl label{font-size:13px;color:var(--muted)}input[type=range]{accent-color:var(--acc)}
-pre{background:#070c0e;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:12.5px;line-height:1.55;overflow:auto;max-height:420px;color:#c9e3d8}
+.ctrl{display:flex;gap:14px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.ctrl label{font-size:13px;color:var(--muted)}
+input[type=range]{accent-color:var(--acc)}
+pre{background:#030605;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:12.5px;line-height:1.6;overflow:auto;max-height:380px;color:#c9e3d8}
 .k{color:var(--acc2)}.s{color:var(--acc)}.n{color:var(--warn)}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.metrics div{background:#070c0e;border:1px solid var(--line);border-radius:10px;padding:12px}
-.metrics b{display:block;font-size:22px;color:var(--acc)}.metrics small{color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.metrics div{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metrics b{display:block;font:600 24px 'IBM Plex Mono',monospace;color:var(--acc)}
+.metrics small{color:var(--muted);font-size:12px}
 .endpoints{margin-top:16px;font-size:13px}
-.endpoints div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.m{color:var(--acc);font-weight:600;width:52px}
-footer{padding:24px 6vw;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:900px){main{grid-template-columns:1fr}}
+.endpoints div{display:grid;grid-template-columns:56px auto 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.endpoints div:last-child{border-bottom:0}
+.m{font:600 11px 'IBM Plex Mono',monospace;color:#04210f;background:var(--acc);border-radius:5px;padding:2px 6px;text-align:center}
+.m.get{background:var(--acc2);color:#03202c}
+.endpoints .d{color:var(--muted);text-align:right}
+section{position:relative;z-index:2;padding:96px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,4vw,52px);font-weight:600;letter-spacing:-.04em;line-height:1.05;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--card)}
+.step b{font:600 13px 'IBM Plex Mono',monospace;color:var(--acc)}
+.step h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:12px 0 8px}
+.step p{color:var(--muted)}
+.code{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.code h2{font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin:16px 0 14px}
+.code p{color:var(--muted);font-size:17px}
+.code ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.code li::before{content:'✓';color:var(--acc);margin-right:10px}
+footer{position:relative;z-index:2;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:28px 0 80px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:980px){main,.code{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:560px){header{padding:48px 0 40px}.metrics b{font-size:20px}.endpoints div{grid-template-columns:52px 1fr}.endpoints .d{display:none}.btn{width:100%;justify-content:center}body [data-ha-seo]{font-size:11px!important;padding:5px 10px!important;left:8px!important;bottom:8px!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
-<div class="demo-bar"><span>Portfolio demo · YOLO Vision API — detections are simulated client-side to illustrate the API's response format. No model runs in the browser.</span><a href="/#projects">← Back to portfolio</a></div>
-<header><span class="tag">Computer vision · REST API</span><h1>YOLO Vision Detection API</h1><p>A FastAPI service wrapping a YOLOv8 model: upload an image, get back labelled bounding boxes with confidence scores as JSON. This page simulates a request/response round-trip on sample scenes.</p></header>
-<main>
-  <div class="card"><h3>Playground</h3>
+<div class="bggrid" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="concept" role="note"><div class="wrap"><span>Concept website by Haythem Aljane. Detections below are simulated in your browser to show the API's response format. No model runs here.</span><a href="/#projects">Back to the portfolio</a></div></div>
+<div class="top"><div class="wrap"><div class="logo"><i aria-hidden="true"></i>vision.api</div><nav class="links" aria-label="Main"><a href="#playground">Playground</a><a href="#how">How it works</a><a href="#code">Quickstart</a></nav></div></div>
+<header><div class="wrap">
+  <span class="tag">Computer vision · REST API</span>
+  <h1>Object detection, <span>one request away.</span></h1>
+  <p>A FastAPI service around a YOLOv8 model. Send an image, get back labelled bounding boxes with confidence scores as clean JSON.</p>
+  <div class="hero-cta"><a class="btn main" href="#playground">Try the playground</a><a class="btn ghost" href="#code">Read the quickstart</a></div>
+  <div class="chips"><span><b>80</b> object classes</span><span><b>~25 ms</b> per image</span><span><b>16</b> images per batch</span><span><b>Docker</b> ready</span></div>
+</div></header>
+<main class="wrap" id="playground">
+  <div class="card"><div class="card-head"><h3>Playground</h3><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
     <div class="scenes" id="scenes"><button class="on" data-s="street">Street scene</button><button data-s="desk">Office desk</button><button data-s="kitchen">Kitchen</button></div>
     <div class="view" id="view"><svg id="scene" viewBox="0 0 640 360"></svg><div class="scan" id="scan"></div><div id="boxes"></div></div>
-    <div class="ctrl"><button class="run" id="run">POST /v1/detect</button><label>Confidence threshold <span id="thv" class="mono">0.50</span></label><input type="range" id="th" min="0.1" max="0.9" step="0.05" value="0.5"><label id="lat" class="mono"></label></div>
+    <div class="ctrl"><button class="run" id="run">POST /v1/detect</button><label>Confidence threshold <span id="thv" class="mono">0.50</span></label><input type="range" id="th" min="0.1" max="0.9" step="0.05" value="0.5" aria-label="Confidence threshold"><label id="lat" class="mono"></label></div>
   </div>
-  <div class="card"><h3>Response</h3>
-    <div class="metrics"><div><b id="m1">—</b><small>Objects detected</small></div><div><b id="m2">—</b><small>Inference (ms)</small></div><div><b id="m3">—</b><small>Model</small></div></div>
+  <div class="card"><div class="card-head"><h3>Response</h3><span class="mono" style="font-size:12px;color:var(--muted)">application/json</span></div>
+    <div class="metrics"><div><b id="m1">–</b><small>Objects found</small></div><div><b id="m2">–</b><small>Inference (ms)</small></div><div><b id="m3">–</b><small>Model</small></div></div>
     <pre id="out">// Click "POST /v1/detect" to run a request</pre>
-    <div class="endpoints"><div><span class="m">POST</span><code>/v1/detect</code><span style="color:var(--muted)">multipart image → detections[]</span></div><div><span class="m">POST</span><code>/v1/detect/batch</code><span style="color:var(--muted)">up to 16 images</span></div><div><span class="m">GET</span><code>/v1/models</code><span style="color:var(--muted)">available weights &amp; classes</span></div><div><span class="m">GET</span><code>/health</code><span style="color:var(--muted)">liveness probe</span></div></div>
+    <div class="endpoints"><div><span class="m">POST</span><code>/v1/detect</code><span class="d">image → detections[]</span></div><div><span class="m">POST</span><code>/v1/detect/batch</code><span class="d">up to 16 images</span></div><div><span class="m get">GET</span><code>/v1/models</code><span class="d">weights and classes</span></div><div><span class="m get">GET</span><code>/health</code><span class="d">liveness probe</span></div></div>
   </div>
 </main>
-<footer><span>Python · FastAPI · Ultralytics YOLOv8 · OpenCV · Docker</span><span>Built by Haythem Aljane</span></footer>
+<section id="how"><div class="wrap">
+  <div class="sec-head"><span class="tag">How it works</span><h2>From pixels to JSON in three steps.</h2></div>
+  <div class="steps">
+    <article class="step"><b>01 · Upload</b><h3>Send an image</h3><p>POST a JPEG or PNG as multipart form data, one image or a batch of up to 16.</p></article>
+    <article class="step"><b>02 · Detect</b><h3>YOLOv8 runs</h3><p>OpenCV prepares the frame, then the model finds objects and scores each one.</p></article>
+    <article class="step"><b>03 · Use</b><h3>Read the boxes</h3><p>You get labels, confidence and pixel coordinates, ready for your app or dashboard.</p></article>
+  </div>
+</div></section>
+<section id="code" style="padding-top:0"><div class="wrap code">
+  <div><span class="tag">Quickstart</span><h2>One curl command to your first detection.</h2><p>The API runs anywhere Docker runs. Set a confidence threshold per request and keep only the boxes you trust.</p><ul><li>Typed responses with request IDs</li><li>Threshold and class filters per call</li><li>Health check for load balancers</li></ul></div>
+  <pre><span class="k">curl</span> -X POST https://api.example.dev/v1/detect \
+  -H <span class="s">"Authorization: Bearer $API_KEY"</span> \
+  -F <span class="s">"image=@street.jpg"</span> \
+  -F <span class="s">"threshold=0.5"</span>
+
+<span style="color:var(--muted)"># 200 OK</span>
+{ <span class="k">"model"</span>: <span class="s">"yolov8n"</span>, <span class="k">"inference_ms"</span>: <span class="n">24</span>,
+  <span class="k">"detections"</span>: [ { <span class="k">"label"</span>: <span class="s">"car"</span>, <span class="k">"confidence"</span>: <span class="n">0.94</span> } ] }</pre>
+</div></section>
+<footer><div class="wrap"><span>Python · FastAPI · Ultralytics YOLOv8 · OpenCV · Docker</span><span>Concept website by Haythem Aljane. The address above is an example.</span></div></footer>
+
 <script>
 const scenes={
  street:{bg:'<rect width="640" height="360" fill="#1b2430"/><rect y="250" width="640" height="110" fill="#2b3340"/><rect y="255" width="640" height="4" fill="#d9d9d9" opacity=".4"/><rect x="60" y="60" width="140" height="190" fill="#34404f"/><rect x="420" y="40" width="180" height="210" fill="#3b4656"/><rect x="100" y="270" width="150" height="60" rx="10" fill="#c93b3b"/><circle cx="130" cy="332" r="14" fill="#111"/><circle cx="220" cy="332" r="14" fill="#111"/><rect x="330" y="230" width="22" height="70" rx="8" fill="#e0b080"/><circle cx="341" cy="222" r="11" fill="#e0b080"/><rect x="520" y="200" width="18" height="100" fill="#777"/><rect x="505" y="190" width="48" height="26" rx="4" fill="#e74c3c"/>',

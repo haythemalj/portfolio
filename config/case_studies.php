@@ -106,7 +106,7 @@ return [
         'seo_title' => 'AI Operations Desk | AI Agent Dashboard Case Study by Haythem Aljane',
         'seo_description' => 'Case study: a control desk where a one-person business assigns work to 24 AI agents, follows results and approves every outside action.',
         'tagline' => 'A control desk for a one-person company run with a team of specialised AI agents.',
-        'image' => '/images/projects/agent-desk.svg',
+        'image' => '/images/projects/agent-desk.webp',
         'demo' => '/demos/ai-operations-desk/',
         'role' => 'Product design, UI/UX and development',
         'type' => 'Dashboard / AI agents',
@@ -128,7 +128,7 @@ return [
     'react-store' => [
         'title' => 'Nova Café: Online Coffee Shop (Demo)',
         'seo_title' => 'Nova Café Online Coffee Shop Demo | E-commerce Case Study · AH Web Design',
-        'seo_description' => 'Demo online store for a fictional coffee roaster: real product photos, search, filters, sorting and a cart, in French with euro prices. Built by AH Web Design.',
+        'seo_description' => 'Demo online store for a fictional coffee roaster: real product photos, search, filters, sorting and a cart, with prices in euros. Built by AH Web Design.',
         'tagline' => 'A demo online shop for a small coffee roaster, built to show how a local shop can look and sell online.',
         'brand' => 'AH Web Design',
         'image' => '/images/projects/react-store.webp',
