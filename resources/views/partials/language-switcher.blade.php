@@ -36,12 +36,13 @@
 <div id="google_translate_element" style="display:none"></div>
 <style>
 .lsw{position:fixed;right:16px;bottom:16px;z-index:1900;font-family:'Outfit',system-ui,sans-serif}
-.lsw-btn{display:flex;align-items:center;gap:7px;background:rgba(8,8,8,.9);color:#fff;border:1px solid rgba(229,0,0,.6);border-radius:999px;padding:9px 14px;font:600 .8rem/1 inherit;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.lsw-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;background:rgba(8,8,8,.9);color:#fff;border:1px solid rgba(229,0,0,.6);border-radius:999px;padding:9px 14px;font:600 .8rem/1 inherit;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 .lsw-btn:hover,.lsw-btn[aria-expanded="true"]{background:#e50000;border-color:#e50000}
+.lsw-btn:focus-visible,.lsw-menu a:focus-visible,.lsw-menu button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .lsw-menu{position:absolute;right:0;bottom:calc(100% + 10px);width:290px;max-height:min(70vh,520px);overflow:auto;background:#121212;border:1px solid rgba(229,0,0,.35);border-radius:14px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
 .lsw-menu[hidden]{display:none}
-.lsw-head{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#e50000;font-weight:700;padding:8px 8px 6px}
-.lsw-menu a,.lsw-menu button{display:block;width:100%;text-align:start;background:none;border:0;color:#ddd;font:500 .9rem/1.2 inherit;padding:8px;border-radius:8px;cursor:pointer;text-decoration:none}
+.lsw-head{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#ff4d4d;font-weight:700;padding:8px 8px 6px}
+.lsw-menu a,.lsw-menu button{display:flex;align-items:center;width:100%;text-align:start;background:none;border:0;color:#ddd;font:500 .9rem/1.2 inherit;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer;text-decoration:none}
 .lsw-menu a:hover,.lsw-menu button:hover,.lsw-menu .on{background:rgba(229,0,0,.16);color:#fff}
 .lsw-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 .lsw-note{font-size:.7rem;color:#777;padding:8px 8px 2px}

@@ -134,7 +134,7 @@
     @if(!empty($study['brand']))
     <p>{{ $study['brand'] }} builds websites and online shops for small businesses. Tell us about your shop and get a fixed price.</p>
     @else
-    <p>I'm Haythem Aljane, a remote web UI/UX designer and e-commerce developer working with clients in Europe, the USA and worldwide.</p>
+    <p>I'm Haythem Aljane (AH Web Design). I offer digital services for small businesses: web design and development, UI/UX, e-commerce, SEO, branding and social media content, remotely for clients in Europe, the USA and worldwide.</p>
     @endif
     <div class="btns"><a class="btn btn-primary" href="/#contact">{{ !empty($study['brand']) ? 'Contact us' : 'Contact me' }}</a><a class="btn btn-ghost" href="/case-studies">All case studies</a></div>
   </div>

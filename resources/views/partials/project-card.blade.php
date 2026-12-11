@@ -14,7 +14,7 @@
      data-github="{{ $project->github_url ?? '' }}">
     <div class="project-thumb">
         @if($project->image)
-            <img src="{{ $project->image }}" alt="{{ $project->title }} project screenshot" loading="lazy" decoding="async" width="1200" height="750" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
+            <img src="{{ $project->image }}" alt="Screenshot of {{ $project->title }}" loading="lazy" decoding="async" width="1200" height="750" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">
         @else
             <div class="project-visual {{ $category }}">
                 <span class="project-visual-label">{{ $project->title }}</span>
@@ -35,14 +35,14 @@
         @if($project->url || $project->github_url)
             <div class="project-links">
                 @if($project->url)
-                    <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">View Live <i class="fas fa-arrow-right"></i></a>
+                    <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">View Live {!! \App\Support\Icons::html('arrow-right', 14) !!}</a>
                 @endif
                 @if($project->github_url)
-                    <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">GitHub <i class="fab fa-github"></i></a>
+                    <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">GitHub {!! \App\Support\Icons::html('github', 14) !!}</a>
                 @endif
             </div>
         @else
-            <span class="project-link">View details <i class="fas fa-arrow-right"></i></span>
+            <span class="project-link">View details {!! \App\Support\Icons::html('arrow-right', 14) !!}</span>
         @endif
     </div>
 </div>

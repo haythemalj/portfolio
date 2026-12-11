@@ -21,14 +21,15 @@
       [
         '@type' => 'ProfessionalService',
         '@id' => $siteUrl.'/#service',
-        'name' => 'Haythem Aljane, Web Design',
-        'description' => 'Websites, online shops and landing pages for small businesses.',
+        'name' => 'AH Web Design',
+        'alternateName' => 'Haythem Aljane, Web Design',
+        'description' => 'Digital services for small businesses: web design and development, online shops, landing pages, UI/UX design, SEO, branding and social media content.',
         'url' => $siteUrl.'/',
         'image' => $siteUrl.'/images/og-cover.jpg',
         'founder' => ['@id' => $siteUrl.'/#person'],
         'areaServed' => 'Worldwide',
         'availableLanguage' => ['English', 'French', 'Arabic'],
-        'knowsAbout' => ['Web design', 'E-commerce', 'Online shops', 'Landing pages', 'WordPress', 'Laravel', 'UI/UX design'],
+        'knowsAbout' => ['Web design', 'Web development', 'E-commerce', 'Online shops', 'Landing pages', 'WordPress', 'Shopify', 'Laravel', 'UI/UX design', 'SEO', 'Branding', 'Social media content'],
         'hasOfferCatalog' => \App\Support\Pricing::offerCatalog($locale, $siteUrl),
       ],
     ],
@@ -75,7 +76,7 @@
     <p class="proof">@foreach(\App\Support\Pricing::proof($locale, $t['proof_item'], $t['proof_days']) as $part)<span>{{ $part }}</span>@endforeach</p>
     <p class="lead">{{ $t['lead'] }}</p>
     <div class="me">
-      <img src="/images/profile.jpg" alt="Haythem Aljane" width="80" height="80" decoding="async">
+      <img src="/images/profile.webp" alt="Portrait of Haythem Aljane" width="80" height="80" decoding="async">
       <p><b>{{ $t['portrait'] }}</b><span>{{ $t['location'] }}</span></p>
     </div>
     <div class="btns">
@@ -93,6 +94,9 @@
         <div class="card"><h3>{{ $name }}</h3><p>{{ $text }}</p></div>
       @endforeach
     </div>
+    @if(!empty($t['service_links']))
+      <p class="hero-links" style="margin-top:18px">@foreach($t['service_links'] as [$href, $label])<a class="cv-link" href="{{ $href }}">{{ $label }}</a>@endforeach</p>
+    @endif
   </section>
 
   @php $pricingText = \App\Support\Pricing::text($locale); @endphp
@@ -105,7 +109,19 @@
   <section id="projects">
     <span class="kicker">{{ $t['projects_kicker'] }}</span>
     <h2>{{ $t['projects_title'][0] }} <span>{{ $t['projects_title'][1] }}</span></h2>
-    @include('partials.client-work', ['cwLang' => $locale])
+    @include('partials.client-work', [
+      'cwLang' => $locale,
+      'cwItems' => config('client_work'),
+      'cwId' => 'clientWork',
+      'cwHeading' => config('work_labels.client.'.$locale),
+    ])
+    @include('partials.client-work', [
+      'cwLang' => $locale,
+      'cwItems' => config('concept_work'),
+      'cwId' => 'conceptWork',
+      'cwHeading' => config('work_labels.concept.'.$locale),
+      'cwNote' => config('work_labels.concept_note.'.$locale),
+    ])
     <h3 class="other-title">{{ $t['other_title'] }}</h3>
     <p>{{ $t['projects_intro'] }}</p>
     <div class="grid row-phone">
