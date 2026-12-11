@@ -8,6 +8,37 @@
 
 return [
 
+    'strikeline-game-ui' => [
+        'title' => 'Strikeline: Mobile Shooter Game UI',
+        'seo_title' => 'Strikeline Mobile Shooter Game UI | Game UI Case Study by Haythem Aljane',
+        'seo_description' => 'Game UI case study: store, limited-time offer popup and battle pass screens for an original mobile shooter, designed in Figma by Haythem Aljane.',
+        'tagline' => 'Store, offer and battle pass screens for an original mobile shooter, designed in Figma.',
+        'image' => '/images/projects/strikeline-game-ui.webp',
+        'demo' => '/demos/strikeline-game-ui/',
+        'role' => 'Concept, UI/UX design and UI art',
+        'type' => 'Game UI / mobile shooter',
+        'tools' => ['Figma', 'Game UI', 'UI design', 'Mobile'],
+        'challenge' => 'Shop and battle pass screens in a shooter have a lot to say at once: items, rarity, prices, timers and progress. The goal was three screens for an original game where the player can read the offer in a second and always knows the next tap.',
+        'approach' => [
+            'Rarity shown by colour first: the border, glow and label of each card share one colour, so common, rare, epic and legendary read before the text.',
+            'One featured bundle per screen, with a timer and a visible discount, and the same price button on every item.',
+            'An offer popup that dims everything behind it and puts the brightest colour on the buy button.',
+            'A battle pass with clear tier states: claimed, current with a Claim button, and locked.',
+        ],
+        'built' => [
+            'Three 1920x1080 landscape screens in Figma: store, limited-time offer popup and battle pass.',
+            'Weapon, crate, gem and helmet art drawn as vectors, so the screens stay editable.',
+            'A shared look across the screens: dark navy base, warm orange actions, gold for premium.',
+        ],
+        'shows' => 'Game UI thinking for monetisation screens (hierarchy, rarity, states and timers), visual style, and clean, editable Figma work.',
+        'note' => 'Strikeline is a fictional game of my own. Every name, item, price and number on these screens is made up for the concept.',
+        'gallery' => [
+            ['src' => '/images/case-studies/strikeline/store.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Store', 'caption' => 'A featured bundle with a timer and discount, and six rarity-coded item cards with the same price button.', 'alt' => 'Strikeline store screen with a featured Neon Viper bundle and six item cards in rarity colours'],
+            ['src' => '/images/case-studies/strikeline/limited-offer.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Limited-time offer', 'caption' => 'A popup over the dimmed store: three rewards, a countdown, the discount and one bright buy button.', 'alt' => 'Starter Strike Pack popup with three rewards, a countdown, a 72 percent discount and a Buy button'],
+            ['src' => '/images/case-studies/strikeline/battle-pass.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Battle pass', 'caption' => 'Free and premium rows under one tier track, with claimed, current and locked states.', 'alt' => 'Battle pass screen with a season panel and seven tiers of free and premium rewards'],
+        ],
+    ],
+
     'tidekeep-game-ui' => [
         'title' => 'Tidekeep: Mobile Game UI Kit',
         'seo_title' => 'Tidekeep Mobile Game UI Kit | Game UI Case Study by Haythem Aljane',
