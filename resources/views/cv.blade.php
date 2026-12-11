@@ -6,10 +6,10 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="CV of Haythem Aljane, Web UI/UX Designer and E-commerce Developer: experience, education, skills, certificates and leadership. Remote, open to roles in Europe, the USA and worldwide.">
+<meta name="description" content="CV of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services: web, UI/UX, e-commerce, SEO and branding. Remote, worldwide.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
-<title>Haythem Aljane | CV, Web UI/UX Designer & E-commerce Developer</title>
+<title>Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services</title>
 <link rel="canonical" href="{{ $siteUrl }}/cv">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
@@ -20,16 +20,16 @@
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
-<meta property="og:title" content="Haythem Aljane | CV, Web UI/UX Designer &amp; E-commerce Developer">
-<meta property="og:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer.">
+<meta property="og:title" content="Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services">
+<meta property="og:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services.">
 <meta property="og:url" content="{{ $siteUrl }}/cv">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haythem Aljane, Web UI/UX Designer and E-commerce Developer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Haythem Aljane | CV, Web UI/UX Designer &amp; E-commerce Developer">
-<meta name="twitter:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer.">
+<meta name="twitter:title" content="Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services">
+<meta name="twitter:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -48,11 +48,14 @@
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="{{ asset('images/profile.webp') }}" type="image/webp" media="(min-width: 768px)">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 @include('partials.site-styles')
 </head>
 <body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <!-- ===== NAV ===== -->
 <aside class="leftnav" id="leftnav">
@@ -62,68 +65,71 @@
 
   <div class="nav-links">
     <a href="/" class="nav-link" aria-label="Home">
-      <i class="fas fa-house"></i><span class="nav-label">Home</span>
+      {!! \App\Support\Icons::html('house', 18) !!}<span class="nav-label">Home</span>
     </a>
     <a href="#about" class="nav-link active" data-section="about" aria-label="About">
-      <i class="fas fa-user"></i><span class="nav-label">About</span>
+      {!! \App\Support\Icons::html('user', 18) !!}<span class="nav-label">About</span>
     </a>
     <a href="#experience" class="nav-link" data-section="experience" aria-label="Experience">
-      <i class="fas fa-briefcase"></i><span class="nav-label">Experience</span>
+      {!! \App\Support\Icons::html('briefcase', 18) !!}<span class="nav-label">Experience</span>
     </a>
     <a href="#resume" class="nav-link" data-section="resume" aria-label="Education">
-      <i class="fas fa-graduation-cap"></i><span class="nav-label">Education</span>
+      {!! \App\Support\Icons::html('graduation', 18) !!}<span class="nav-label">Education</span>
     </a>
     <a href="#certs" class="nav-link" data-section="certs" aria-label="Certificates">
-      <i class="fas fa-certificate"></i><span class="nav-label">Certificates</span>
+      {!! \App\Support\Icons::html('award', 18) !!}<span class="nav-label">Certificates</span>
     </a>
     <a href="#leadership" class="nav-link" data-section="leadership" aria-label="Leadership">
-      <i class="fas fa-people-group"></i><span class="nav-label">Leadership</span>
+      {!! \App\Support\Icons::html('users', 18) !!}<span class="nav-label">Leadership</span>
     </a>
     <a href="/#contact" class="nav-link" aria-label="Contact">
-      <i class="fas fa-envelope"></i><span class="nav-label">Contact</span>
+      {!! \App\Support\Icons::html('mail', 18) !!}<span class="nav-label">Contact</span>
     </a>
   </div>
 
   <div class="nav-bottom">
     <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" target="_blank" rel="noopener noreferrer" class="nav-social" title="LinkedIn" aria-label="LinkedIn">
-      <i class="fab fa-linkedin-in"></i><span class="nav-social-label">LinkedIn</span>
+      {!! \App\Support\Icons::html('linkedin', 18) !!}<span class="nav-social-label">LinkedIn</span>
     </a>
     <a href="https://github.com/haythemalj" target="_blank" rel="noopener noreferrer" class="nav-social" title="GitHub" aria-label="GitHub">
-      <i class="fab fa-github"></i><span class="nav-social-label">GitHub</span>
+      {!! \App\Support\Icons::html('github', 18) !!}<span class="nav-social-label">GitHub</span>
     </a>
     <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
-      <i class="fab fa-whatsapp"></i><span class="nav-social-label">WhatsApp</span>
+      {!! \App\Support\Icons::html('whatsapp', 18) !!}<span class="nav-social-label">WhatsApp</span>
     </a>
     <a href="/CV_Haythem_Aljane.pdf" download class="nav-social" style="color:var(--red)" aria-label="Download CV">
-      <i class="fas fa-download"></i><span class="nav-social-label" style="color:var(--red)">Download CV</span>
+      {!! \App\Support\Icons::html('download', 18) !!}<span class="nav-social-label" style="color:var(--red)">Download CV</span>
     </a>
   </div>
 </aside>
 
-<main class="portfolio-main">
+<main class="portfolio-main" id="main-content">
 <section class="hero" id="cv-top">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-tag"><span class="hero-dot"></span>Open to Web & UI/UX Opportunities</div>
-      <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Remote Web UI/UX Designer and E-commerce Developer</span></h1>
+      <div class="hero-tag"><span class="hero-dot"></span>Open to Web, UI/UX &amp; Digital Services Work</div>
+      <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Remote Web UI/UX Designer, E-commerce Developer and Digital Services</span></h1>
       <div class="hero-typed-wrap">I am a <span id="typed-text"></span><span class="cursor-blink">|</span></div>
-      <p class="hero-desc">Remote Web UI/UX Designer and E-commerce Developer working with clients in Europe, the USA and worldwide. I combine interface design, web development, and marketing skills to create useful digital experiences.</p>
+      <p class="hero-desc">Remote Web UI/UX Designer and E-commerce Developer offering digital services to clients in Europe, the USA and worldwide: web design and development, UI/UX, e-commerce, SEO, branding and social media content. I combine interface design, web development, and marketing skills to create useful digital experiences.</p>
       <div class="hero-btns">
-        <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary"><i class="fas fa-download"></i>Download CV (PDF)</a>
-        <a href="/#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i>Contact me</a>
+        <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary">{!! \App\Support\Icons::html('download', 18) !!}Download CV (PDF)</a>
+        <a href="/#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Contact me</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><h3>UI/UX</h3><p>Interface Design</p></div>
-        <div class="hero-stat"><h3>Web</h3><p>Development</p></div>
-        <div class="hero-stat"><h3>Shop</h3><p>E-commerce</p></div>
-        <div class="hero-stat"><h3>EN</h3><p>English only</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">UI/UX</p><p>Interface Design</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">Web</p><p>Development</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">Shop</p><p>E-commerce</p></div>
+        <div class="hero-stat"><p class="hero-stat-value">EN</p><p>English only</p></div>
       </div>
     </div>
     <div class="hero-img-wrap">
       <div class="hero-img-ring">
-        <img class="hero-avatar" src="{{ asset('images/profile.jpg') }}" alt="Haythem Aljane">
+        <picture>
+          <source media="(min-width: 768px)" srcset="{{ asset('images/profile.webp') }}" type="image/webp">
+          <img class="hero-avatar" alt="Portrait of Haythem Aljane" width="536" height="536" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+        </picture>
       </div>
     </div>
   </div>
@@ -136,7 +142,7 @@
   <h2 class="section-title">About <span>Me</span></h2>
   <div class="about-grid">
     <div class="about-text reveal">
-      <p>I am a <strong>Web UI/UX Designer and E-commerce Developer</strong> with a BTS in Marketing and Multimedia. My experience combines interface design, web development, e-commerce content, and digital creative work.</p>
+      <p>I am a <strong>Web UI/UX Designer and E-commerce Developer</strong> offering digital services, with a BTS in Marketing and Multimedia. My experience combines interface design, web development, e-commerce content, and digital creative work.</p>
       <p>I enjoy working with design and marketing teams to turn user needs into clear digital experiences. I bring a collaborative approach, problem-solving skills, and a strong interest in building practical products.</p>
       <div class="about-info-grid">
         <div class="about-info-item"><div class="label">Name</div><div class="value">Haythem Aljane</div></div>
@@ -152,6 +158,7 @@
         <div class="skill-group"><h3>Web Development</h3><p>Build and maintain responsive web applications and e-commerce websites.</p></div>
         <div class="skill-group"><h3>UI/UX & Digital Design</h3><p>User-centered interfaces, design thinking, wireframes, prototyping, and visual content.</p></div>
         <div class="skill-group"><h3>E-commerce & Marketing</h3><p>Website management, product and content integration, and B2B/B2C communication.</p></div>
+        <div class="skill-group"><h3>Digital Services</h3><p>SEO setup, branding and social media content for small businesses, alongside websites and online shops.</p></div>
         <div class="skill-group"><h3>Embedded & Connected Projects</h3><p>Arduino UNO, STM32, Android Studio, and Proteus (ISIS).</p></div>
       </div>
       <div class="tech-tags">
@@ -191,7 +198,7 @@
       <h3>Ready to review my experience?</h3>
       <p>Download my latest CV for a clear overview of my education, technical skills, projects, and leadership experience.</p>
     </div>
-    <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary"><i class="fas fa-file-arrow-down"></i>Download CV</a>
+    <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary">{!! \App\Support\Icons::html('download', 18) !!}Download CV</a>
   </div>
 </section>
 
@@ -250,7 +257,7 @@
 
 <script>
 // TYPING
-const words=['Web UI/UX Designer','E-commerce Developer','Web Developer','Digital Designer'];
+const words=['Web UI/UX Designer','E-commerce Developer','Digital Services Provider','Web Developer','Digital Designer'];
 let wi=0,ci=0,del=false;
 const el=document.getElementById('typed-text');
 function type(){

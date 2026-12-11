@@ -6,340 +6,454 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
-  <link href='assets/css/style.css' rel='stylesheet'>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
   <title>Sushi by Skhiri | Demo by Haythem Aljane</title>
 <!-- SEO (data-ha-seo) -->
-<meta name="description" content="One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta name="description" content="Sushi by Skhiri restaurant concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <link rel="canonical" href="https://haythemdev.site/demos/sushi-by-skhiri/">
 <meta name="author" content="Haythem Aljane">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haythem Aljane">
 <meta property="og:title" content="Sushi by Skhiri | Demo by Haythem Aljane">
-<meta property="og:description" content="One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta property="og:description" content="Sushi by Skhiri restaurant concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <meta property="og:url" content="https://haythemdev.site/demos/sushi-by-skhiri/">
 <meta property="og:image" content="https://haythemdev.site/images/projects/sushi-skhiri.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sushi by Skhiri | Demo by Haythem Aljane">
-<meta name="twitter:description" content="One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta name="twitter:description" content="Sushi by Skhiri restaurant concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <meta name="twitter:image" content="https://haythemdev.site/images/projects/sushi-skhiri.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Sushi by Skhiri", "description": "One-page sushi restaurant website with popular dishes, gallery, newsletter section, and scroll animations. Built by Haythem Aljane, remote web UI/UX designer.", "url": "https://haythemdev.site/demos/sushi-by-skhiri/", "image": "https://haythemdev.site/images/projects/sushi-skhiri.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML5, CSS3, JavaScript, ScrollReveal"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Sushi by Skhiri", "description": "Sushi by Skhiri restaurant concept. A concept brand made up by Haythem Aljane, not a real business or client.", "url": "https://haythemdev.site/demos/sushi-by-skhiri/", "image": "https://haythemdev.site/images/projects/sushi-skhiri.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML5, CSS3, JavaScript, ScrollReveal"}</script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0e0d0c">
+  <style>
+    :root{--ink:#0e0d0c;--ink-2:#171513;--ink-3:#201d1a;--paper:#f4efe6;--muted:#a59f94;--red:#e0312b;--red-2:#ff5a4a;--line:rgba(244,239,230,.12);--radius:22px;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--red-2);outline-offset:3px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+    .eyebrow::before{content:"";width:28px;height:1px;background:var(--red)}
+    h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-height:1.02;margin:0}
+    h2{font-size:clamp(2.3rem,5vw,4rem)}
+    h2 em,h1 em{font-style:italic;color:var(--red-2)}
+    .lead{color:var(--muted);font-size:1.06rem;max-width:34em}
+    .btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .25s,border-color .25s,color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-red{background:var(--red);color:#fff}
+    .btn-red:hover{background:var(--red-2)}
+    .btn-line{border-color:var(--line);color:var(--paper)}
+    .btn-line:hover{border-color:var(--paper)}
+    /* concept bar */
+    .concept{background:#000;color:#cfc9bf;font-size:12.5px;letter-spacing:.02em}
+    .concept .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    .concept a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    /* nav */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(14,13,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+    .nav.scrolled{border-color:var(--line)}
+    .nav .wrap{display:flex;align-items:center;gap:28px;height:74px}
+    .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+    .brand img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:contain;padding:3px}
+    .brand b{font:500 1.25rem/1 var(--serif);letter-spacing:-.01em}
+    .brand small{display:block;font:600 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+    .nav-links{display:flex;gap:30px;font-size:.93rem;color:#d9d3c8}
+    .nav-links a{position:relative;padding:6px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--red-2);transition:right .3s}
+    .nav-links a:hover::after{right:0}
+    .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;place-items:center}
+    .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--paper);position:relative;transition:transform .3s}
+    .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+    .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+    .nav.open .menu-btn span{background:transparent}
+    .nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+    .nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+    /* hero */
+    .hero{position:relative;padding:72px 0 96px;overflow:hidden}
+    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+    .hero h1{font-size:clamp(3rem,7.2vw,6.4rem);margin:22px 0 24px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+    .hero-facts{display:flex;flex-wrap:wrap;gap:34px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line)}
+    .hero-facts b{display:block;font:400 1.6rem/1.1 var(--serif)}
+    .hero-facts span{font-size:.82rem;color:var(--muted)}
+    .plate{position:relative;aspect-ratio:1;max-width:560px;margin-left:auto;width:100%}
+    .plate::before{content:"";position:absolute;inset:6% 6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2622,#141210 70%);box-shadow:inset 0 0 0 1px var(--line),0 40px 120px rgba(0,0,0,.6)}
+    .plate .sun{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:var(--red);top:2%;right:4%;filter:saturate(1.1)}
+    .plate img{position:absolute;inset:19% 8% auto 8%;width:84%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:float 7s ease-in-out infinite}
+    .plate .kanji{position:absolute;left:0;top:2%;font:300 clamp(4rem,9vw,8rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(244,239,230,.28);writing-mode:vertical-rl;letter-spacing:.1em}
+    .plate .tag{position:absolute;right:0;bottom:8%;background:var(--paper);color:var(--ink);border-radius:16px;padding:14px 18px;font-size:.82rem;line-height:1.35;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .plate .tag b{display:block;font:500 1.05rem/1.2 var(--serif)}
+    @keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
+    /* marquee */
+    .marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--ink-2)}
+    .marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 38s linear infinite;font:300 1.7rem/1 var(--serif);color:#cfc9bf}
+    .marquee-track span{display:flex;align-items:center;gap:48px}
+    .marquee-track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+    @keyframes scroll{to{transform:translateX(-50%)}}
+    section{padding:120px 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+    .sec-head h2{margin-top:16px}
+    /* story */
+    .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+    .story-art{position:relative;border-radius:var(--radius);background:linear-gradient(160deg,#f1c7b2,#e9a98d);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden}
+    .story-art img{width:88%;filter:drop-shadow(0 30px 40px rgba(60,20,10,.35))}
+    .story-art .stamp{position:absolute;top:22px;left:22px;background:var(--ink);color:var(--paper);border-radius:999px;padding:8px 14px;font-size:.78rem;letter-spacing:.08em}
+    .points{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+    .point{border-top:1px solid var(--line);padding-top:18px}
+    .point b{display:block;font:500 1.15rem/1.3 var(--serif);margin-bottom:6px}
+    .point p{margin:0;color:var(--muted);font-size:.92rem}
+    /* signature */
+    .signature{background:var(--ink-2)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .card{background:var(--ink-3);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+    .card:hover{transform:translateY(-6px);border-color:rgba(255,90,74,.45)}
+    .card figure{margin:0 0 20px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#2c2824,#191715);aspect-ratio:16/11;display:grid;place-items:center;overflow:hidden}
+    .card figure img{width:86%;transition:transform .5s}
+    .card:hover figure img{transform:scale(1.06) rotate(-2deg)}
+    .card .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .card h3{font-size:1.6rem}
+    .price{font:500 1.05rem/1 var(--sans);color:var(--red-2);white-space:nowrap}
+    .card p{color:var(--muted);font-size:.92rem;margin:10px 0 22px;flex:1}
+    .add{align-self:flex-start}
+    /* menu */
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:.9rem;color:#d9d3c8;transition:all .25s}
+    .tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+    .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 70px}
+    .dish{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+    .dish[hidden]{display:none}
+    .dish b{font:400 1.3rem/1.2 var(--serif)}
+    .dish .price{align-self:baseline}
+    .dish p{grid-column:1/-1;margin:0;color:var(--muted);font-size:.9rem}
+    .dish .chip{display:inline-block;margin-left:8px;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red-2);vertical-align:middle}
+    /* chef */
+    .chef .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+    .chef-photo{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5}
+    .chef-photo img{width:100%;height:100%;object-fit:cover}
+    .chef-photo span{position:absolute;left:18px;bottom:18px;background:rgba(14,13,12,.75);backdrop-filter:blur(8px);border-radius:999px;padding:8px 14px;font-size:.8rem}
+    .chef-box{margin-top:34px;background:var(--ink-3);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .chef-box ol{margin:14px 0 22px;padding-left:20px;color:#d9d3c8}
+    .chef-box li{padding:3px 0}
+    .chef-box .total{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-bottom:18px}
+    /* gallery */
+    .gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:18px}
+    .g{margin:0;border-radius:var(--radius);overflow:hidden;position:relative;background:var(--ink-3)}
+    .g img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+    .g:hover img{transform:scale(1.05)}
+    .g.big{grid-row:span 2}
+    .g.cut{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2c2824,#151311)}
+    .g.cut img{width:78%;height:auto;object-fit:contain}
+    .g figcaption{position:absolute;left:16px;bottom:14px;font-size:.78rem;letter-spacing:.08em;background:rgba(14,13,12,.7);padding:6px 12px;border-radius:999px}
+    /* visit */
+    .visit .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .info{display:grid;gap:26px;margin-top:40px}
+    .info div{border-top:1px solid var(--line);padding-top:16px}
+    .info span{display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+    .info p{margin:0;font:400 1.2rem/1.45 var(--serif)}
+    form.reserve{background:var(--paper);color:var(--ink);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    form.reserve h3{grid-column:1/-1;font-size:2rem;margin-bottom:6px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6c665e}
+    .field input,.field select{min-height:50px;border:1px solid #d8d0c3;border-radius:14px;background:#fbf8f3;padding:0 14px;color:var(--ink)}
+    .field input:focus,.field select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(224,49,43,.15)}
+    form.reserve .btn{grid-column:1/-1;margin-top:6px}
+    .note{grid-column:1/-1;margin:0;font-size:.85rem;color:#6c665e;min-height:1.3em}
+    .note.ok{color:#1d7a46;font-weight:600}
+    /* footer */
+    footer{border-top:1px solid var(--line);padding:70px 0 40px;background:#0a0908}
+    .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+    .foot h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+    .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#d9d3c8;font-size:.93rem}
+    .foot ul a:hover{color:var(--red-2)}
+    .news{display:flex;gap:8px;margin-top:4px}
+    .news input{flex:1;min-width:0;min-height:48px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 18px}
+    .news button{min-height:48px;padding:0 20px}
+    .legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--paper);color:var(--ink);padding:14px 22px;border-radius:999px;font-weight:600;font-size:.9rem;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .4s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+    .toast.show{transform:translate(-50%,0);visibility:visible}
+    /* reveal */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+    @media (max-width:980px){
+      .nav-links{position:absolute;top:74px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+      .nav.open .nav-links{display:flex}
+      .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+      .menu-btn{display:grid}
+      .nav .btn-red{display:none}
+      .hero{padding:40px 0 70px}
+      .hero .wrap,.story .wrap,.visit .wrap,.chef .wrap{grid-template-columns:1fr}
+      .chef .wrap{gap:44px}
+      .plate{margin:10px auto 0;max-width:380px}
+      .cards{grid-template-columns:1fr}
+      .menu-list{grid-template-columns:1fr}
+      .points{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+      .g.big{grid-column:span 2;grid-row:auto}
+      .foot{grid-template-columns:1fr 1fr}
+      section{padding:84px 0}
+      .story .wrap{gap:44px}
+    }
+    @media (max-width:560px){
+      .wrap{width:min(1200px,100% - 36px)}
+      .concept .wrap{flex-direction:column;gap:4px}
+      .hero-facts{gap:22px}
+      form.reserve{grid-template-columns:1fr;padding:26px}
+      .foot{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:240px}
+      .g.big{grid-column:auto}
+    }
+  </style>
 </head>
 
 <body>
-  <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#" class="nav__logo">
-        <img src="assets/img/logo.png" alt="logo image">
+  <div class="concept" role="note">
+    <div class="wrap">
+      <span>Concept website by Haythem Aljane. Sushi by Skhiri is a fictional restaurant, and the details below are placeholders.</span>
+      <a href="/#projects">Back to the portfolio</a>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Sushi by Skhiri, back to top">
+        <img src="assets/img/logo.png" alt="" width="46" height="46">
+        <span><b>Sushi by Skhiri</b><small>Japanese kitchen</small></span>
       </a>
-
-      <div class="nav__menu" id="nav-menu">
-        <ul class="nav__list">
-          <li class="nav__item">
-            <a href="#home" class="nav__link active-link">Home</a>
-          </li>
-          <li class="nav__item">
-            <a href="#about" class="nav__link">About Us</a>
-          </li>
-          <li class="nav__item">
-            <a href="#popular" class="nav__link">Popular</a>
-          </li>
-          <li class="nav__item">
-            <a href="#recently" class="nav__link">Gallery</a>
-          </li>
-        </ul>
-
-        <div class="nav__close" id="nav-close">
-          <i class='bx bx-x'></i>
-        </div>
-
-        <img src="assets/img/leaf-branch-4.png" alt="nav image" class="nav__img-1">
-        <img src="assets/img/leaf-branch-3.png" alt="nav image" class="nav__img-2">
-      </div>
-
-      <div class="nav__buttons">
-        <i class='bx bx-moon change-theme' id="theme-button"></i>
-
-        <div class="nav__toggle" id="nav-toggle">
-          <i class="ri-apps-2-line"></i>
-        </div>
-      </div>
-    </nav>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#chef">Chef's selection</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a href="#visit" class="btn btn-red">Reserve a table</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
   </header>
 
-  <main class="main">
-    <section class="home section" id="home">
-      <div class="home__container container grid">
-        <img src="assets/img/home-sushi-rolls.png" alt="home image" class="home__img">
-
-        <div class="home__data">
-          <h1 class="home__title">
-            Enjoy Delicious
-
-            <div>
-              <img src="assets/img/home-sushi-title.png" alt="home image">
-              Sushi Food
-            </div>
-          </h1>
-
-          <p class="home__description">
-            Enjoy a good dinner with the best dishes in the restaurant and improve your day.
-          </p>
-
-          <a href="#" class="button">
-            Order Now <i class='bx bx-right-arrow-alt'></i>
-          </a>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Japanese kitchen · Tunis</span>
+          <h1>Rolled by hand, <em>served with care.</em></h1>
+          <p class="lead">Fresh fish, rice seasoned the slow way and rolls made to order. Sit at the counter, share a platter with friends, or order for the evening at home.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-red">See the menu</a>
+            <a href="#visit" class="btn btn-line">Reserve a table</a>
+          </div>
+          <div class="hero-facts">
+            <div><b>12:00 to 23:00</b><span>Open every day</span></div>
+            <div><b>Made to order</b><span>Nothing waits under a lamp</span></div>
+            <div><b>Dine in or take away</b><span>Ready in about 20 minutes</span></div>
+          </div>
+        </div>
+        <div class="plate reveal" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="kanji">寿司</div>
+          <img src="assets/img/home-sushi-rolls.png" alt="" width="926" height="663">
+          <div class="tag"><b>Tonight's platter</b>Salmon, tuna and avocado rolls</div>
         </div>
       </div>
-
-      <img src="assets/img/leaf-branch-2.png" alt="home image" class="home__leaf-1">
-      <img src="assets/img/leaf-branch-4.png" alt="home image" class="home__leaf-2">
     </section>
 
-    <section class="about section" id="about">
-        <div class="about__container container grid">
-          <div class="about__data">
-            <span class="section__subtitle">About Us</span>
-            <h2 class="section__title about__title">
-              <div>
-                We Provide
-                <img src="assets/img/about-sushi-title.png" alt="about image">
-              </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Salmon nigiri</span><span>Dragon roll</span><span>Spring rolls</span><span>Onigiri</span><span>Miso soup</span><span>Tuna tataki</span><span>California roll</span>
+        <span>Salmon nigiri</span><span>Dragon roll</span><span>Spring rolls</span><span>Onigiri</span><span>Miso soup</span><span>Tuna tataki</span><span>California roll</span>
+      </div>
+    </div>
 
-              Healthy Food
-            </h2>
-
-            <p class="about__description">
-                Food comes to us from our relatives, whether they
-                have wings or roots. This is how we consider food,
-                it also has a culture. It has a history that passes
-                from generation to generation.
-            </p>
+    <section class="story" id="story">
+      <div class="wrap">
+        <div class="story-art reveal">
+          <span class="stamp">Since day one: rice first</span>
+          <img src="assets/img/about-sushi.png" alt="Two maki rolls with salmon, cucumber and avocado" width="850" height="753" loading="lazy">
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h2>Good sushi starts <em>with the rice.</em></h2>
+          <p class="lead" style="margin-top:22px">We season every batch by hand and keep it at body temperature, the way it is done in small Tokyo counters. The fish is cut when you order, and the menu stays short so everything on it is fresh.</p>
+          <div class="points">
+            <div class="point"><b>Cut to order</b><p>Fish is sliced only when your order comes in.</p></div>
+            <div class="point"><b>A short menu</b><p>Fewer dishes, made properly every time.</p></div>
+            <div class="point"><b>Made for sharing</b><p>Platters for two to six people, at the table or at home.</p></div>
           </div>
-
-          <img src="assets/img/about-sushi.png" alt="about image" class="about__img">
         </div>
-
-        <img src="assets/img/leaf-branch-1.png" alt="about image" class="about__leaf">
+      </div>
     </section>
 
-    <section class="popular section" id="popular">
-        <span class="section__subtitle">The Best Food</span>
-        <h2 class="section__title">Popular Dishes</h2>
-
-        <div class="popular__container container grid">
-          <article class="popular__card">
-            <img src="assets/img/popular-onigiri.png" alt="popular image" class="popular__img">
-          
-            <h3 class="popular__name">Onigiri</h3>
-            <span class="popular__description">Japanese Disk</span>
-
-            <span class="popular__price">TDN 39.99</span>
-
-            <button class="popular__button">
-              <i class='bx bx-cart-alt'></i>
-            </button>
+    <section class="signature" id="menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="eyebrow">Signature plates</span><h2>Most ordered <em>this week.</em></h2></div>
+          <p class="lead">Every plate is made when you order it. Prices are in Tunisian dinars.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <figure><img src="assets/img/popular-sushi-rolls.png" alt="Sushi roll platter with soy sauce" width="390" height="240" loading="lazy"></figure>
+            <div class="meta"><h3>Sushi roll platter</h3><span class="price">TND 59.99</span></div>
+            <p>Twelve pieces of salmon, tuna and cucumber maki with wasabi, ginger and soy.</p>
+            <button class="btn btn-line add" data-dish="Sushi roll platter">Add to order</button>
           </article>
-
-          <article class="popular__card">
-            <img src="assets/img/popular-spring-rols.png" alt="popular image" class="popular__img">
-          
-            <h3 class="popular__name">Spring Roll</h3>
-            <span class="popular__description">Japanese Disk</span>
-
-            <span class="popular__price">TDN 49.99</span>
-
-            <button class="popular__button">
-              <i class='bx bx-cart-alt'></i>
-            </button>
+          <article class="card reveal">
+            <figure><img src="assets/img/popular-spring-rols.png" alt="Crispy spring rolls with dipping sauce" width="390" height="240" loading="lazy"></figure>
+            <div class="meta"><h3>Spring rolls</h3><span class="price">TND 49.99</span></div>
+            <p>Golden and crisp, filled with vegetables and shrimp, with a sweet chili dip.</p>
+            <button class="btn btn-line add" data-dish="Spring rolls">Add to order</button>
           </article>
-
-          <article class="popular__card">
-            <img src="assets/img/popular-sushi-rolls.png" alt="popular image" class="popular__img">
-          
-            <h3 class="popular__name">Sushi Roll</h3>
-            <span class="popular__description">Japanese Disk</span>
-
-            <span class="popular__price">TDN 59.99</span>
-
-            <button class="popular__button">
-              <i class='bx bx-cart-alt'></i>
-            </button>
+          <article class="card reveal">
+            <figure><img src="assets/img/popular-onigiri.png" alt="Onigiri rice triangles on a slate plate" width="390" height="240" loading="lazy"></figure>
+            <div class="meta"><h3>Onigiri</h3><span class="price">TND 39.99</span></div>
+            <p>Hand-pressed rice triangles with salmon or tuna mayo, wrapped in crisp nori.</p>
+            <button class="btn btn-line add" data-dish="Onigiri">Add to order</button>
           </article>
         </div>
-    </section>
 
-    <section class="recently section" id="recently">
-        <div class="recently__container container grid">
-          <div class="recently__data">
-            <span class="section__subtitle">Gallery Added </span>
-            <h2 class="section__title">
-              Sushi is symphony<br>
-              of flavors
-            </h2>
-
-            <p class="recently__description">
-              Take a look at what's new. And do not deprive
-              yourself of a good meal, enjoy and be happy.
-            </p>
-
-            <a href="#" class="button">
-              Order Now <i class='bx bx-right-arrow-alt'></i>
-            </a>
-
-            <img src="assets/img/spinach-leaf.png" alt="recently image" class="recently__data-img">
+        <div class="sec-head reveal" style="margin:110px 0 26px">
+          <div><span class="eyebrow">The full menu</span><h2>Choose your <em>evening.</em></h2></div>
+          <div class="tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab" role="tab" aria-selected="true" data-cat="rolls">Rolls</button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="nigiri">Nigiri &amp; sashimi</button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="small">Small plates</button>
           </div>
-          <img src="assets/img/recently-salmon-sushi 5.jpg" alt="recently image" class="recently__img">
-
-          <img src="assets/img/recently-salmon-sushi.jpg" alt="recently image" class="recently__img">
-          <img src="assets/img/recently-salmon-sushi 1.jpg" alt="recently image" class="recently__img">
-          <img src="assets/img/recently-salmon-sushi 2.jpg" alt="recently image" class="recently__img">
-          <img src="assets/img/recently-salmon-sushi 4.jpg" alt="recently image" class="recently__img">
         </div>
-
-        <img src="assets/img/leaf-branch-2.png" alt="recently image" class="recently__leaf-1">
-        <img src="assets/img/leaf-branch-3.png" alt="recently image" class="recently__leaf-2">
-
+        <div class="menu-list reveal" id="menu-list">
+          <div class="dish" data-cat="rolls"><b>Dragon roll<span class="chip">Chef's pick</span></b><span class="price">TND 64</span><p>Shrimp tempura and cucumber, topped with avocado and eel sauce.</p></div>
+          <div class="dish" data-cat="rolls"><b>California roll</b><span class="price">TND 42</span><p>Crab, avocado and cucumber, rolled in sesame.</p></div>
+          <div class="dish" data-cat="rolls"><b>Spicy tuna roll</b><span class="price">TND 48</span><p>Tuna with chili mayo, spring onion and crunchy tempura bits.</p></div>
+          <div class="dish" data-cat="rolls"><b>Salmon avocado roll</b><span class="price">TND 46</span><p>Fresh salmon and ripe avocado, simple and clean.</p></div>
+          <div class="dish" data-cat="rolls"><b>Veggie futomaki</b><span class="price">TND 36</span><p>Thick roll of cucumber, carrot, pickled radish and spinach.</p></div>
+          <div class="dish" data-cat="rolls"><b>Crispy roll</b><span class="price">TND 52</span><p>Lightly fried roll with salmon and cream cheese.</p></div>
+          <div class="dish" data-cat="nigiri" hidden><b>Salmon nigiri, 2 pieces</b><span class="price">TND 22</span><p>Hand-pressed rice under a slice of fresh salmon.</p></div>
+          <div class="dish" data-cat="nigiri" hidden><b>Tuna nigiri, 2 pieces</b><span class="price">TND 26</span><p>Lean tuna, a touch of wasabi.</p></div>
+          <div class="dish" data-cat="nigiri" hidden><b>Salmon sashimi, 6 slices</b><span class="price">TND 44</span><p>Served with shiso, daikon and lemon.</p></div>
+          <div class="dish" data-cat="nigiri" hidden><b>Mixed sashimi, 12 slices<span class="chip">To share</span></b><span class="price">TND 84</span><p>Salmon, tuna and white fish, chosen by the chef.</p></div>
+          <div class="dish" data-cat="small" hidden><b>Miso soup</b><span class="price">TND 14</span><p>Tofu, wakame and spring onion.</p></div>
+          <div class="dish" data-cat="small" hidden><b>Edamame</b><span class="price">TND 16</span><p>Steamed and tossed with sea salt.</p></div>
+          <div class="dish" data-cat="small" hidden><b>Gyoza, 5 pieces</b><span class="price">TND 28</span><p>Pan-fried chicken dumplings with a ponzu dip.</p></div>
+          <div class="dish" data-cat="small" hidden><b>Seaweed salad</b><span class="price">TND 18</span><p>Wakame with sesame and a light vinegar dressing.</p></div>
+        </div>
+      </div>
     </section>
 
-    <section class="newsletter section">
-        <div class="newsletter__container container">
-          <div class="newsletter__content grid">
-              <img src="assets/img/newsletter-sushi.png" alt="newsletter image" class="newsletter__img">
-          
-              <div class="newsletter__data">
-                <span class="section__subtitle">Newsletter</span>
-                <h2 class="section__title">
-                  Subscribe For <br>
-                  Updates
-                </h2>
-
-                <form action="" class="newsletter__form">
-                  <input type="email" placeholder="Enter email" class="newsletter__input">
-                  
-                  <button class="button newsletter__button">
-                    Subscribe <i class='bx bxs-send'></i>
-                  </button>
-                </form>
-              </div>
-            </div>
-
-            <img src="assets/img/spinach-leaf.png" alt="newsletter image" class="newsletter__spinach">
+    <section class="chef" id="chef">
+      <div class="wrap">
+        <figure class="chef-photo reveal" style="margin:0"><img src="assets/img/recently-salmon-sushi%202.jpg" alt="Sesame sushi rolls on a white plate" width="1440" height="1647" loading="lazy"><span>Rolled at the counter, every night</span></figure>
+        <div class="reveal">
+          <span class="eyebrow">Chef's selection</span>
+          <h2 style="margin-top:16px">Let the chef <em>choose for you.</em></h2>
+          <p class="lead" style="margin-top:18px">Five courses for two, built around what arrived fresh that morning. Book it with your table and tell us about any allergies.</p>
+          <div class="chef-box">
+            <span class="eyebrow">For two people</span>
+            <ol>
+              <li>Miso soup and seaweed salad</li>
+              <li>Salmon and tuna sashimi</li>
+              <li>Four pieces of nigiri each</li>
+              <li>Dragon roll and spicy tuna roll</li>
+              <li>Mochi to finish</li>
+            </ol>
+            <div class="total"><span>Five courses</span><span class="price">TND 180</span></div>
+            <a href="#visit" class="btn btn-red" style="width:100%">Book the chef's selection</a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="eyebrow">Gallery</span><h2>From the <em>counter.</em></h2></div>
+          <p class="lead">A look at the plates we send out every night.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="g big reveal"><img src="assets/img/recently-salmon-sushi%203.jpg" alt="Painted mural of a woman with a fan in the dining room" width="1440" height="966" loading="lazy"><figcaption>The dining room</figcaption></figure>
+          <figure class="g cut reveal"><img src="assets/img/recently-salmon-sushi.png" alt="Salmon nigiri on a wooden board" width="850" height="625" loading="lazy"><figcaption>Salmon nigiri</figcaption></figure>
+          <figure class="g cut reveal"><img src="assets/img/newsletter-sushi.png" alt="Salmon temaki hand roll" width="652" height="542" loading="lazy"><figcaption>Temaki</figcaption></figure>
+          <figure class="g cut reveal"><img src="assets/img/about-sushi-title.png" alt="A salmon maki roll" width="200" height="200" loading="lazy" style="width:46%;border-radius:50%"><figcaption>Salmon maki</figcaption></figure>
+          <figure class="g cut reveal"><img src="assets/img/home-sushi-title.png" alt="A maki roll held with chopsticks" width="200" height="200" loading="lazy" style="width:46%;border-radius:50%"><figcaption>Veggie maki</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit" style="background:var(--ink-2)">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Visit us</span>
+          <h2 style="margin-top:16px">A table is <em>waiting.</em></h2>
+          <p class="lead" style="margin-top:18px">Book online and we will hold your table for 15 minutes. For groups larger than eight, send us a message.</p>
+          <div class="info">
+            <div><span>Opening hours</span><p>Every day, 12:00 to 23:00<br>Kitchen closes at 22:30</p></div>
+            <div><span>Address</span><p>Tunis, Tunisia<br>(concept address)</p></div>
+            <div><span>Phone</span><p>+216 00 000 000 (demo)</p></div>
+          </div>
+        </div>
+        <form class="reserve reveal" id="reserve" novalidate>
+          <h3>Reserve a table</h3>
+          <div class="field full"><label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="field"><label for="r-time">Time</label>
+            <select id="r-time" name="time"><option>12:30</option><option>13:30</option><option>19:00</option><option selected>20:00</option><option>21:00</option><option>22:00</option></select></div>
+          <div class="field"><label for="r-guests">Guests</label>
+            <select id="r-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+          <div class="field"><label for="r-option">Menu</label>
+            <select id="r-option" name="option"><option>À la carte</option><option>Chef's selection</option></select></div>
+          <button class="btn btn-red" type="submit">Request the table</button>
+          <p class="note" id="reserve-note" role="status" aria-live="polite">Demo form: nothing is sent or stored.</p>
+        </form>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer__container container grid">
-      <div>
-        <a href="#" class="footer__logo">
-          <img src="assets/img/logo.png" alt="logo image">
-
-        </a>
-
-        <p class="footer__description">
-          Food for the body is not <br>
-          enough. There must be food <br>
-          for the soul.
-        </p>
-      </div>
-
-      <div class="footer__content">
+  <footer>
+    <div class="wrap">
+      <div class="foot">
         <div>
-          <h3 class="footer__title">Main Menu</h3>
-
-          <ul class="footer__links">
-            <li>
-              <a href="#" class="footer__link">About</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Menus</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Offers</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Events</a>
-            </li>
-          </ul>
+          <a href="#top" class="brand"><img src="assets/img/logo.png" alt="" width="46" height="46"><span><b>Sushi by Skhiri</b><small>Japanese kitchen</small></span></a>
+          <p style="color:var(--muted);font-size:.92rem;margin-top:18px;max-width:26em">Hand-rolled sushi, cut to order, for the table or for home.</p>
         </div>
-
-        <div>
-          <h3 class="footer__title">Information</h3>
-
-          <ul class="footer__links">
-            <li>
-              <a href="#" class="footer__link">Contact</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Order & Returns</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Videos</a>
-            </li>
-            <li>
-              <a href="#" class="footer__link">Reservation</a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__title">Address</h3>
-
-          <ul class="footer__links">
-            <li class="footer__information">
-              BEB EL KRAM<br> derrière le magasin général
-            </li>
-            <li class="footer__information">
-              9AM - 10PM
-            </li>
-            <li class="footer__information">
-             INFOLINE:<br> +216 54 530 357
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="footer__title"></h3>
-
-          <ul class="footer__social">
-              <a href="https://www.facebook.com/profile.php?id=61555941654903&mibextid=ZbWKwL" target="_blank" class="footer__social-link">
-                <i class='bx bxl-facebook-circle'></i>
-              </a>
-              <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fsushi_by_skhiri%3Figsh%3DMWFtMW5uZ2I1d29heQ%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAAR0ebY-mNEi9tEtzHNZQxjChbtVW8i0KoLtDvcboA9joY2NsRw309BvkoHk_aem_j55cQWcvsQ1YM3ZF-nTQEg&h=AT2oqavRmZxMNqJN58uUK8pvBWjCeLltEBewcSVjwnHffk1usVJsDnUlUjveZTq86_7BUfHxL3gOhTSDakCcK9gGbUSzlxA6_Ur6vgkxN75eNfW6gQ-0eTusniOVGuVBCge45w" target="_blank" class="footer__social-link">
-                <i class="bx bxl-instagram"></i>
-              </a>
-              <a href="#" target="_blank" class="footer__social-link">
-                <i class="bx bxl-tiktok"></i>
-              </a>
-          </ul>
+        <div><h4>Explore</h4><ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our story</a></li><li><a href="#chef">Chef's selection</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+        <div><h4>Visit</h4><ul><li>Every day, 12:00 to 23:00</li><li>Tunis, Tunisia (concept address)</li><li>+216 00 000 000 (demo)</li></ul></div>
+        <div><h4>Newsletter</h4>
+          <form class="news" id="news" novalidate><label class="sr-only" for="n-email">Email address</label><input id="n-email" type="email" placeholder="Your email" autocomplete="email"><button class="btn btn-red" type="submit">Join</button></form>
+          <p class="note" id="news-note" role="status" aria-live="polite" style="color:var(--muted);margin-top:10px">Demo form: no email is sent or stored.</p>
         </div>
       </div>
-
-      <img src="assets/img/spring-onion.png" alt="footer image" class="footer__onion">
-      <img src="assets/img/spinach-leaf.png" alt="footer image" class="footer__spinach">
-      <img src="assets/img/leaf-branch-4.png" alt="footer image" class="footer__leaf">
-    </div>
-
-    <div class="footer__info container">
-      
-
-      <span class="footer__copy">
-        &#169; Copyright Irfan. All rights reserved <a href="https://github.com/haythemalj/portfolio-haythem-"
-        target="_blank" class="link">haythemalj</a>
-      </span>
+      <div class="legal">
+        <span>Sushi by Skhiri is a concept brand, not a real restaurant.</span>
+        <span>Concept website by Haythem Aljane</span>
+      </div>
     </div>
   </footer>
- 
-  <a href="#" class="scrollup" id="scroll-up">
-    <i class='bx bx-up-arrow-alt'></i>
-  </a>
 
-  <script src="assets/js/scrollreveal.min.js"></script>
-  <script defer type="text/javascript" src="assets/js/main.js"></script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      var nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');
+      btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close the menu':'Open the menu');});
+      document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+      var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+      var els=document.querySelectorAll('.reveal');
+      if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
+      document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});var c=t.dataset.cat;document.querySelectorAll('.dish').forEach(function(d){d.hidden=d.dataset.cat!==c});});});
+      var toast=document.getElementById('toast'),timer;function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200);}
+      document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.dish+' added. This is a demo, so no order is placed.')});});
+      var d=document.getElementById('r-date');d.min=new Date().toISOString().slice(0,10);
+      document.getElementById('reserve').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('reserve-note'),name=this.querySelector('[name=name]').value.trim(),date=this.querySelector('[name=date]').value;
+        if(!name||!date){n.className='note';n.textContent='Please add your name and a date.';return;}
+        n.className='note ok';n.textContent='Thanks, '+name+'. In a live site we would confirm '+this.querySelector('[name=guests]').value+' guests at '+this.querySelector('[name=time]').value+'. This demo sends nothing.';this.reset();});
+      document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('news-note'),v=document.getElementById('n-email').value.trim();n.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! This is a demo, so your email was not saved.':'Please enter a valid email address.';});
+    })();
+  </script>
 
 <a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
 </body>

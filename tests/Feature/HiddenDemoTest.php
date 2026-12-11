@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Client prototypes in public/demo/<name>-<random>/ are shared by direct link only:
+ * Hidden concept demos in public/demo/<name>-<random>/ are shared by direct link only:
  * noindex, blocked in robots.txt, and never linked from the site.
  */
 class HiddenDemoTest extends TestCase

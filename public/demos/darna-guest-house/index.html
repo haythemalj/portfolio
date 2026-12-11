@@ -5,386 +5,484 @@
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="image/logo-2.png" type="image/icon">
+    <link rel="icon" href="image/logo-2.png" type="image/png">
     <title>Darna Guest House Website | Demo by Haythem Aljane</title>
 <!-- SEO (data-ha-seo) -->
-<meta name="description" content="Multi-page website for the Darna maison d&#x27;hôte with accommodation listings, gallery, booking bar, and contact page.">
+<meta name="description" content="Darna Guest House concept: a fictional guest house made up by Haythem Aljane, not a real business or client.">
 <link rel="canonical" href="https://haythemdev.site/demos/darna-guest-house/">
 <meta name="author" content="Haythem Aljane">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haythem Aljane">
 <meta property="og:title" content="Darna Guest House Website | Demo by Haythem Aljane">
-<meta property="og:description" content="Multi-page website for the Darna maison d&#x27;hôte with accommodation listings, gallery, booking bar, and contact page.">
+<meta property="og:description" content="Darna Guest House concept: a fictional guest house made up by Haythem Aljane, not a real business or client.">
 <meta property="og:url" content="https://haythemdev.site/demos/darna-guest-house/">
 <meta property="og:image" content="https://haythemdev.site/images/projects/darna-guest-house.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Darna Guest House Website | Demo by Haythem Aljane">
-<meta name="twitter:description" content="Multi-page website for the Darna maison d&#x27;hôte with accommodation listings, gallery, booking bar, and contact page.">
+<meta name="twitter:description" content="Darna Guest House concept: a fictional guest house made up by Haythem Aljane, not a real business or client.">
 <meta name="twitter:image" content="https://haythemdev.site/images/projects/darna-guest-house.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Darna Guest House Website", "description": "Multi-page website for the Darna maison d'hôte with accommodation listings, gallery, booking bar, and contact page.", "url": "https://haythemdev.site/demos/darna-guest-house/", "image": "https://haythemdev.site/images/projects/darna-guest-house.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML5, Bootstrap 4, CSS3, jQuery"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Darna Guest House Website", "description": "Darna Guest House concept: a fictional guest house made up by Haythem Aljane, not a real business or client.", "url": "https://haythemdev.site/demos/darna-guest-house/", "image": "https://haythemdev.site/images/projects/darna-guest-house.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML5, Bootstrap 4, CSS3, jQuery"}</script>
 
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="css/bootstrap.css">
-    <link rel="stylesheet" href="vendors/linericon/style.css">
-    <link rel="stylesheet" href="css/font-awesome.min.css">
-    <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-    <link rel="stylesheet" href="vendors/bootstrap-datepicker/bootstrap-datetimepicker.min.css">
-    <link rel="stylesheet" href="vendors/nice-select/css/nice-select.css">
-    <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
-    <!-- main css -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f6f1e9">
+    <style>
+      :root{--cream:#fbf8f2;--sand:#f3ece1;--sand-2:#e9dfcf;--ink:#1e2620;--olive:#4c5b3d;--olive-2:#3b4830;--clay:#b2603b;--gold:#b8925a;--muted:#6f6a5f;--line:rgba(30,38,32,.12);--r:26px;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif}
+      *,*::before,*::after{box-sizing:border-box}
+      html{scroll-behavior:smooth;scroll-padding-top:90px}
+      body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+      img{max-width:100%;height:auto;display:block}
+      a{color:inherit;text-decoration:none}
+      button,input,select,textarea{font:inherit;color:inherit}
+      :focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+      .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+      .eyebrow{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--clay)}
+      h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.02;margin:0}
+      h2{font-size:clamp(2.5rem,5vw,4.3rem)}
+      h2 em,h1 em{font-style:italic;font-weight:400;color:var(--olive)}
+      .lead{color:var(--muted);font-size:1.08rem;max-width:36em;font-weight:300}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid transparent;background:transparent;font:500 .95rem/1 var(--sans);letter-spacing:.03em;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+      .btn:hover{transform:translateY(-2px)}
+      .btn-dark{background:var(--ink);color:var(--cream)}
+      .btn-dark:hover{background:var(--olive)}
+      .btn-clay{background:var(--clay);color:#fff}
+      .btn-clay:hover{background:#9c5030}
+      .btn-line{border-color:var(--ink)}
+      .btn-line:hover{background:var(--ink);color:var(--cream)}
+      .concept{background:var(--ink);color:#d9d4c8;font-size:12.5px}
+      .concept .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+      .concept a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+      .nav{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+      .nav.scrolled{border-color:var(--line)}
+      .nav .wrap{display:flex;align-items:center;gap:30px;height:84px}
+      .logo{display:flex;align-items:center;gap:12px;margin-right:auto}
+      .logo img{width:62px;height:auto}
+      .logo span{font:600 1.55rem/1 var(--serif)}
+      .logo small{display:block;font:400 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+      .nav-links{display:flex;gap:30px;font-size:.95rem}
+      .nav-links a{position:relative;padding:6px 0}
+      .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--clay);transition:right .3s}
+      .nav-links a:hover::after{right:0}
+      .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;place-items:center}
+      .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;transition:transform .3s}
+      .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+      .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+      .nav.open .menu-btn span{background:transparent}
+      .nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+      .nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+      /* hero */
+      .hero{padding:18px 0 0}
+      .hero-frame{position:relative;border-radius:34px;overflow:hidden;min-height:min(78vh,760px);display:flex;align-items:flex-end;color:#fff}
+      .hero-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+      @keyframes zoom{to{transform:scale(1)}}
+      .hero-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,24,18,.55) 0%,rgba(20,24,18,0) 65%),linear-gradient(180deg,rgba(20,24,18,0) 30%,rgba(20,24,18,.8) 100%)}
+      .hero-copy{position:relative;z-index:1;padding:0 56px 150px;max-width:860px}
+      .hero-copy .eyebrow{color:#f0d9bf}
+      .hero h1{font-size:clamp(3.2rem,7.5vw,7rem);margin:18px 0 18px;font-weight:500}
+      .hero h1 em{color:#f3e2c8}
+      .hero p{font-size:1.12rem;font-weight:300;max-width:34em;color:#efe9de;margin:0}
+      .booking{position:relative;z-index:2;margin:-86px auto 0;width:min(1120px,100% - 48px);background:var(--cream);border-radius:24px;box-shadow:0 30px 70px rgba(30,38,32,.18);padding:18px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:10px;align-items:end}
+      .bfield{display:grid;gap:4px;padding:8px 14px;border-radius:16px;transition:background .2s}
+      .bfield:hover{background:var(--sand)}
+      .bfield label{font:500 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+      .bfield input,.bfield select{border:0;background:transparent;padding:4px 0;font-size:1.02rem;min-height:36px;width:100%}
+      .bfield input:focus,.bfield select:focus{outline:none}
+      .booking .btn{height:64px;padding:0 30px}
+      section{padding:130px 0}
+      .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+      .sec-head h2{margin-top:18px}
+      /* intro */
+      .intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+      .photos{position:relative;min-height:600px}
+      .photos .p1{position:absolute;left:0;top:0;width:72%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+      .photos .p2{position:absolute;right:0;bottom:0;width:50%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:10px solid var(--cream)}
+      .photos .badge{position:absolute;right:8%;top:10%;width:132px;height:132px;border-radius:50%;background:var(--olive);color:#f3ece1;display:grid;place-items:center;text-align:center;font:italic 500 1.15rem/1.15 var(--serif);padding:16px;animation:spin 30s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+      .stat{border-top:1px solid var(--line);padding-top:16px}
+      .stat b{display:block;font:500 2.3rem/1 var(--serif);color:var(--olive)}
+      .stat span{font-size:.86rem;color:var(--muted)}
+      /* rooms */
+      .rooms{background:var(--sand)}
+      .room-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+      .room{background:var(--cream);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform .4s,box-shadow .4s}
+      .room:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(30,38,32,.12)}
+      .room figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
+      .room figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+      .room:hover figure img{transform:scale(1.05)}
+      .room .tag{position:absolute;top:16px;left:16px;background:rgba(251,248,242,.92);border-radius:999px;padding:7px 14px;font-size:.78rem;letter-spacing:.06em}
+      .room-body{padding:26px 28px 28px;display:grid;gap:14px}
+      .room-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+      .room h3{font-size:2rem}
+      .price{font:500 1.5rem/1 var(--serif);color:var(--clay);white-space:nowrap}
+      .price small{font:400 .8rem var(--sans);color:var(--muted)}
+      .room p{margin:0;color:var(--muted);font-weight:300}
+      .amen{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+      .amen li{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+      .room .btn{justify-self:start;margin-top:4px}
+      /* experience */
+      .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+      .exp figure{margin:0 0 22px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+      .exp figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+      .exp:hover figure img{transform:scale(1.05)}
+      .exp h3{font-size:1.9rem;margin-bottom:8px}
+      .exp p{margin:0;color:var(--muted);font-weight:300}
+      .breakfast{margin-top:90px;background:var(--olive-2);color:#efe8db;border-radius:34px;padding:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+      .breakfast h3{font-size:clamp(2.2rem,4vw,3.4rem);color:#fff}
+      .breakfast h3 em{font-style:italic;color:#e3c99d}
+      .breakfast ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 30px}
+      .breakfast li{padding:12px 0;border-bottom:1px solid rgba(239,232,219,.15);font-weight:300}
+      .breakfast li::before{content:"✦";color:#e3c99d;margin-right:10px;font-size:.8rem}
+      /* gallery */
+      .gallery{background:var(--sand)}
+      .masonry{columns:4 240px;column-gap:18px}
+      .masonry figure{margin:0 0 18px;break-inside:avoid;border-radius:20px;overflow:hidden;cursor:zoom-in;position:relative}
+      .masonry img{width:100%;transition:transform .8s}
+      .masonry figure:hover img{transform:scale(1.04)}
+      .lightbox{position:fixed;inset:0;background:rgba(20,24,18,.92);display:none;place-items:center;z-index:80;padding:30px}
+      .lightbox.open{display:grid}
+      .lightbox img{max-height:86vh;border-radius:18px}
+      .lightbox button{position:absolute;top:20px;right:20px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.4rem;cursor:pointer}
+      /* location + book */
+      .stay .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+      .map{margin-top:34px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand-2) url(image/4.jpg) center/cover}
+      .map iframe{width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
+      .facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+      .facts div{border-top:1px solid var(--line);padding-top:14px}
+      .facts span{display:block;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+      .facts p{margin:0;font:500 1.2rem/1.4 var(--serif)}
+      form.book{background:#fff;border:1px solid var(--line);border-radius:30px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 30px 70px rgba(30,38,32,.08)}
+      form.book h3{grid-column:1/-1;font-size:2.4rem}
+      .f{display:grid;gap:7px}
+      .f.full{grid-column:1/-1}
+      .f label{font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+      .f input,.f select,.f textarea{min-height:52px;border:1px solid var(--sand-2);border-radius:14px;background:var(--cream);padding:0 16px}
+      .f textarea{padding:14px 16px;min-height:110px;resize:vertical}
+      .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(76,91,61,.15)}
+      .estimate{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--sand);border-radius:16px;padding:16px 20px}
+      .estimate b{font:500 1.6rem/1 var(--serif);color:var(--clay)}
+      form.book .btn{grid-column:1/-1}
+      .note{grid-column:1/-1;margin:0;font-size:.88rem;color:var(--muted);min-height:1.3em}
+      .note.ok{color:var(--olive);font-weight:500}
+      footer{background:var(--ink);color:#d9d4c8;padding:80px 0 40px}
+      .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:40px}
+      .foot .logo img{background:var(--cream);border-radius:16px;padding:6px}
+      .foot .logo span{color:#fff}
+      .foot h4{font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#a8a294;margin:0 0 18px}
+      .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:300}
+      .foot ul a:hover{color:#e3c99d}
+      .news{display:flex;gap:8px}
+      .news input{flex:1;min-width:0;min-height:48px;border-radius:999px;border:1px solid rgba(217,212,200,.25);background:transparent;padding:0 18px}
+      .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:60px;padding-top:24px;border-top:1px solid rgba(217,212,200,.15);font-size:.84rem;color:#a8a294}
+      .reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s ease}
+      .reveal.in{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+      @media (max-width:1000px){
+        .nav-links{position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+        .nav.open .nav-links{display:flex}
+        .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+        .menu-btn{display:grid}
+        .nav .btn-dark{display:none}
+        .hero-copy{padding:0 28px 60px}
+        .booking{margin-top:-30px;grid-template-columns:1fr 1fr}
+        .booking .btn{grid-column:1/-1;height:56px}
+        .intro .wrap,.stay .wrap,.breakfast{grid-template-columns:1fr}
+        .intro .wrap{gap:50px}
+        .room-grid,.exp-grid{grid-template-columns:1fr}
+        .exp figure{aspect-ratio:16/11}
+        .foot{grid-template-columns:1fr 1fr}
+        section{padding:90px 0}
+        .breakfast{padding:36px 28px}
+      }
+      @media (max-width:600px){
+        .wrap{width:min(1240px,100% - 32px)}
+        .concept .wrap{flex-direction:column;gap:4px}
+        .hero-frame{min-height:560px;border-radius:26px}
+        .booking{grid-template-columns:1fr;width:calc(100% - 32px)}
+        .photos{min-height:440px}
+        .photos .badge{width:104px;height:104px;font-size:1rem}
+        .stats{grid-template-columns:1fr 1fr}
+        .breakfast ul{grid-template-columns:1fr}
+        form.book{grid-template-columns:1fr;padding:26px}
+        .facts{grid-template-columns:1fr}
+        .foot{grid-template-columns:1fr}
+        .room-body{padding:22px}
+      }
+    </style>
 </head>
 
 <body>
-    <!--================Header Area =================-->
-    <header class="header_area">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg navbar-light">
-                <!-- Brand and toggle get grouped for better mobile display -->
-                <a class="navbar-brand logo_h" href="index.html"><img src="image/logo-2.png" alt=""></a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse"
-                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <!-- Collect the nav links, forms, and other content for toggling -->
-                <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
-                    <ul class="nav navbar-nav menu_nav ml-auto">
-                        <li class="nav-item active"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
-                        <li class="nav-item"><a class="nav-link" href="accomodation.html">Accomodation</a></li>
-                        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
-                       
-                        
-                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
+    <div class="concept" role="note">
+        <div class="wrap">
+            <span>Concept website by Haythem Aljane. Darna is a fictional guest house, and the details below are placeholders.</span>
+            <a href="/#projects">Back to the portfolio</a>
+        </div>
+    </div>
+
+    <header class="nav" id="nav">
+        <div class="wrap">
+            <a href="#top" class="logo" aria-label="Darna Guest House, back to top">
+                <img src="image/darna.png" alt="" width="1018" height="892">
+                <span>Darna<small>Maison d'hôte · Tabarka</small></span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="#about">The house</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#experience">Experience</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#book">Contact</a>
             </nav>
+            <a href="#book" class="btn btn-dark">Book a stay</a>
+            <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
         </div>
     </header>
-    <!--================Header Area =================-->
 
-    <!--================Banner Area =================-->
-    <section class="banner_area">
-        <div class="booking_table d_flex align-items-center">
-            <div class="overlay bg-parallax" data-stellar-ratio="0.9" data-stellar-vertical-offset="0"
-                data-background=""></div>
-            <div class="container">
-                <div class="banner_content text-center">
-                    <h6>Away from monotonous life</h6>
-                    <h2>Relax Your Mind</h2>
-                    <p> </p>
-                    <a href="#" class="btn theme_btn button_hover">Get Started</a>
+    <main id="top">
+        <section class="hero" style="padding-bottom:0">
+            <div class="wrap">
+                <div class="hero-frame">
+                    <img src="image/27.jpg" alt="The terracotta guest house surrounded by a green garden" width="1920" height="1280" fetchpriority="high">
+                    <div class="hero-copy">
+                        <span class="eyebrow">Eco guest house · Tabarka, Tunisia</span>
+                        <h1>A slower kind of <em>stay.</em></h1>
+                        <p>Five bedrooms in a restored house between the forest and the sea, with a hammam, a pool and breakfast in the garden.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="hotel_booking_area position">
-            <div class="container">
-                <div class="hotel_booking_table">
-                    <div class="col-md-3">
-                        <h2>Book<br> Your Room</h2>
-                    </div>
-                    <div class="col-md-9">
-                        <div class="boking_table">
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="book_tabel_item">
-                                        <div class="form-group">
-                                            <div class='input-group date' id='datetimepicker11'>
-                                                <input type='text' class="form-control" placeholder="Arrival Date" />
-                                                <span class="input-group-addon">
-                                                    <i class="fa fa-calendar" aria-hidden="true"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <div class='input-group date' id='datetimepicker1'>
-                                                <input type='text' class="form-control" placeholder="Departure Date" />
-                                                <span class="input-group-addon">
-                                                    <i class="fa fa-calendar" aria-hidden="true"></i>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="book_tabel_item">
-                                        <div class="input-group">
-                                            <select class="wide">
-                                                <option data-display="Adult">Adult</option>
-                                                <option value="1">Old</option>
-                                                <option value="2">Younger</option>
+            <form class="booking" id="quick" action="#book">
+                <div class="bfield"><label for="q-in">Arrival</label><input type="date" id="q-in" name="arrival" required></div>
+                <div class="bfield"><label for="q-out">Departure</label><input type="date" id="q-out" name="departure" required></div>
+                <div class="bfield"><label for="q-guests">Guests</label>
+                    <select id="q-guests" name="adults"><option value="1">1 adult</option><option value="2" selected>2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option></select></div>
+                <div class="bfield"><label for="q-room">Room</label>
+                    <select id="q-room" name="room"><option value="">Any room</option><option>Double Deluxe</option><option>Deluxe</option><option>Honeymoon Suite</option><option>Economy</option></select></div>
+                <button class="btn btn-clay" type="submit">Check availability</button>
+            </form>
+        </section>
 
-                                            </select>
-                                        </div>
-                                        <div class="input-group">
-                                            <select class="wide">
-                                                <option data-display="Child">Child</option>
-                                                <option value="1">Child</option>
-                                                <option value="2">Baby</option>
-                                                <option value="3">Child</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="book_tabel_item">
-                                        <div class="input-group">
-                                        </div>
-                                        <a class="book_now_btn button_hover" href="#">Book Now</a>
-                                    </div>
-                                </div>
-                            </div>
+        <section class="intro" id="about">
+            <div class="wrap">
+                <div class="photos reveal">
+                    <img class="p1" src="image/17.jpg" alt="The front of the house covered in climbing plants" width="936" height="645" loading="lazy">
+                    <img class="p2" src="image/9.jpg" alt="Stone steps under purple wisteria" width="519" height="781" loading="lazy">
+                    <div class="badge">Restored with care</div>
+                </div>
+                <div class="reveal">
+                    <span class="eyebrow">The house</span>
+                    <h2>An old family house, <em>brought back to life.</em></h2>
+                    <p class="lead" style="margin-top:24px">Darna means "our home". The house keeps its original arches, tiles and wooden ceilings, with quiet modern comfort added where it matters: good beds, hot water from the sun and fast Wi-Fi in every room.</p>
+                    <p class="lead">Mornings start with breakfast under the trees. Afternoons are for the pool, the hammam or a walk down to the coast.</p>
+                    <div class="stats">
+                        <div class="stat"><b>5</b><span>Bedrooms</span></div>
+                        <div class="stat"><b>1</b><span>Traditional hammam</span></div>
+                        <div class="stat"><b>Pool</b><span>And sun terrace</span></div>
+                        <div class="stat"><b>Garden</b><span>Breakfast outside</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="rooms" id="rooms">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><span class="eyebrow">Rooms</span><h2>Choose <em>your room.</em></h2></div>
+                    <p class="lead">Every room has its own bathroom, garden views and breakfast included. Prices are per night, in Tunisian dinars.</p>
+                </div>
+                <div class="room-grid">
+                    <article class="room reveal">
+                        <figure><img src="image/facilites_bg.jpg" alt="Bright bedroom with a large white bed" width="1920" height="1140" loading="lazy"><span class="tag">Up to 5 guests</span></figure>
+                        <div class="room-body">
+                            <div class="room-top"><h3>Double Deluxe</h3><span class="price">DT 500 <small>/ night</small></span></div>
+                            <p>Our largest room, with a double bed and space for the whole family.</p>
+                            <ul class="amen"><li>Family room</li><li>Garden view</li><li>Private bathroom</li></ul>
+                            <button class="btn btn-line pick" data-room="Double Deluxe">Book this room</button>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!--================Banner Area =================-->
-
-    <!--================ Accomodation Area  =================-->
-    <section class="accomodation_area section_gap">
-        <div class="container">
-            <div class="section_title text-center">
-                <h2 class="title_color">Darna Accomodation</h2>
-                <p> </p>
-            </div>
-            <div class="row mb_30">
-                <div class="col-lg-3 col-sm-6">
-                    <div class="accomodation_item text-center">
-                        <div class="hotel_img">
-                            <img src="image/room1.jpg" alt="">
-                            <a href="#" class="btn theme_btn button_hover">Book Now</a>
+                    </article>
+                    <article class="room reveal">
+                        <figure><img src="image/52.jpg" alt="Warm bedroom with soft lamp light" width="795" height="559" loading="lazy"><span class="tag">2 guests</span></figure>
+                        <div class="room-body">
+                            <div class="room-top"><h3>Deluxe</h3><span class="price">DT 350 <small>/ night</small></span></div>
+                            <p>A calm double room with traditional furniture and a reading corner.</p>
+                            <ul class="amen"><li>Double bed</li><li>Reading corner</li><li>Private bathroom</li></ul>
+                            <button class="btn btn-line pick" data-room="Deluxe">Book this room</button>
                         </div>
-                        <a href="#">
-                            <h4 class="sec_h4">Double Deluxe ( 5 persons) </h4>
-                        </a>
-                        <h5>DT500<small>/night</small></h5>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="accomodation_item text-center">
-                        <div class="hotel_img">
-                            <img src="image/room2.jpg" alt="">
-                            <a href="#" class="btn theme_btn button_hover">Book Now</a>
+                    </article>
+                    <article class="room reveal">
+                        <figure><img src="image/44.jpg" alt="Romantic bedroom with a pink bedspread" width="794" height="601" loading="lazy"><span class="tag">2 guests</span></figure>
+                        <div class="room-body">
+                            <div class="room-top"><h3>Honeymoon Suite</h3><span class="price">DT 600 <small>/ night</small></span></div>
+                            <p>The most private room in the house, with a sitting area and flowers on arrival.</p>
+                            <ul class="amen"><li>Sitting area</li><li>Flowers on arrival</li><li>Late checkout</li></ul>
+                            <button class="btn btn-line pick" data-room="Honeymoon Suite">Book this room</button>
                         </div>
-                        <a href="#">
-                            <h4 class="sec_h4"> Deluxe </h4>
-                        </a>
-                        <h5>DT350<small>/night</small></h5>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="accomodation_item text-center">
-                        <div class="hotel_img">
-                            <img src="image/room3.jpg" alt="">
-                            <a href="#" class="btn theme_btn button_hover">Book Now</a>
+                    </article>
+                    <article class="room reveal">
+                        <figure><img src="image/42.jpg" alt="Simple bedroom with a green bedspread and a large window" width="798" height="599" loading="lazy"><span class="tag">1 to 2 guests</span></figure>
+                        <div class="room-body">
+                            <div class="room-top"><h3>Economy</h3><span class="price">DT 300 <small>/ night</small></span></div>
+                            <p>A bright, simple room for short stays, with everything you need to rest well.</p>
+                            <ul class="amen"><li>Twin or double</li><li>Window to the garden</li><li>Private bathroom</li></ul>
+                            <button class="btn btn-line pick" data-room="Economy">Book this room</button>
                         </div>
-                        <a href="#">
-                            <h4 class="sec_h4">Honeymoon Suit</h4>
-                        </a>
-                        <h5>DT600<small>/night</small></h5>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-sm-6">
-                    <div class="accomodation_item text-center">
-                        <div class="hotel_img">
-                            <img src="image/room4.jpg" alt="">
-                            <a href="#" class="btn theme_btn button_hover">Book Now</a>
-                        </div>
-                        <a href="#">
-                            <h4 class="sec_h4"> Economy </h4>
-                        </a>
-                        <h5>DT300<small>/night</small></h5>
-                    </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
-    <!--================ Accomodation Area  =================-->
+        </section>
 
-    <!--================ Facilities Area  =================-->
-    <section class="facilities_area section_gap">
-        <div class="overlay bg-parallax" data-stellar-ratio="0.8" data-stellar-vertical-offset="0" data-background="">
-        </div>
-        <div class="container">
-            <div class="section_title text-center">
-                <h2 class="title_w">Darna Facilities</h2>
-                <p>Who are in extremely love with eco friendly system.</p>
-            </div>
-            <div class="row mb_30">
-                <div class="col-lg-4 col-md-6">
-                    <div class="facilities_item">
-                        <h4 class="sec_h4"><i class="lnr lnr-dinner"></i>Restaurant</h4>
-                        <p>Plain coffee, green tea
-                            Organic fruit
-                            Menus for special diets (on request)
-                            Breakfast in nature
-                            Traditional breakfast (honey, mlewi, tabouna, hrisa arbi, egg, etc.)
-                            BBQ,
-                            traditional cuisine</p>
-                    </div>
+        <section id="experience">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><span class="eyebrow">Experience</span><h2>Days that <em>take their time.</em></h2></div>
+                    <p class="lead">Everything you need for a calm stay, inside the walls of the house.</p>
                 </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="facilities_item">
-                        <h4 class="sec_h4"><i class="lnr lnr-car"></i>Security</h4>
-                        <p>Extincteurs,
-                            Surveillance cameras at the outside of the tablissement,<br>
-                            Security 24 hours a day,
-                            Coffre-fort
-
-                        </p>
-                    </div>
+                <div class="exp-grid">
+                    <article class="exp reveal">
+                        <figure><img src="image/about_banner.jpg" alt="Breakfast table on a terrace above green hills" width="1280" height="720" loading="lazy"></figure>
+                        <h3>Breakfast in nature</h3>
+                        <p>A traditional Tunisian breakfast served on the terrace, with honey, fresh bread and fruit.</p>
+                    </article>
+                    <article class="exp reveal">
+                        <figure><img src="image/8%20(2).jpg" alt="Swimming pool surrounded by palm trees" width="960" height="585" loading="lazy"></figure>
+                        <h3>Pool and hammam</h3>
+                        <p>Swim under the palms, then warm up in the traditional hammam before dinner.</p>
+                    </article>
+                    <article class="exp reveal">
+                        <figure><img src="image/24.jpg" alt="Wisteria flowers in the garden" width="940" height="788" loading="lazy"></figure>
+                        <h3>Garden and terrace</h3>
+                        <p>Quiet corners under the trees, a sun terrace and evening barbecues in summer.</p>
+                    </article>
                 </div>
-                <div class="col-lg-4 col-md-6">
-                    <div class="facilities_item">
-                        <h4 class="sec_h4"><i class="lnr lnr-construction"></i>Equipements Darna </h4>
-                        <p>traditional dining room,
-                            Coffee machine,
-                            Electric kettle,
-                            Fridge,
-                            Dining Area,
-                            Couch,
-                            Living room,
-                            Hammam arbi,
-                            Sun terrace,
-                            pool,
-                            Garden</p>
+                <div class="breakfast reveal">
+                    <div>
+                        <span class="eyebrow" style="color:#e3c99d">At the table</span>
+                        <h3 style="margin-top:16px">Breakfast, <em>the Tunisian way.</em></h3>
+                        <p style="font-weight:300;margin:18px 0 0;color:#cfc8b8">Served every morning in the garden. Special diets are welcome on request.</p>
                     </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-    <!--================ Facilities Area  =================-->
-
-    <!--================ About History Area  =================-->
-    <section class="about_history_area section_gap">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 d_flex align-items-center">
-                    <div class="about_content ">
-                        <h2 class="title title_color">About Us <br>Our History<br>Mission & Vision</h2>
-                        <p>
-                            Our maison d'hôte is a charming eco-friendly guesthouse, located in the serene and picturesque town of Tabarka, Tunisia. Nestled in a peaceful area, it has been lovingly restored with great care and attention to detail to preserve its original architecture and charm. The guesthouse features 5 unique and elegantly decorated bedrooms, each blending traditional Tunisian style with modern eco-conscious touches. Guests can enjoy a beautiful courtyard, a hammam, a pool, a sunbathing area, and a lovely garden. Our commitment to sustainability ensures a relaxing and environmentally friendly stay.<br>
-                        </p>
-                       
-                        <a href="#" class="button_hover theme_btn_two">Request Custom Price</a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <img class="img-fluid" src="image/about_bg.jpg" alt="img">
+                    <ul>
+                        <li>Honey and homemade jam</li>
+                        <li>Mlewi and tabouna bread</li>
+                        <li>Hrisa arbi and olive oil</li>
+                        <li>Eggs cooked to order</li>
+                        <li>Organic seasonal fruit</li>
+                        <li>Coffee and green tea</li>
+                        <li>Barbecue on summer nights</li>
+                        <li>Traditional dinner on request</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-    <!--================ About History Area  =================-->
+        </section>
 
-    
-            
-
-    
-
-    <!--================ start footer Area  =================-->
-    <footer class="footer-area section_gap">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-3  col-md-6 col-sm-6">
-                    <div class="single-footer-widget">
-                        <h6 class="footer_title">About Agency</h6>
-                        <p>A high-quality service and access as we aim to participate!</p>
-                    </div>
+        <section class="gallery" id="gallery">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><span class="eyebrow">Gallery</span><h2>Inside <em>Darna.</em></h2></div>
+                    <p class="lead">Tap a photo to see it larger.</p>
                 </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-footer-widget">
-                        <h6 class="footer_title">Navigation Links</h6>
-                        <div class="row">
-                            <div class="col-4">
-                                <ul class="list_style">
-                                    <li><a href="#">Home</a></li>
-                                    <li><a href="#">Feature</a></li>
-                                    <li><a href="#">Services</a></li>
-                                    <li><a href="#">Portfolio</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-4">
-                                <ul class="list_style">
-                                    <li><a href="#">Team</a></li>
-                                    <li><a href="#">Contact</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-footer-widget">
-                        <h6 class="footer_title">Newsletter</h6>
-                        <p>For business professionals caught between high OEM price and mediocre print and graphic
-                            output, </p>
-                        <div id="mc_embed_signup">
-                            <form target="_blank"
-                                action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01"
-                                method="get" class="subscribe_form relative">
-                                <div class="input-group d-flex flex-row">
-                                    <input name="EMAIL" placeholder="Email Address" onfocus="this.placeholder = ''"
-                                        onblur="this.placeholder = 'Email Address '" required="" type="email">
-                                    <button class="btn sub-btn"><span class="lnr lnr-location"></span></button>
-                                </div>
-                                <div class="mt-10 info"></div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-md-6 col-sm-6">
-                    <div class="single-footer-widget instafeed">
-                        <h6 class="footer_title">InstaFeed</h6>
-                        <ul class="list_style instafeed d-flex flex-wrap">
-                        </ul>
-                    </div>
+                <div class="masonry reveal" id="masonry">
+                    <figure><img src="image/10.jpg" alt="The pool and garden seen from above" loading="lazy"></figure>
+                    <figure><img src="image/16.jpg" alt="Traditional dining room with arches" loading="lazy"></figure>
+                    <figure><img src="image/7.jpg" alt="A tree lit up at night beside the pool" loading="lazy"></figure>
+                    <figure><img src="image/3.jpg" alt="Tunisian dishes on the breakfast table" loading="lazy"></figure>
+                    <figure><img src="image/19.jpg" alt="The stone path to the house" loading="lazy"></figure>
+                    <figure><img src="image/12.jpg" alt="A fireplace and a cake stand in the living room" loading="lazy"></figure>
+                    <figure><img src="image/30.jpg" alt="A dog looking at the sea near Tabarka" loading="lazy"></figure>
+                    <figure><img src="image/51.jpg" alt="Wooden staircase in the house" loading="lazy"></figure>
+                    <figure><img src="image/46.jpg" alt="Homemade desserts in glasses" loading="lazy"></figure>
+                    <figure><img src="image/36.jpg" alt="Feet warming by the fireplace" loading="lazy"></figure>
+                    <figure><img src="image/5.jpg" alt="Garden full of flowers and plants" loading="lazy"></figure>
+                    <figure><img src="image/49.jpg" alt="Orange juice on a terrace table" loading="lazy"></figure>
                 </div>
             </div>
-            <div class="border_line"></div>
-            <div class="row footer-bottom d-flex justify-content-between align-items-center">
-                <p class="col-lg-8 col-sm-12 footer-text m-0">
-                    <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                    Copyright &copy;
-                    <script>document.write(new Date().getFullYear());</script> All rights reserved <a href="https://github.com/haythemalj/portfolio-haythem-"
-                    target="_blank" class="link">haythemalj</a>  
-                    | Template by <a href="https://colorlib.com" target="_blank" rel="noopener">Colorlib</a>
-                    
-                </p>
-                <div class="col-lg-4 col-sm-12 footer-social">
-                    <a href="#"><i class="fa fa-facebook"></i></a>
-                    <a href="#"><i class="fa fa-instagram"></i></a>
-                    <a href="#"><i class="fa fa-dribbble"></i></a>
-                    <a href="#"><i class="fa fa-behance"></i></a>
+        </section>
+
+        <section class="stay" id="book">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="eyebrow">Find us</span>
+                    <h2 style="margin-top:18px">Between the forest <em>and the sea.</em></h2>
+                    <p class="lead" style="margin-top:22px">Darna sits on a quiet hill above Tabarka, in the north-west of Tunisia. We are happy to help with transfers and day trips.</p>
+                    <div class="map"><iframe title="Map of Tabarka, Tunisia (concept location)" src="https://www.google.com/maps?q=Tabarka%2C%20Tunisia&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                    <div class="facts">
+                        <div><span>Address</span><p>Tabarka, Tunisia<br>(concept location)</p></div>
+                        <div><span>Check-in</span><p>From 14:00<br>Checkout by 11:00</p></div>
+                    </div>
                 </div>
+                <form class="book reveal" id="book-form" novalidate>
+                    <h3>Request a booking</h3>
+                    <div class="f full"><label for="b-name">Your name</label><input id="b-name" name="name" autocomplete="name" required></div>
+                    <div class="f full"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required></div>
+                    <div class="f"><label for="b-in">Arrival</label><input id="b-in" name="arrival" type="date" required></div>
+                    <div class="f"><label for="b-out">Departure</label><input id="b-out" name="departure" type="date" required></div>
+                    <div class="f"><label for="b-adults">Adults</label><select id="b-adults" name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+                    <div class="f"><label for="b-room">Room</label><select id="b-room" name="room"><option value="" data-price="0">Any room</option><option data-price="500">Double Deluxe</option><option data-price="350">Deluxe</option><option data-price="600">Honeymoon Suite</option><option data-price="300">Economy</option></select></div>
+                    <div class="f full"><label for="b-msg">Anything we should know?</label><textarea id="b-msg" name="message" placeholder="Arrival time, special diets, a celebration..."></textarea></div>
+                    <div class="estimate" aria-live="polite"><span id="est-label">Pick dates and a room to see the price</span><b id="est-total">–</b></div>
+                    <button class="btn btn-dark" type="submit">Send the request</button>
+                    <p class="note" id="book-note" role="status" aria-live="polite">Demo form: nothing is sent or stored.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <div>
+                    <a href="#top" class="logo"><img src="image/darna.png" alt="" width="1018" height="892"><span>Darna</span></a>
+                    <p style="font-weight:300;margin-top:18px;max-width:24em">An eco-friendly guest house in Tabarka, Tunisia, with five bedrooms, a hammam, a pool and a garden.</p>
+                </div>
+                <div><h4>Explore</h4><ul><li><a href="#about">The house</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#experience">Experience</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+                <div><h4>Stay</h4><ul><li>Tabarka, Tunisia (concept location)</li><li>Check-in from 14:00</li><li><a href="#book">Request a booking</a></li></ul></div>
+                <div><h4>Newsletter</h4>
+                    <form class="news" id="news" novalidate><label for="n-email" style="position:absolute;left:-9999px">Email address</label><input id="n-email" type="email" placeholder="Your email" autocomplete="email"><button class="btn btn-clay" type="submit" style="min-height:48px;padding:0 20px">Join</button></form>
+                    <p id="news-note" role="status" aria-live="polite" style="font-size:.85rem;color:#a8a294;margin-top:10px">Demo form: no email is sent or stored.</p>
+                </div>
+            </div>
+            <div class="legal">
+                <span>Darna Guest House is a fictional guest house.</span>
+                <span>Concept website by Haythem Aljane</span>
             </div>
         </div>
     </footer>
-    <!--================ End footer Area  =================-->
 
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" id="lb-close" aria-label="Close the photo">×</button><img alt=""></div>
 
-    <!-- Optional JavaScript -->
-    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
-    <script src="js/jquery-3.2.1.min.js"></script>
-    <script src="js/popper.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
-    <script src="js/jquery.ajaxchimp.min.js"></script>
-    <script src="js/mail-script.js"></script>
-    <script src="vendors/bootstrap-datepicker/bootstrap-datetimepicker.min.js"></script>
-    <script src="vendors/nice-select/js/jquery.nice-select.js"></script>
-    <script src="js/mail-script.js"></script>
-    <script src="js/stellar.js"></script>
-    <script src="vendors/lightbox/simpleLightbox.min.js"></script>
-    <script src="js/custom.js"></script>
+    <script>
+    (function(){
+        var nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');
+        btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close the menu':'Open the menu');});
+        document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+        var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+        var els=document.querySelectorAll('.reveal');
+        if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
+
+        var today=new Date().toISOString().slice(0,10);
+        ['q-in','q-out','b-in','b-out'].forEach(function(id){document.getElementById(id).min=today;});
+        var form=document.getElementById('book-form'),f=function(n){return form.querySelector('[name='+n+']')};
+        function nights(){var a=new Date(f('arrival').value),b=new Date(f('departure').value);var n=Math.round((b-a)/864e5);return n>0?n:0;}
+        function estimate(){var opt=f('room').selectedOptions[0],price=+opt.dataset.price,n=nights(),lab=document.getElementById('est-label'),tot=document.getElementById('est-total');
+            if(price&&n){lab.textContent=n+(n>1?' nights':' night')+' in the '+opt.value;tot.textContent='DT '+(price*n).toLocaleString('en');}
+            else{lab.textContent='Pick dates and a room to see the price';tot.textContent='–';}}
+        ['arrival','departure','room'].forEach(function(n){f(n).addEventListener('change',estimate);});
+        document.getElementById('quick').addEventListener('submit',function(e){e.preventDefault();var q=this;
+            f('arrival').value=q.querySelector('[name=arrival]').value;f('departure').value=q.querySelector('[name=departure]').value;
+            f('adults').value=q.querySelector('[name=adults]').value;f('room').value=q.querySelector('[name=room]').value;estimate();
+            document.getElementById('book').scrollIntoView({behavior:'smooth'});setTimeout(function(){f('name').focus({preventScroll:true});},600);});
+        document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){f('room').value=b.dataset.room;estimate();document.getElementById('book').scrollIntoView({behavior:'smooth'});});});
+        form.addEventListener('submit',function(e){e.preventDefault();var note=document.getElementById('book-note'),name=f('name').value.trim(),email=f('email').value.trim();
+            if(!name||!/^\S+@\S+\.\S+$/.test(email)||!nights()){note.className='note';note.textContent='Please add your name, a valid email and your dates (departure after arrival).';return;}
+            note.className='note ok';note.textContent='Thank you, '+name+'. On a live site we would reply within a day about '+nights()+(nights()>1?' nights':' night')+'. This demo sends nothing.';form.reset();estimate();});
+        document.getElementById('news').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('n-email').value.trim();document.getElementById('news-note').textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! This is a demo, so your email was not saved.':'Please enter a valid email address.';});
+        var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),last;
+        document.querySelectorAll('#masonry figure').forEach(function(fig){fig.tabIndex=0;fig.setAttribute('role','button');var im=fig.querySelector('img');fig.setAttribute('aria-label','Open photo: '+im.alt);
+            var open=function(){last=fig;lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open');document.getElementById('lb-close').focus();};
+            fig.addEventListener('click',open);fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+        function close(){lb.classList.remove('open');if(last)last.focus();}
+        document.getElementById('lb-close').addEventListener('click',close);lb.addEventListener('click',function(e){if(e.target===lb)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+    })();
+    </script>
 
 <a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
 </body>

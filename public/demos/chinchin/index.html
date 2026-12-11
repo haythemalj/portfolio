@@ -5,458 +5,398 @@
     <meta charset="utf-8">
     <title>Chinchin Restaurant Website | Demo by Haythem Aljane</title>
 <!-- SEO (data-ha-seo) -->
-<meta name="description" content="Responsive restaurant website that presents the brand, menu, and customer experience in a modern layout. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta name="description" content="Chin Chin dessert-shop concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <link rel="canonical" href="https://haythemdev.site/demos/chinchin/">
 <meta name="author" content="Haythem Aljane">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Haythem Aljane">
 <meta property="og:title" content="Chinchin Restaurant Website | Demo by Haythem Aljane">
-<meta property="og:description" content="Responsive restaurant website that presents the brand, menu, and customer experience in a modern layout. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta property="og:description" content="Chin Chin dessert-shop concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <meta property="og:url" content="https://haythemdev.site/demos/chinchin/">
 <meta property="og:image" content="https://haythemdev.site/images/projects/chinchin-home.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Chinchin Restaurant Website | Demo by Haythem Aljane">
-<meta name="twitter:description" content="Responsive restaurant website that presents the brand, menu, and customer experience in a modern layout. Built by Haythem Aljane, remote web UI/UX designer.">
+<meta name="twitter:description" content="Chin Chin dessert-shop concept. A concept brand made up by Haythem Aljane, not a real business or client.">
 <meta name="twitter:image" content="https://haythemdev.site/images/projects/chinchin-home.webp">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Chinchin Restaurant Website", "description": "Responsive restaurant website that presents the brand, menu, and customer experience in a modern layout. Built by Haythem Aljane, remote web UI/UX designer.", "url": "https://haythemdev.site/demos/chinchin/", "image": "https://haythemdev.site/images/projects/chinchin-home.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML, CSS, JavaScript"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Chinchin Restaurant Website", "description": "Chin Chin dessert-shop concept. A concept brand made up by Haythem Aljane, not a real business or client.", "url": "https://haythemdev.site/demos/chinchin/", "image": "https://haythemdev.site/images/projects/chinchin-home.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML, CSS, JavaScript"}</script>
 
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="Free HTML Templates" name="keywords">
-    <meta content="Free HTML Templates" name="description">
-
-    <!-- Favicon -->
-    <link rel="icon" href="img\chinchin.png" type="image/x-icon">
-
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/chinchin.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#fff8f1">
+    <style>
+      :root{--cream:#fff8f1;--cream-2:#fdeee2;--ink:#1c1b33;--muted:#6b6880;--teal:#1fb2c6;--teal-d:#0f8fa2;--pink:#f7a9c2;--pink-l:#fde3ec;--butter:#ffd98a;--line:rgba(28,27,51,.1);--r:28px;--display:'Bricolage Grotesque',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+      *,*::before,*::after{box-sizing:border-box}
+      html{scroll-behavior:smooth;scroll-padding-top:86px}
+      body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+      img{max-width:100%;height:auto;display:block}
+      a{color:inherit;text-decoration:none}
+      button,input,select{font:inherit;color:inherit}
+      :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+      .wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+      .kicker{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 .78rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+      .kicker i{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+      h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0}
+      h2{font-size:clamp(2.4rem,5.4vw,4.4rem)}
+      .hl{position:relative;white-space:nowrap;z-index:0}
+      .hl::after{content:"";position:absolute;left:-.08em;right:-.08em;bottom:.06em;height:.36em;background:var(--pink);border-radius:999px;z-index:-1}
+      .hl.teal::after{background:#bfeef4}
+      .lead{color:var(--muted);font-size:1.08rem;max-width:34em}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:2px solid transparent;background:transparent;font:600 .97rem/1 var(--sans);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s,color .25s}
+      .btn:hover{transform:translateY(-2px)}
+      .btn-ink{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(28,27,51,.18)}
+      .btn-ink:hover{background:#2c2a4d}
+      .btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 24px rgba(31,178,198,.3)}
+      .btn-teal:hover{background:var(--teal-d)}
+      .btn-line{border-color:var(--ink)}
+      .btn-line:hover{background:var(--ink);color:#fff}
+      .concept{background:var(--ink);color:#d7d5e6;font-size:12.5px}
+      .concept .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+      .concept a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+      .nav{position:sticky;top:0;z-index:50;background:rgba(255,248,241,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+      .nav.scrolled{border-color:var(--line)}
+      .nav .wrap{display:flex;align-items:center;gap:30px;height:80px}
+      .mark{display:flex;align-items:center;gap:12px;margin-right:auto}
+      .mark .m{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:var(--teal);color:#fff;font:800 .86rem/.85 var(--display);text-align:center;letter-spacing:-.02em;transform:rotate(-6deg)}
+      .mark b{font:800 1.3rem/1 var(--display);letter-spacing:-.03em}
+      .mark small{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+      .nav-links{display:flex;gap:28px;font-weight:500;font-size:.95rem}
+      .nav-links a{padding:6px 2px;border-radius:8px;transition:color .2s}
+      .nav-links a:hover{color:var(--teal-d)}
+      .menu-btn{display:none;width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+      .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);position:relative;transition:transform .3s}
+      .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+      .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+      .nav.open .menu-btn span{background:transparent}
+      .nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+      .nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+      /* hero */
+      .hero{padding:56px 0 90px;position:relative;overflow:hidden}
+      .hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ffe0ea 0%,rgba(255,224,234,0) 70%);top:-200px;left:-220px;z-index:-1}
+      .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+      .hero .wrap>*{min-width:0}
+      .hero h1{font-size:clamp(3.2rem,7vw,6.2rem);margin:24px 0 24px}
+      .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+      .proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;font-size:.92rem;color:var(--muted)}
+      .proof .dots{display:flex}
+      .proof .dots img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:3px solid var(--cream);margin-left:-10px}
+      .proof .dots img:first-child{margin-left:0}
+      .visual{position:relative;aspect-ratio:1/1.02}
+      .blob{position:absolute;inset:4% 2% 6% 8%;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;overflow:hidden;box-shadow:0 40px 80px rgba(28,27,51,.18);animation:morph 14s ease-in-out infinite}
+      .blob img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+      @keyframes morph{50%{border-radius:56% 44% 54% 46%/44% 56% 44% 56%}}
+      .bubble{position:absolute;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(28,27,51,.2);animation:bob 6s ease-in-out infinite}
+      .bubble img{width:100%;height:100%;object-fit:cover}
+      .bubble.b1{width:30%;aspect-ratio:1;left:-2%;bottom:4%}
+      .bubble.b2{width:24%;aspect-ratio:1;right:-2%;top:6%;animation-delay:-3s}
+      @keyframes bob{50%{transform:translateY(-12px)}}
+      .sticker{position:absolute;right:6%;bottom:2%;width:128px;height:128px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font:800 1.05rem/1 var(--display);transform:rotate(10deg);box-shadow:0 14px 30px rgba(28,27,51,.15)}
+      .sticker b{display:block;font-size:2.1rem;margin-top:4px}
+      /* marquee */
+      .marquee{background:var(--teal);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:0 -10px}
+      .marquee-track{display:flex;gap:40px;width:max-content;animation:scroll 32s linear infinite;font:800 1.6rem/1 var(--display);letter-spacing:-.02em}
+      .marquee-track span{display:flex;align-items:center;gap:40px}
+      .marquee-track span::after{content:"✦";color:var(--butter);font-size:1.1rem}
+      @keyframes scroll{to{transform:translateX(-50%)}}
+      section{padding:120px 0}
+      .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+      .sec-head h2{margin-top:18px}
+      /* treats */
+      .filters{display:flex;gap:8px;flex-wrap:wrap}
+      .filter{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s}
+      .filter[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+      .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+      .treat{background:#fff;border-radius:var(--r);padding:16px 16px 20px;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+      .treat[hidden]{display:none}
+      .treat:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 26px 50px rgba(28,27,51,.1)}
+      .treat figure{margin:0 0 16px;border-radius:20px;overflow:hidden;aspect-ratio:1;background:var(--pink-l)}
+      .treat figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+      .treat:hover figure img{transform:scale(1.07)}
+      .treat .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+      .treat h3{font-size:1.35rem;letter-spacing:-.02em}
+      .tnd{font:800 1.05rem/1 var(--display);background:var(--cream-2);border-radius:999px;padding:8px 12px;white-space:nowrap}
+      .treat p{color:var(--muted);font-size:.9rem;margin:8px 0 16px;flex:1}
+      .add{min-height:44px;padding:0 18px;font-size:.88rem;align-self:flex-start}
+      /* builder */
+      .builder{background:var(--ink);color:#fff;border-radius:40px;padding:64px;display:grid;grid-template-columns:1fr 1fr;gap:56px;position:relative;overflow:hidden}
+      .builder::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(31,178,198,.35),transparent 70%);right:-120px;top:-140px}
+      .builder h2{color:#fff}
+      .builder .lead{color:#b9b7cc}
+      .step{margin-top:28px}
+      .step h3{font:600 .8rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#9d9ab6;margin-bottom:12px}
+      .opts{display:flex;flex-wrap:wrap;gap:8px}
+      .opt{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-weight:500;font-size:.9rem;cursor:pointer;transition:all .2s}
+      .opt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal)}
+      .cup{position:relative;z-index:1;background:var(--cream);color:var(--ink);border-radius:30px;padding:32px;display:flex;flex-direction:column;gap:18px;align-self:start}
+      .cup-art{display:grid;place-items:center;height:220px;background:var(--pink-l);border-radius:22px}
+      .cup-art svg{width:170px;height:200px}
+      .cup-sum{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:.95rem}
+      .cup-sum li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:8px}
+      .cup-total{display:flex;justify-content:space-between;align-items:center;font:800 1.8rem/1 var(--display)}
+      /* story */
+      .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+      .collage{position:relative;height:540px}
+      .collage .c{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px rgba(28,27,51,.15)}
+      .collage .c img{width:100%;height:100%;object-fit:cover}
+      .collage .c1{width:58%;height:78%;left:0;top:0;transform:rotate(-3deg)}
+      .collage .c2{width:48%;height:62%;right:0;bottom:0;transform:rotate(4deg);border:8px solid #fff}
+      .collage .c3{width:120px;height:120px;border-radius:50%;left:46%;top:2%;border:6px solid #fff}
+      .ticks{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+      .ticks li{display:flex;gap:14px;align-items:flex-start}
+      .ticks li::before{content:"✓";flex:none;width:30px;height:30px;border-radius:50%;background:#bfeef4;color:var(--teal-d);display:grid;place-items:center;font-weight:700}
+      .ticks b{display:block}
+      .ticks span{color:var(--muted);font-size:.93rem}
+      /* visit */
+      .visit{padding-top:0}
+      .visit-card{background:var(--teal);color:#fff;border-radius:40px;padding:60px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+      .visit-card::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.12);left:-80px;bottom:-140px}
+      .visit-card h2{color:#fff}
+      .hours{position:relative;background:#fff;color:var(--ink);border-radius:26px;padding:28px;display:grid;gap:14px}
+      .hours div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+      .hours div:last-of-type{border:0;padding:0}
+      .hours span{color:var(--muted)}
+      footer{padding:60px 0 36px;border-top:1px solid var(--line)}
+      .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+      .foot nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500}
+      .legal{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+      .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;font-size:.9rem;box-shadow:0 20px 50px rgba(28,27,51,.3);transition:transform .4s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+      .toast.show{transform:translate(-50%,0);visibility:visible}
+      .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+      .reveal.in{opacity:1;transform:none}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+      @media (max-width:1000px){
+        .nav-links{position:absolute;top:80px;left:0;right:0;flex-direction:column;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+        .nav.open .nav-links{display:flex}
+        .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+        .menu-btn{display:grid}
+        .nav .btn-ink{display:none}
+        .hero .wrap,.story .wrap,.builder,.visit-card{grid-template-columns:1fr}
+        .hero{padding:34px 0 70px}
+        .visual{max-width:440px;margin:0 auto;width:calc(100% - 24px)}
+        .grid{grid-template-columns:repeat(2,1fr)}
+        .builder,.visit-card{padding:40px 28px;border-radius:32px}
+        section{padding:84px 0}
+        .collage{height:440px}
+      }
+      @media (max-width:560px){
+        .wrap{width:min(1220px,100% - 32px)}
+        .concept .wrap{flex-direction:column;gap:4px}
+        .grid{grid-template-columns:1fr 1fr;gap:12px}
+        .treat{padding:10px 10px 14px;border-radius:22px}
+        .treat h3{font-size:1.1rem}
+        .treat p{display:none}
+        .treat .row{flex-direction:column;align-items:flex-start}
+        .add{margin-top:12px;width:100%}
+        .sticker{width:100px;height:100px;font-size:.9rem}
+        .sticker b{font-size:1.6rem}
+        .collage{height:360px}
+        .cup{padding:22px}
+      }
+    </style>
 </head>
 
 <body>
+    <div class="concept" role="note">
+        <div class="wrap">
+            <span>Concept website by Haythem Aljane. Chin Chin Club is shown as a concept brand, and the details below are placeholders.</span>
+            <a href="/#projects">Back to the portfolio</a>
+        </div>
+    </div>
 
- <!-- Navbar Start -->
-    <div class="container-fluid position-relative nav-bar p-0">
-        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
-            <nav class="navbar navbar-expand-lg bg-white navbar-light shadow p-lg-0">
-                <a href="index.html" class="navbar-brand d-block d-lg-none">
-                    <img src="img\chinchin.png" alt="logo">
-                </a>
-                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
-                    <div class="navbar-nav ml-auto py-0">
-                        <a href="index.html" class="nav-item nav-link active">Home</a>
-                        <a href="about.html" class="nav-item nav-link">About</a>
-                        <a href="product.html" class="nav-item nav-link">Product</a>
-                    </div>
-                    <a href="index.html" class="navbar-brand mx-5 d-none d-lg-block">
-                        <img src="img\chinchin.png" alt="logo">
-                    </a>
-                    <div class="navbar-nav mr-auto py-0">
-                        <a href="service.html" class="nav-item nav-link">Service</a>
-                        <a href="gallery.html" class="nav-item nav-link">Gallery</a>
-                        <a href="contact.html" class="nav-item nav-link">Contact</a>
-                    </div>
-                </div>
+    <header class="nav" id="nav">
+        <div class="wrap">
+            <a href="#top" class="mark" aria-label="Chin Chin Club, back to top">
+                <span class="m" aria-hidden="true">CHIN<br>CHIN</span>
+                <span><b>Chin Chin Club</b><small>Dessert bar · Monastir</small></span>
+            </a>
+            <nav class="nav-links" id="nav-links" aria-label="Main">
+                <a href="#treats">Treats</a>
+                <a href="#build">Build a cup</a>
+                <a href="#story">Our story</a>
+                <a href="#visit">Visit</a>
             </nav>
+            <a href="#build" class="btn btn-ink">Order a treat</a>
+            <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
         </div>
-    </div>
-    <!-- Navbar End -->
+    </header>
 
-
-    <!-- Carousel Start -->
-    <div class="container-fluid p-0 mb-5 pb-5">
-        <div id="header-carousel" class="carousel slide" data-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img class="w-100" src="img/carousel-1.jpg"alt="Image">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
-                        <div class="p-3" style="max-width: 900px;">
-                            <h4 class="text-white text-uppercase mb-md-3">Chin Chin Club Dessert</h4>
-                            <h1 class="display-3 text-white mb-md-4"> Chin Chin Since July 17, 2018</h1>
-                            <a href="" class="btn btn-primary py-md-3 px-md-5 mt-2">contact us</a>
-                        </div>
+    <main id="top">
+        <section class="hero">
+            <div class="wrap">
+                <div class="reveal">
+                    <span class="kicker"><i></i>Ice cream, waffles &amp; frozen yogurt</span>
+                    <h1>Your daily dose of <span class="hl">sweet.</span></h1>
+                    <p class="lead">Ice cream made in house from fresh milk, bubble waffles straight off the iron and frozen yogurt you build yourself. Come in, sit down, and treat yourself.</p>
+                    <div class="hero-actions">
+                        <a href="#treats" class="btn btn-ink">See the treats</a>
+                        <a href="#build" class="btn btn-line">Build your cup</a>
+                    </div>
+                    <div class="proof">
+                        <span class="tnd">Frozen yogurt bar</span>
+                        <span class="tnd">Made in house</span>
+                        <span class="tnd">Open late</span>
                     </div>
                 </div>
-                <div class="carousel-item">
-                    <img class="w-100" src="img/carousel-2.jpg" alt="Image">
-                    <div class="carousel-caption d-flex flex-column align-items-center justify-content-center">
-                        <div class="p-3" style="max-width: 900px;">
-                            <h4 class="text-white text-uppercase mb-md-3">Chin Chin Club Dessert</h4>
-                            <h1 class="display-3 text-white mb-md-4">Chin Chin Club Dessert Ice Cream  </h1>
-                            <a href="" class="btn btn-primary py-md-3 px-md-5 mt-2">contact us</a>
+                <div class="visual reveal" aria-hidden="true">
+                    <div class="blob"><img src="img/carousel-2.jpg" alt="" width="1920" height="1071"></div>
+                    <div class="bubble b1"><img src="img/product-1.jpg" alt="" width="206" height="206"></div>
+                    <div class="bubble b2"><img src="img/service-1.jpg" alt="" width="206" height="206"></div>
+                    <div class="sticker"><span>From<b>3 TND</b></span></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Bubble waffle</span><span>Frozen yogurt</span><span>Ice roll</span><span>Chocolate scoop</span><span>Hazelnut</span><span>Mojito</span><span>Vanilla bulle</span>
+                <span>Bubble waffle</span><span>Frozen yogurt</span><span>Ice roll</span><span>Chocolate scoop</span><span>Hazelnut</span><span>Mojito</span><span>Vanilla bulle</span>
+            </div>
+        </div>
+
+        <section id="treats">
+            <div class="wrap">
+                <div class="sec-head reveal">
+                    <div><span class="kicker"><i></i>The menu</span><h2>Pick your <span class="hl teal">treat.</span></h2></div>
+                    <div class="filters" role="group" aria-label="Filter the treats">
+                        <button class="filter" aria-pressed="true" data-f="all">All</button>
+                        <button class="filter" aria-pressed="false" data-f="ice">Ice cream</button>
+                        <button class="filter" aria-pressed="false" data-f="waffle">Waffles</button>
+                        <button class="filter" aria-pressed="false" data-f="cold">Cold drinks</button>
+                    </div>
+                </div>
+                <div class="grid">
+                    <article class="treat reveal" data-k="waffle"><figure><img src="img/product-1.jpg" alt="Bubble waffle in a skillet with ice cream and sweets" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Bubble waffle</h3><span class="tnd">8 TND</span></div><p>Warm bubble waffle with two scoops, chocolate sauce and crunchy toppings.</p><button class="btn btn-line add" data-item="Bubble waffle">Add to order</button></article>
+                    <article class="treat reveal" data-k="ice"><figure><img src="img/product-2.jpg" alt="Vanilla ice cream with a waffle crisp" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Vanilla bulle</h3><span class="tnd">5 TND</span></div><p>Vanilla ice cream with a crisp waffle and a chocolate drizzle.</p><button class="btn btn-line add" data-item="Vanilla bulle">Add to order</button></article>
+                    <article class="treat reveal" data-k="ice"><figure><img src="img/product-3.jpg" alt="Chocolate ice cream in a waffle bowl" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Chocolate scoop</h3><span class="tnd">4 TND</span></div><p>Rich dark chocolate ice cream in a crunchy waffle bowl.</p><button class="btn btn-line add" data-item="Chocolate scoop">Add to order</button></article>
+                    <article class="treat reveal" data-k="ice"><figure><img src="img/product-4.jpg" alt="Hazelnut ice cream with chocolate pieces" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Hazelnut</h3><span class="tnd">4 TND</span></div><p>Roasted hazelnut ice cream with dark chocolate pieces.</p><button class="btn btn-line add" data-item="Hazelnut scoop">Add to order</button></article>
+                    <article class="treat reveal" data-k="ice"><figure><img src="img/product-5.jpg" alt="Rolled strawberry ice cream" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Ice roll</h3><span class="tnd">6 TND</span></div><p>Strawberry ice cream rolled thin on a cold plate, made in front of you.</p><button class="btn btn-line add" data-item="Ice roll">Add to order</button></article>
+                    <article class="treat reveal" data-k="ice"><figure><img src="img/service-2.jpg" alt="Frozen yogurt cup with waffle and sauce" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Frozen yogurt</h3><span class="tnd">6 TND</span></div><p>Creamy frozen yogurt with the toppings you choose.</p><button class="btn btn-line add" data-item="Frozen yogurt">Add to order</button></article>
+                    <article class="treat reveal" data-k="waffle"><figure><img src="img/service-3.jpg" alt="Waffle cup with ice cream and chocolates" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Waffle cup special</h3><span class="tnd">10 TND</span></div><p>Bubble waffle pieces, three scoops and a little of everything.</p><button class="btn btn-line add" data-item="Waffle cup special">Add to order</button></article>
+                    <article class="treat reveal" data-k="cold"><figure><img src="img/service-4.jpg" alt="Fresh mojito in a cup" width="206" height="206" loading="lazy"></figure><div class="row"><h3>Virgin mojito</h3><span class="tnd">5 TND</span></div><p>Fresh mint, lime and soda over crushed ice. No alcohol.</p><button class="btn btn-line add" data-item="Virgin mojito">Add to order</button></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="build" style="padding-top:20px">
+            <div class="wrap">
+                <div class="builder reveal">
+                    <div>
+                        <span class="kicker" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.25)"><i></i>Frozen yogurt bar</span>
+                        <h2 style="margin-top:18px">Build your <span class="hl">cup.</span></h2>
+                        <p class="lead" style="margin-top:16px">Choose a size, a flavour and up to three toppings. We make it while you wait.</p>
+                        <div class="step"><h3>1. Size</h3><div class="opts" data-group="size">
+                            <button class="opt" aria-pressed="true" data-v="Medium" data-p="6">Medium · 6 TND</button>
+                            <button class="opt" aria-pressed="false" data-v="Large" data-p="8">Large · 8 TND</button>
+                            <button class="opt" aria-pressed="false" data-v="Special" data-p="10">Special · 10 TND</button></div></div>
+                        <div class="step"><h3>2. Flavour</h3><div class="opts" data-group="flavour">
+                            <button class="opt" aria-pressed="true" data-v="Natural" data-c="#fff4e6">Natural</button>
+                            <button class="opt" aria-pressed="false" data-v="Strawberry" data-c="#f7a9c2">Strawberry</button>
+                            <button class="opt" aria-pressed="false" data-v="Chocolate" data-c="#8a5a44">Chocolate</button>
+                            <button class="opt" aria-pressed="false" data-v="Pistachio" data-c="#b9d79a">Pistachio</button></div></div>
+                        <div class="step"><h3>3. Toppings, 1 TND each (up to 3)</h3><div class="opts" data-group="top" data-multi="3">
+                            <button class="opt" aria-pressed="false" data-v="Oreo">Oreo</button>
+                            <button class="opt" aria-pressed="false" data-v="M&amp;M's">M&amp;M's</button>
+                            <button class="opt" aria-pressed="false" data-v="Fresh fruit">Fresh fruit</button>
+                            <button class="opt" aria-pressed="false" data-v="Caramel">Caramel</button>
+                            <button class="opt" aria-pressed="false" data-v="Waffle bits">Waffle bits</button></div></div>
+                    </div>
+                    <div class="cup">
+                        <div class="cup-art" aria-hidden="true">
+                            <svg viewBox="0 0 170 200"><path id="swirl" d="M40 92c0-28 20-44 45-44s45 16 45 44c8 2 12 8 12 14H28c0-6 4-12 12-14z" fill="#fff4e6" stroke="#1c1b33" stroke-width="3"/><path d="M62 52c4-16 14-26 23-34 9 8 19 18 23 34" fill="none" stroke="#1c1b33" stroke-width="3" stroke-linecap="round"/><path d="M28 106h114l-14 84H42z" fill="#1fb2c6" stroke="#1c1b33" stroke-width="3" stroke-linejoin="round"/><circle cx="85" cy="150" r="17" fill="#fff"/><text x="85" y="147" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="9" fill="#1fb2c6">CHIN</text><text x="85" y="158" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="9" fill="#1fb2c6">CHIN</text><g id="sprinkles"></g></svg>
                         </div>
+                        <ul class="cup-sum" id="cup-sum"></ul>
+                        <div class="cup-total"><span>Total</span><span id="cup-total">6 TND</span></div>
+                        <button class="btn btn-teal" id="cup-add">Add my cup to the order</button>
                     </div>
                 </div>
             </div>
-            <a class="carousel-control-prev" href="#header-carousel" data-slide="prev">
-                <div class="btn btn-secondary px-0" style="width: 45px; height: 45px;">
-                    <span class="carousel-control-prev-icon mb-n1"></span>
+        </section>
+
+        <section class="story" id="story">
+            <div class="wrap">
+                <div class="collage reveal" aria-hidden="true">
+                    <div class="c c1"><img src="img/carousel-2.jpg" alt="" width="1920" height="1071" loading="lazy"></div>
+                    <div class="c c2"><img src="img/service-1.jpg" alt="" width="206" height="206" loading="lazy"></div>
+                    <div class="c c3"><img src="img/product-3.jpg" alt="" width="206" height="206" loading="lazy"></div>
                 </div>
-            </a>
-            <a class="carousel-control-next" href="#header-carousel" data-slide="next">
-                <div class="btn btn-secondary px-0" style="width: 45px; height: 45px;">
-                    <span class="carousel-control-next-icon mb-n1"></span>
-                </div>
-            </a>
-        </div>
-    </div>
-    <!-- Carousel End -->
-
-
-    <!-- About Start -->
-    <div class="container-fluid py-5">
-        <div class="container py-5">
-            <div class="row justify-content-center">
-                <div class="col-lg-7">
-                    <h1 class="section-title position-relative text-center mb-5">Chin Chin Club Dessert Ice Cream Since July 17, 2018</h1>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-4 py-5">
-                    
-
-                    <h4 class="font-weight-bold mb-3">About Us</h4>
-                    <p>Chin Chin Club Dessert ouvrira enfin ses portes après quelques jours de l'aid. Que vous préfériez le chocolat ou les fruits frais, nos recettes couvrent tous les goûts. Avec des versions santé ou bien décadentes, des classiques réinventés ou traditionnels, toutes les raisons sont bonnes pour déguster un bon dessert.
-                        Glace thaïlandaise, gâteaux, mousses et pâtisseries n'auront plus de secrets pour vous!
-                    </p>
-
-
-                    
-                </div>
-                <div class="col-lg-4" style="min-height: 400px;">
-                    <div class="position-relative h-100 rounded overflow-hidden">
-                        <img class="position-absolute w-100 h-100" src="img/about.jpg" style="object-fit: cover;">
-                    </div>
-                </div>
-                <div class="col-lg-4 py-5">
-                    <h4 class="font-weight-bold mb-3">Our Features</h4>
-                    <p>Découvrez nos délicieuses glaces artisanales, fabriquées sur place avec des ingrédients frais et de qualité. Profitez d'un large choix de parfums classiques et originaux, pour un moment de pure gourmandise !</p>
-                    <ul class="list-inline mb-0">
-                        <li class="list-inline-item"><i class="fa fa-check-double text-primary"></i
-                            >Glace artisanale
-                        </li>
-                        <li class="list-inline-item"><i class="fa fa-check-double text-primary"></i
-                                >Ingrédients frais et de qualité
-                        </li>
-
-                                
+                <div class="reveal">
+                    <span class="kicker"><i></i>Our story</span>
+                    <h2 style="margin-top:18px">Made here, <span class="hl teal">every day.</span></h2>
+                    <p class="lead" style="margin-top:20px">Whether you love chocolate or fresh fruit, there is a dessert for you. We make our ice cream on site with fresh, good-quality ingredients, and we keep both the classics and a few new ideas on the counter.</p>
+                    <ul class="ticks">
+                        <li><div><b>Ice cream made in house</b><span>Churned on site from fresh milk.</span></div></li>
+                        <li><div><b>Fresh ingredients</b><span>Real fruit, real chocolate and good-quality nuts.</span></div></li>
+                        <li><div><b>Light or indulgent</b><span>Frozen yogurt and fruit for lighter days, waffles for the rest.</span></div></li>
                     </ul>
-                    <a href="" class="btn btn-primary py-md-3 px-md-5 mt-2">contact us</a>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- About End -->
+        </section>
 
-
-    <!-- Promotion Start -->
-    <div class="container-fluid my-5 py-5 px-0">
-        <div class="row bg-primary m-0">
-            <div class="col-md-6 px-0" style="min-height: 500px;">
-                <div class="position-relative h-100">
-                    <img class="position-absolute w-100 h-100" src="img/promotion.jpg" style="object-fit: cover;">
-                    <button type="button" class="btn-play" data-toggle="modal"
-                        data-src="https://www.youtube.com/embed/DWRcNpR6Kdc" data-target="#videoModal">
-                        <span></span>
-                    </button>
-                </div>
-            </div>
-            <div class="col-md-6 py-5 py-md-0 px-0">
-                <div class="h-100 d-flex flex-column align-items-center justify-content-center text-center p-5">
-                    <div class="d-flex align-items-center justify-content-center bg-white rounded-circle mb-4"
-                        style="width: 100px; height: 100px;">
-                        <h3 class="font-weight-bold text-secondary mb-0">3TND</h3>
+        <section class="visit" id="visit">
+            <div class="wrap">
+                <div class="visit-card reveal">
+                    <div>
+                        <span class="kicker" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)"><i style="background:#ffd98a"></i>Visit us</span>
+                        <h2 style="margin-top:18px">Come by for something sweet.</h2>
+                        <p style="font-size:1.08rem;max-width:30em;margin:18px 0 26px;color:#e6f8fb">Monastir, Tunisia (concept address). Phone: +216 00 000 000 (demo).</p>
+                        <a href="#treats" class="btn btn-ink">See the treats</a>
                     </div>
-                    <h3 class="font-weight-bold text-white mt-3 mb-4">Bulle Ice Cream</h3>
-                    <p class="text-white mb-4">we have the best ice cream , only from 3 TND</p>
-                    <a href="" class="btn btn-secondary py-3 px-5 mt-2">contact us</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Promotion End -->
-
-
-    <!-- Video Modal Start -->
-    <div class="modal fade" id="videoModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>        
-                    <!-- 16:9 aspect ratio -->
-                    <div class="embed-responsive embed-responsive-16by9">
-                        <iframe class="embed-responsive-item" src="" id="video"  allowscriptaccess="always" allow="autoplay"></iframe>
-                        <div class="video">
-                            <iframe width="100%" height="500" src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Fchinchinmonastir%2Fvideos%2F679095439801132%2F&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
+                    <div class="hours">
+                        <div><b>Monday to Saturday</b><span>14:00 to midnight</span></div>
+                        <div><b>Sunday</b><span>14:00 to 02:00</span></div>
+                        <div><b>Takeaway</b><span>Every day</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- Video Modal End -->
+        </section>
+    </main>
 
-
-    <!-- Services Start -->
-    <div class="container-fluid py-5">
-        <div class="container py-5">
-            <div class="row">
-                <div class="col-lg-6">
-                    <h1 class="section-title position-relative mb-5">Best Services We Provide For Our Clients</h1>
-                </div>
-                <div class="col-lg-6 mb-5 mb-lg-0 pb-5 pb-lg-0"></div>
+    <footer>
+        <div class="wrap">
+            <div class="foot">
+                <a href="#top" class="mark"><span class="m" aria-hidden="true">CHIN<br>CHIN</span><span><b>Chin Chin Club</b><small>Dessert bar</small></span></a>
+                <nav aria-label="Footer"><a href="#treats">Treats</a><a href="#build">Build a cup</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
             </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="owl-carousel service-carousel">
-                        <div class="service-item">
-                            <div class="service-img mx-auto">
-                                <img class="rounded-circle w-100 h-100 bg-light p-3" src="img/service-1.jpg" style="object-fit: cover;">
-                            </div>
-                            <div class="position-relative text-center bg-light rounded p-4 pb-5" style="margin-top: -75px;">
-                                <h5 class="font-weight-semi-bold mt-5 mb-3 pt-5">Yaourt Glacé Meduim </h5>
-                                <a href="" class="border-bottom border-secondary text-decoration-none text-secondary">Learn More</a>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-img mx-auto">
-                                <img class="rounded-circle w-100 h-100 bg-light p-3" src="img/service-2.jpg" style="object-fit: cover;">
-                            </div>
-                            <div class="position-relative text-center bg-light rounded p-4 pb-5" style="margin-top: -75px;">
-                                <h5 class="font-weight-semi-bold mt-5 mb-3 pt-5">Yaourt Glacé Large</h5>
-                                
-                                <a href="" class="border-bottom border-secondary text-decoration-none text-secondary">Learn More</a>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-img mx-auto">
-                                <img class="rounded-circle w-100 h-100 bg-light p-3" src="img/service-3.jpg" style="object-fit: cover;">
-                            </div>
-                            <div class="position-relative text-center bg-light rounded p-4 pb-5" style="margin-top: -75px;">
-                                <h5 class="font-weight-semi-bold mt-5 mb-3 pt-5">Yaourt Glacé Special</h5>
-                                <a href="" class="border-bottom border-secondary text-decoration-none text-secondary">Learn More</a>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-img mx-auto">
-                                <img class="rounded-circle w-100 h-100 bg-light p-3" src="img/service-4.jpg" style="object-fit: cover;">
-                            </div>
-                            <div class="position-relative text-center bg-light rounded p-4 pb-5" style="margin-top: -75px;">
-                                <h5 class="font-weight-semi-bold mt-5 mb-3 pt-5">mojito</h5>
-                                <a href="" class="border-bottom border-secondary text-decoration-none text-secondary">Learn More</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="legal">
+                <span>Chin Chin Club is shown here as a concept brand. Orders and contact details are placeholders.</span>
+                <span>Concept website by Haythem Aljane</span>
             </div>
         </div>
-    </div>
-    <!-- Services End -->
+    </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Portfolio Start -->
-    <div class="container-fluid my-5 py-5 px-0">
-        <div class="row justify-content-center m-0">
-            <div class="col-lg-5">
-                <h1 class="section-title position-relative text-center mb-5">Delicious Ice Cream Made From Our Very Own Organic Milk</h1>
-            </div>
-        </div>
-        <div class="row m-0 portfolio-container">
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-1.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-1.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-2.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-2.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-3.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-3.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-4.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-4.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-5.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-5.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-6 p-0 portfolio-item">
-                <div class="position-relative overflow-hidden">
-                    <img class="img-fluid w-100" src="img/portfolio-6.jpg" alt="">
-                    <a class="portfolio-btn" href="img/portfolio-6.jpg" data-lightbox="portfolio">
-                        <i class="fa fa-plus text-primary" style="font-size: 60px;"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Portfolio End -->
-
-
-    <!-- Products Start -->
-    <div class="container-fluid py-5">
-        <div class="container py-5">
-            <div class="row">
-                <div class="col-lg-6">
-                    <h1 class="section-title position-relative mb-5">Best Prices We Offer For Ice Cream Lovers</h1>
-                </div>
-                <div class="col-lg-6 mb-5 mb-lg-0 pb-5 pb-lg-0"></div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <div class="owl-carousel product-carousel">
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">8 TDN</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="img/product-1.jpg" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Bubble waffie </h5>
-                            <a href="" class="btn btn-sm btn-secondary">contact us</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">5 TDN</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="img/product-2.jpg" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Bulle Special Vanilla</h5>
-                            <a href="" class="btn btn-sm btn-secondary">contact us</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">4 TDN</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="img/product-3.jpg" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Noisette Ice Cream</h5>
-                            <a href="" class="btn btn-sm btn-secondary">contact us</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">4 TDN</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="img/product-4.jpg" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4">Chokola Ice Cream</h5>
-                            <a href="" class="btn btn-sm btn-secondary">contact us</a>
-                        </div>
-                        <div class="product-item d-flex flex-column align-items-center text-center bg-light rounded py-5 px-3">
-                            <div class="bg-primary mt-n5 py-3" style="width: 80px;">
-                                <h4 class="font-weight-bold text-white mb-0">6 TDN</h4>
-                            </div>
-                            <div class="position-relative bg-primary rounded-circle mt-n3 mb-4 p-3" style="width: 150px; height: 150px;">
-                                <img class="rounded-circle w-100 h-100" src="img/product-5.jpg" style="object-fit: cover;">
-                            </div>
-                            <h5 class="font-weight-bold mb-4"> Ice Roll</h5>
-                            <a href="" class="btn btn-sm btn-secondary">contact us</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Products End -->
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3237.2129451981773!2d10.834962676496236!3d35.770145172558756!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x130213a79b382a8d%3A0x3c53c7cb56c8ebb4!2sChin%20Chin%20Club%20Dessert!5e0!3m2!1sfr!2stn!4v1717283569738!5m2!1sfr!2stn"  width="100%" height="100%" style="border: 0;;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-
-    <!-- Footer Start -->
-    <div class="container-fluid footer bg-light py-5" style="margin-top: 90px;">
-        <div class="container text-center py-5">
-            <div class="row">
-                <div class="col-12 mb-4">
-                    <a href="index.html" class="navbar-brand m-0">
-                    <img src="img\chinchin.png" alt="logo">
-                    </a>
-                </div>
-                <div class="col-12 mb-4">
-                    <a class="btn btn-outline-secondary btn-social mr-2" href="https://www.facebook.com/chinchinmonastir?mibextid=ZbWKwL"><i class="fab fa-facebook-f"></i></a>
-               
-                    <a class="btn btn-outline-secondary btn-social" href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fchinchin_club_dessert_monastir%3Figsh%3DMTMwbm9teXM2amt2cQ%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAAR0ZdeySOMtGG4IZMkFTHhP9VfHetVYSdu0qOhKLCOjoSj5V1VgyJKf9gsA_aem_ATyuDsheb3vjjzcMX9hgxpZuat-9Ruftz6ahud19rTslhKkhVstIPQVOJHL1j5IulOymGex4xSF5i5nVmhQCxDm9&h=AT3_GyHdJ2NvqiCsW9grOw3RJ4TXJJQAXE2rumewgd1PbU5gsCKscnqv8V8BxawM1j3NohZo_kQTDlv-0WfTaZM8LUn3EI0geRpq_HyMqSwC9EG59uEc0KhiTFB46vmPNB2kLw"><i class="fab fa-instagram"></i></a>
-                </div>
-                <div class="col-12 mt-2 mb-4">
-                    <div class="row">
-                        <div class="col-sm-6 text-center text-sm-right border-right mb-3 mb-sm-0">
-                            <h5 class="font-weight-bold mb-2">Get In Touch</h5>
-                            <p class="mb-2">Avenue 1 juin 1955 , Monastir, Tunisia</p>
-                            <p class="mb-0">+216 73 427 511</p>
-                        </div>
-                        <div class="col-sm-6 text-center text-sm-left">
-                            <h5 class="font-weight-bold mb-2">Opening Hours</h5>
-                            <p class="mb-2">Mon – Sat : 2PM – 12AM</p>
-                            <p class="mb-0">Sunday : 2PM – 2AM </p>
-                        </div>
-                    </div>
-                    <span class="footer__copy">
-                        &#169; Copyright Irfan. All rights reserved <a href="https://github.com/haythemalj/portfolio-haythem-"
-                        target="_blank" class="link">haythemalj</a>
-                      </span>
-                </div>
-               
-    </div>
-    <!-- Footer End -->
-
-
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-secondary px-2 back-to-top"><i class="fa fa-angle-double-up"></i></a>
-
-
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/isotope/isotope.pkgd.min.js"></script>
-    <script src="lib/lightbox/js/lightbox.min.js"></script>
-
-    <!-- Contact Javascript File -->
-    <script src="mail/jqBootstrapValidation.min.js"></script>
-    <script src="mail/contact.js"></script>
-
-    <!-- Template Javascript -->
-    <script src="js/main.js"></script>
+    <script>
+    (function(){
+        var nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');
+        btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close the menu':'Open the menu');});
+        document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+        var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+        var els=document.querySelectorAll('.reveal');
+        if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
+        var toast=document.getElementById('toast'),timer;function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200);}
+        document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.item+' added. This is a demo, so no order is placed.');});});
+        document.querySelectorAll('.filter').forEach(function(f){f.addEventListener('click',function(){document.querySelectorAll('.filter').forEach(function(x){x.setAttribute('aria-pressed',x===f)});
+            document.querySelectorAll('.treat').forEach(function(t){t.hidden=f.dataset.f!=='all'&&t.dataset.k!==f.dataset.f;});});});
+        var sum=document.getElementById('cup-sum'),total=document.getElementById('cup-total'),swirl=document.getElementById('swirl'),spr=document.getElementById('sprinkles');
+        var colors=['#ffd98a','#f7a9c2','#1fb2c6','#8a5a44','#b9d79a'];
+        function sel(g){return Array.prototype.filter.call(document.querySelectorAll('[data-group="'+g+'"] .opt'),function(o){return o.getAttribute('aria-pressed')==='true'});}
+        function render(){var size=sel('size')[0],fl=sel('flavour')[0],tops=sel('top');var price=+size.dataset.p+tops.length;
+            swirl.setAttribute('fill',fl.dataset.c);
+            var html='<li><span>'+size.dataset.v+' cup</span><span>'+size.dataset.p+' TND</span></li><li><span>'+fl.dataset.v+' flavour</span><span>included</span></li>';
+            tops.forEach(function(t){html+='<li><span>'+t.textContent+'</span><span>1 TND</span></li>';});
+            sum.innerHTML=html;total.textContent=price+' TND';
+            var s='';tops.forEach(function(t,i){for(var k=0;k<5;k++){var x=48+((i*37+k*19)%76),y=64+((i*13+k*11)%30);s+='<rect x="'+x+'" y="'+y+'" width="8" height="3" rx="1.5" fill="'+colors[(i+k)%colors.length]+'" transform="rotate('+((k*47)%180)+' '+(x+4)+' '+(y+1)+')"/>';}});spr.innerHTML=s;}
+        document.querySelectorAll('.opts').forEach(function(g){g.addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;var multi=+g.dataset.multi||0;
+            if(multi){var on=o.getAttribute('aria-pressed')==='true';if(!on&&sel(g.dataset.group).length>=multi){show('You can pick up to '+multi+' toppings.');return;}o.setAttribute('aria-pressed',!on);}
+            else{g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===o)});}render();});});
+        document.getElementById('cup-add').addEventListener('click',function(){show('Your '+total.textContent+' cup is added. This is a demo, so no order is placed.');});
+        render();
+    })();
+    </script>
 
 <a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
 </body>

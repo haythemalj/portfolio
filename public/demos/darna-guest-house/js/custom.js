@@ -47,7 +47,7 @@
     //------- Mailchimp js --------//  
 
     function mailChimp(){
-        $('#mc_embed_signup').find('form').ajaxChimp();
+        /* Newsletter is handled by js/darna-demo.js (demo, sends nothing). */
     }
     mailChimp();
     
@@ -61,7 +61,11 @@
     
     $('select').niceSelect();
     $('#datetimepicker11,#datetimepicker1').datetimepicker({
-        daysOfWeekDisabled: [0, 6]
+        format: 'dd/mm/yyyy',
+        minView: 2,
+        autoclose: true,
+        todayHighlight: true,
+        startDate: new Date()
     });
     
      /*---------gallery isotope js-----------*/

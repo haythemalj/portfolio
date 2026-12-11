@@ -3565,3 +3565,9 @@ h1, h2, h3, h4, h5, h6 {
 /*---------------------------------------------------- */
 
 /*# sourceMappingURL=style.css.map */
+/* ---- Demo additions (AH Web Design) ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button.book_now_btn{border:0;cursor:pointer;text-align:center}
+.single-footer-widget .instafeed img{width:58px;height:58px;object-fit:cover;display:block}
+.contact_area .darna_map{display:block;width:100%;height:420px;margin-bottom:60px}
+.accomodation_item .hotel_img img{width:100%;height:260px;object-fit:cover}

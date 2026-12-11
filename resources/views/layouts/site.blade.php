@@ -6,10 +6,10 @@
   $rtl = $lang === 'ar';
   $home = $lang === 'en' ? '/' : '/'.$lang;
   $ui = [
-    'en' => ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Remote web UI/UX designer · clients worldwide'],
-    'tr' => ['menu' => 'Ana menü', 'services' => 'Hizmetler', 'projects' => 'Projeler', 'contact' => 'İletişim', 'home' => 'Ana sayfa', 'cases' => 'Vaka çalışmaları (EN)', 'tagline' => 'Uzaktan web UI/UX tasarım ve e-ticaret geliştirme'],
-    'fr' => ['menu' => 'Menu principal', 'services' => 'Services', 'projects' => 'Projets', 'contact' => 'Contact', 'home' => 'Accueil', 'cases' => 'Études de cas (EN)', 'tagline' => 'Design UI/UX web et développement e-commerce à distance'],
-    'ar' => ['menu' => 'القائمة الرئيسية', 'services' => 'الخدمات', 'projects' => 'المشاريع', 'contact' => 'تواصل', 'home' => 'الرئيسية', 'cases' => 'دراسات الحالة (EN)', 'tagline' => 'تصميم واجهات المستخدم وتطوير المتاجر الإلكترونية عن بُعد'],
+    'en' => ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Digital services for small businesses · remote, worldwide'],
+    'tr' => ['menu' => 'Ana menü', 'services' => 'Hizmetler', 'projects' => 'Projeler', 'contact' => 'İletişim', 'home' => 'Ana sayfa', 'cases' => 'Vaka çalışmaları (EN)', 'tagline' => 'Küçük işletmeler için dijital hizmetler · uzaktan'],
+    'fr' => ['menu' => 'Menu principal', 'services' => 'Services', 'projects' => 'Projets', 'contact' => 'Contact', 'home' => 'Accueil', 'cases' => 'Études de cas (EN)', 'tagline' => 'Services digitaux pour petites entreprises · à distance'],
+    'ar' => ['menu' => 'القائمة الرئيسية', 'services' => 'الخدمات', 'projects' => 'المشاريع', 'contact' => 'تواصل', 'home' => 'الرئيسية', 'cases' => 'دراسات الحالة (EN)', 'tagline' => 'خدمات رقمية للمشاريع الصغيرة · عن بُعد'],
   ][$lang] ?? null;
 @endphp
 <!DOCTYPE html>
@@ -64,7 +64,7 @@ img{max-width:100%;display:block}
 .top nav a{color:var(--muted);transition:color .2s}
 .top nav a:hover,.top nav a[aria-current="page"]{color:var(--white)}
 .lang{border:1px solid var(--border);border-radius:999px;padding:4px 10px;color:var(--white)!important;font-weight:600;font-size:.78rem;letter-spacing:.06em}
-.kicker{display:inline-block;color:var(--red);font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
+.kicker{display:inline-block;color:#ff4d4d;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
 h1,h2{font-family:'Bebas Neue',sans-serif;color:var(--white);letter-spacing:1px;line-height:1}
 h1{font-size:clamp(2.6rem,7vw,4.6rem)}
 h2{font-size:clamp(1.9rem,4.4vw,2.6rem);margin-bottom:16px}
@@ -137,10 +137,15 @@ footer a:hover{color:#fff}
 [dir="rtl"] ul.list li{padding-left:0;padding-right:26px}
 [dir="rtl"] ul.list li::before{left:auto;right:4px}
 [dir="rtl"] .brand{direction:ltr}
+a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.skip-link{position:absolute;left:16px;top:0;transform:translateY(-140%);z-index:10000;background:#fff;color:#080808;font-weight:700;padding:10px 16px;border-radius:0 0 10px 10px}
+.skip-link:focus,.skip-link:focus-visible{transform:none}
+.btn,.lsw-btn{min-height:44px}
 @media(max-width:640px){.top nav a:not(.lang):not(.keep){display:none}.form .row{grid-template-columns:1fr}.hero{padding:48px 0 24px}body{font-size:16px}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand notranslate" translate="no" href="{{ $home }}">HAYTHEM <span>ALJANE</span></a>
@@ -159,7 +164,7 @@ footer a:hover{color:#fff}
   </div>
 </header>
 
-<main>
+<main id="content">
 @yield('content')
 </main>
 
