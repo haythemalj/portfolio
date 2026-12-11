@@ -6,10 +6,10 @@
   $rtl = $lang === 'ar';
   $home = $lang === 'en' ? '/' : '/'.$lang;
   $ui = [
-    'en' => ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Remote web UI/UX designer · clients worldwide'],
-    'tr' => ['menu' => 'Ana menü', 'services' => 'Hizmetler', 'projects' => 'Projeler', 'contact' => 'İletişim', 'home' => 'Ana sayfa', 'cases' => 'Vaka çalışmaları (EN)', 'tagline' => 'Uzaktan web UI/UX tasarım ve e-ticaret geliştirme'],
-    'fr' => ['menu' => 'Menu principal', 'services' => 'Services', 'projects' => 'Projets', 'contact' => 'Contact', 'home' => 'Accueil', 'cases' => 'Études de cas (EN)', 'tagline' => 'Design UI/UX web et développement e-commerce à distance'],
-    'ar' => ['menu' => 'القائمة الرئيسية', 'services' => 'الخدمات', 'projects' => 'المشاريع', 'contact' => 'تواصل', 'home' => 'الرئيسية', 'cases' => 'دراسات الحالة (EN)', 'tagline' => 'تصميم واجهات المستخدم وتطوير المتاجر الإلكترونية عن بُعد'],
+    'en' => ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Digital services for small businesses · remote, worldwide'],
+    'tr' => ['menu' => 'Ana menü', 'services' => 'Hizmetler', 'projects' => 'Projeler', 'contact' => 'İletişim', 'home' => 'Ana sayfa', 'cases' => 'Vaka çalışmaları (EN)', 'tagline' => 'Küçük işletmeler için dijital hizmetler · uzaktan'],
+    'fr' => ['menu' => 'Menu principal', 'services' => 'Services', 'projects' => 'Projets', 'contact' => 'Contact', 'home' => 'Accueil', 'cases' => 'Études de cas (EN)', 'tagline' => 'Services digitaux pour petites entreprises · à distance'],
+    'ar' => ['menu' => 'القائمة الرئيسية', 'services' => 'الخدمات', 'projects' => 'المشاريع', 'contact' => 'تواصل', 'home' => 'الرئيسية', 'cases' => 'دراسات الحالة (EN)', 'tagline' => 'خدمات رقمية للمشاريع الصغيرة · عن بُعد'],
   ][$lang] ?? null;
 @endphp
 <!DOCTYPE html>

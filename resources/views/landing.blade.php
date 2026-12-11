@@ -21,14 +21,15 @@
       [
         '@type' => 'ProfessionalService',
         '@id' => $siteUrl.'/#service',
-        'name' => 'Haythem Aljane, Web Design',
-        'description' => 'Websites, online shops and landing pages for small businesses.',
+        'name' => 'AH Web Design',
+        'alternateName' => 'Haythem Aljane, Web Design',
+        'description' => 'Digital services for small businesses: web design and development, online shops, landing pages, UI/UX design, SEO, branding and social media content.',
         'url' => $siteUrl.'/',
         'image' => $siteUrl.'/images/og-cover.jpg',
         'founder' => ['@id' => $siteUrl.'/#person'],
         'areaServed' => 'Worldwide',
         'availableLanguage' => ['English', 'French', 'Arabic'],
-        'knowsAbout' => ['Web design', 'E-commerce', 'Online shops', 'Landing pages', 'WordPress', 'Laravel', 'UI/UX design'],
+        'knowsAbout' => ['Web design', 'Web development', 'E-commerce', 'Online shops', 'Landing pages', 'WordPress', 'Shopify', 'Laravel', 'UI/UX design', 'SEO', 'Branding', 'Social media content'],
         'hasOfferCatalog' => \App\Support\Pricing::offerCatalog($locale, $siteUrl),
       ],
     ],
@@ -93,6 +94,9 @@
         <div class="card"><h3>{{ $name }}</h3><p>{{ $text }}</p></div>
       @endforeach
     </div>
+    @if(!empty($t['service_links']))
+      <p class="hero-links" style="margin-top:18px">@foreach($t['service_links'] as [$href, $label])<a class="cv-link" href="{{ $href }}">{{ $label }}</a>@endforeach</p>
+    @endif
   </section>
 
   @php $pricingText = \App\Support\Pricing::text($locale); @endphp

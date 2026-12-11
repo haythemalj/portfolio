@@ -607,4 +607,7 @@ h2.section-title.inview::after{transform:scaleX(1)}
   .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .project-card,.service-card,.lead-card,.contact-item{width:100%}
 }
+.services-more{margin-top:26px;text-align:center;color:var(--muted)}
+.services-more a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+.services-more a:hover{color:var(--red)}
 </style>
