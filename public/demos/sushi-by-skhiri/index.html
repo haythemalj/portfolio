@@ -89,8 +89,8 @@
             Enjoy a good dinner with the best dishes in the restaurant and improve your day.
           </p>
 
-          <a href="tel:+21654530357" class="button">
-            Call to order <i class='bx bx-phone'></i>
+          <a href="#popular" class="button">
+            See the menu <i class='bx bx-right-arrow-alt'></i>
           </a>
         </div>
       </div>
@@ -139,9 +139,9 @@
 
             <span class="popular__price">TND 39.99</span>
 
-            <a href="tel:+21654530357" class="popular__button" aria-label="Call to order Onigiri">
-              <i class='bx bx-phone'></i>
-            </a>
+            <button type="button" class="popular__button" data-dish="Onigiri" aria-label="Add Onigiri to your order">
+              <i class='bx bx-cart-alt'></i>
+            </button>
           </article>
 
           <article class="popular__card">
@@ -152,9 +152,9 @@
 
             <span class="popular__price">TND 49.99</span>
 
-            <a href="tel:+21654530357" class="popular__button" aria-label="Call to order Spring Roll">
-              <i class='bx bx-phone'></i>
-            </a>
+            <button type="button" class="popular__button" data-dish="Spring Roll" aria-label="Add Spring Roll to your order">
+              <i class='bx bx-cart-alt'></i>
+            </button>
           </article>
 
           <article class="popular__card">
@@ -165,9 +165,9 @@
 
             <span class="popular__price">TND 59.99</span>
 
-            <a href="tel:+21654530357" class="popular__button" aria-label="Call to order Sushi Roll">
-              <i class='bx bx-phone'></i>
-            </a>
+            <button type="button" class="popular__button" data-dish="Sushi Roll" aria-label="Add Sushi Roll to your order">
+              <i class='bx bx-cart-alt'></i>
+            </button>
           </article>
         </div>
     </section>
@@ -186,8 +186,8 @@
               yourself of a good meal, enjoy and be happy.
             </p>
 
-            <a href="tel:+21654530357" class="button">
-              Call to order <i class='bx bx-phone'></i>
+            <a href="#popular" class="button">
+              See the menu <i class='bx bx-right-arrow-alt'></i>
             </a>
 
             <img src="assets/img/spinach-leaf.png" alt="" class="recently__data-img">
@@ -274,16 +274,13 @@
 
           <ul class="footer__links">
             <li>
-              <a href="tel:+21654530357" class="footer__link">Call to order</a>
+              <a href="#popular" class="footer__link">Order online</a>
             </li>
             <li>
-              <a href="#find-us" class="footer__link">Find us</a>
+              <a href="#find-us" class="footer__link">Opening hours</a>
             </li>
             <li>
-              <a href="https://www.facebook.com/profile.php?id=61555941654903" target="_blank" rel="noopener" class="footer__link">Facebook</a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/sushi_by_skhiri/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+              <a href="https://haythemdev.site/" class="footer__link">About this concept</a>
             </li>
           </ul>
         </div>
@@ -293,29 +290,18 @@
 
           <ul class="footer__links">
             <li class="footer__information">
-              BEB EL KRAM<br> derrière le magasin général
+              Tunis, Tunisia<br> (concept address)
             </li>
             <li class="footer__information">
               9AM - 10PM
             </li>
             <li class="footer__information">
-             Call to order:<br> <a href="tel:+21654530357" class="footer__link">+216 54 530 357</a>
+             Phone:<br> +216 00 000 000 (demo)
             </li>
           </ul>
         </div>
 
-        <div>
-          <h3 class="footer__title">Follow us</h3>
-
-          <div class="footer__social">
-              <a href="https://www.facebook.com/profile.php?id=61555941654903" target="_blank" rel="noopener" class="footer__social-link" aria-label="Sushi by Skhiri on Facebook">
-                <i class='bx bxl-facebook-circle'></i>
-              </a>
-              <a href="https://www.instagram.com/sushi_by_skhiri/" target="_blank" rel="noopener" class="footer__social-link" aria-label="Sushi by Skhiri on Instagram">
-                <i class="bx bxl-instagram"></i>
-              </a>
-          </div>
-        </div>
+        
       </div>
 
       <img src="assets/img/spring-onion.png" alt="" class="footer__onion">
@@ -327,11 +313,13 @@
       
 
       <span class="footer__copy">
-        &#169; <span id="year">2026</span> Sushi by Skhiri. Website by <a href="https://haythemdev.site/" class="link">Haythem Aljane</a>, based on a free one-page template.
+        Sushi by Skhiri is a concept brand, not a real restaurant. Concept website by <a href="https://haythemdev.site/" class="link">Haythem Aljane</a>, based on a free one-page template.
       </span>
     </div>
   </footer>
  
+  <div class="order-note" id="order-note" role="status" aria-live="polite"></div>
+
   <a href="#home" class="scrollup" id="scroll-up" aria-label="Back to top">
     <i class='bx bx-up-arrow-alt'></i>
   </a>
@@ -342,7 +330,15 @@
     /* Demo newsletter: confirms on screen, sends nothing. */
     (function () {
       var form = document.getElementById('newsletter-form'), note = document.getElementById('newsletter-note'), email = document.getElementById('newsletter-email');
-      document.getElementById('year').textContent = new Date().getFullYear();
+      var toast = document.getElementById('order-note');
+      document.querySelectorAll('.popular__button[data-dish]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toast.textContent = btn.getAttribute('data-dish') + ' added. This is a concept site, so no order is placed.';
+          toast.classList.add('show');
+          clearTimeout(toast._t);
+          toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+        });
+      });
       if (!form) return;
       form.addEventListener('submit', function (e) {
         e.preventDefault();

@@ -1182,8 +1182,24 @@ body.dark-theme {
   margin-top: .25rem;
 }
 
-a.popular__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.order-note {
+  position: fixed;
+  left: 50%;
+  bottom: 4.5rem;
+  transform: translate(-50%, 1rem);
+  max-width: calc(100% - 2rem);
+  background: var(--title-color);
+  color: #fff;
+  padding: .75rem 1.25rem;
+  border-radius: .5rem;
+  font-size: var(--small-font-size);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s, transform .3s;
+  z-index: 200;
+}
+
+.order-note.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
