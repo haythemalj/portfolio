@@ -29,1199 +29,366 @@
   <meta name="title" content="Grilli - Amazing & Delicious Food">
   <meta name="description" content="Restaurant website for Smoke House in Monastir with menus, events, table booking section, and contact details.">
 
-  <!-- 
-    - favicon
-  -->
-  <link rel="icon" href="logo.png" type="image/x-icon">
-
-  <!-- 
-    - google font link
-  -->
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" href="logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Forum&display=swap" rel="stylesheet">
-
-  <!-- 
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!-- 
-    - preload images
-  -->
-  <link rel="preload" as="image" href="./assets/images/hero-slider-1.jpg">
-  <link rel="preload" as="image" href="./assets/images/hero-slider-2.jpg">
-  <link rel="preload" as="image" href="./assets/images/hero-slider-3.jpg">
-
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root{--coal:#121110;--coal-2:#1a1816;--coal-3:#24211e;--bone:#f2ebe0;--muted:#a49b8e;--ember:#ec6a1f;--ember-2:#ff8a3d;--line:rgba(242,235,224,.12);--r:20px;--cond:'Anton',Impact,sans-serif;--serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{margin:0;background:var(--coal);color:var(--bone);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--ember-2);outline-offset:3px}
+    .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+    .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ember-2)}
+    .label::before{content:"";width:22px;height:2px;background:var(--ember)}
+    h1,h2{font-family:var(--cond);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92;margin:0}
+    h2{font-size:clamp(2.8rem,6vw,5.2rem)}
+    h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;line-height:1.1;margin:0}
+    .it{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--ember-2);letter-spacing:0}
+    .lead{color:var(--muted);font-size:1.06rem;max-width:34em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;background:transparent;font:600 .93rem/1 var(--sans);letter-spacing:.02em;cursor:pointer;transition:transform .25s,background .25s,border-color .25s,color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-ember{background:var(--ember);color:#fff}
+    .btn-ember:hover{background:var(--ember-2)}
+    .btn-line{border-color:rgba(242,235,224,.35)}
+    .btn-line:hover{border-color:var(--bone);background:rgba(242,235,224,.06)}
+    .concept{background:#000;color:#cfc7bb;font-size:12.5px}
+    .concept .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    .concept a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(18,17,16,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+    .nav.scrolled{border-color:var(--line)}
+    .nav .wrap{display:flex;align-items:center;gap:30px;height:76px}
+    .logo{margin-right:auto;display:flex;align-items:center;gap:12px}
+    .logo .flame{width:40px;height:40px;border-radius:12px;background:var(--ember);display:grid;place-items:center}
+    .logo .flame svg{width:22px;height:22px}
+    .logo b{font:400 1.6rem/1 var(--cond);text-transform:uppercase;letter-spacing:.03em}
+    .logo small{display:block;font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+    .nav-links{display:flex;gap:30px;font-size:.93rem;color:#ddd5c9}
+    .nav-links a{position:relative;padding:6px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--ember);transition:right .3s}
+    .nav-links a:hover::after{right:0}
+    .menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;place-items:center}
+    .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--bone);position:relative;transition:transform .3s}
+    .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+    .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+    .nav.open .menu-btn span{background:transparent}
+    .nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+    .nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+    /* hero */
+    .hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden}
+    .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:zoom 16s ease-out forwards}
+    @keyframes zoom{to{transform:scale(1)}}
+    .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(236,106,31,.18),transparent 50%),linear-gradient(180deg,rgba(18,17,16,.35) 0%,rgba(18,17,16,.55) 45%,var(--coal) 100%)}
+    .hero .wrap{position:relative;z-index:1;padding:120px 0 70px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+    .hero h1{font-size:clamp(4rem,11vw,10rem);margin:22px 0 10px}
+    .hero h1 .it{display:block;font-size:.5em;margin-top:.1em}
+    .hero p{font-size:1.1rem;color:#ddd5c9;max-width:32em;margin:18px 0 30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .hours-card{background:rgba(18,17,16,.6);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+    .hours-card div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+    .hours-card div:last-child{border:0}
+    .hours-card span{color:var(--muted)}
+    .strip{border-block:1px solid var(--line);background:var(--coal-2)}
+    .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+    .strip div{padding:26px 20px;border-left:1px solid var(--line)}
+    .strip div:first-child{border-left:0;padding-left:0}
+    .strip b{display:block;font:400 1.9rem/1 var(--cond);text-transform:uppercase;color:var(--ember-2)}
+    .strip span{font-size:.86rem;color:var(--muted)}
+    section{padding:120px 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+    .sec-head h2{margin-top:18px}
+    /* special */
+    .special .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
+    .special figure{margin:0;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/1}
+    .special figure img{width:100%;height:100%;object-fit:cover}
+    .special figure .stamp{position:absolute;top:22px;left:22px;background:var(--ember);color:#fff;border-radius:999px;padding:8px 16px;font:600 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+    .price-row{display:flex;align-items:baseline;gap:16px;margin:26px 0 30px}
+    .price-row b{font:400 3rem/1 var(--cond);color:var(--ember-2)}
+    .price-row span{color:var(--muted)}
+    .notes{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+    .notes li{display:flex;gap:12px;color:#ddd5c9}
+    .notes li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--ember)}
+    /* menu */
+    .menu{background:var(--coal-2)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:.9rem;color:#ddd5c9;transition:all .25s}
+    .tab[aria-selected="true"]{background:var(--ember);border-color:var(--ember);color:#fff}
+    .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 60px}
+    .dish{display:grid;grid-template-columns:76px 1fr auto;gap:4px 18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+    .dish[hidden]{display:none}
+    .dish img{width:76px;height:76px;border-radius:18px;object-fit:cover;grid-row:span 2}
+    .dish .thumb{width:76px;height:76px;border-radius:18px;grid-row:span 2;display:grid;place-items:center;background:var(--coal-3);font:400 1.4rem/1 var(--cond);color:var(--ember-2)}
+    .dish b{font:400 1.4rem/1.1 var(--serif)}
+    .dish .p{font:400 1.3rem/1 var(--cond);color:var(--ember-2);white-space:nowrap}
+    .dish p{grid-column:2/-1;margin:0;color:var(--muted);font-size:.9rem}
+    .tag{display:inline-block;margin-left:8px;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ember-2);border:1px solid rgba(255,138,61,.4);border-radius:999px;padding:4px 8px;vertical-align:middle}
+    /* moments */
+    .moments{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .moment{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:flex-end}
+    .moment img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+    .moment:hover img{transform:scale(1.06)}
+    .moment::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(18,17,16,.92))}
+    .moment div{position:relative;z-index:1;padding:26px}
+    .moment span{display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ember-2);margin-bottom:10px}
+    .moment p{margin:8px 0 0;color:#ddd5c9;font-size:.93rem}
+    /* story */
+    .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .story-pics{position:relative;min-height:560px}
+    .story-pics .a{position:absolute;left:0;top:0;width:78%;aspect-ratio:1;object-fit:cover;border-radius:28px}
+    .story-pics .b{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:1;object-fit:cover;border-radius:24px;border:10px solid var(--coal)}
+    /* book */
+    .book{background:var(--coal-2)}
+    .book .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+    .info{display:grid;gap:22px;margin-top:34px}
+    .info div{border-top:1px solid var(--line);padding-top:14px}
+    .info span{display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+    .info p{margin:0;font:400 1.35rem/1.35 var(--serif)}
+    form.res{background:var(--bone);color:var(--coal);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    form.res h3{grid-column:1/-1;font-size:2.3rem}
+    .f{display:grid;gap:7px}
+    .f.full{grid-column:1/-1}
+    .f label{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6f665a}
+    .f input,.f select{min-height:52px;border:1px solid #d9cfc0;border-radius:14px;background:#faf6ef;padding:0 14px;color:var(--coal)}
+    .f input:focus,.f select:focus{outline:none;border-color:var(--ember);box-shadow:0 0 0 3px rgba(236,106,31,.18)}
+    form.res .btn{grid-column:1/-1}
+    .note{grid-column:1/-1;margin:0;font-size:.86rem;color:#6f665a;min-height:1.3em}
+    .note.ok{color:#2f7a3c;font-weight:600}
+    footer{padding:70px 0 36px;border-top:1px solid var(--line)}
+    .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+    .foot h4{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+    .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:#ddd5c9;font-size:.93rem}
+    .foot ul a:hover{color:var(--ember-2)}
+    .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+    @media (max-width:1000px){
+      .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--coal);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+      .nav.open .nav-links{display:flex}
+      .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+      .menu-btn{display:grid}
+      .nav .btn-ember{display:none}
+      .hero .wrap,.special .wrap,.story .wrap,.book .wrap{grid-template-columns:1fr}
+      .hero .wrap{padding:90px 0 50px}
+      .strip .wrap{grid-template-columns:1fr 1fr}
+      .strip div:nth-child(3){border-left:0;padding-left:0}
+      .strip div{border-top:1px solid var(--line)}
+      .strip div:nth-child(-n+2){border-top:0}
+      .menu-grid{grid-template-columns:1fr}
+      .moments{grid-template-columns:1fr}
+      .moment{aspect-ratio:4/3}
+      section{padding:84px 0}
+      .special .wrap,.story .wrap{gap:44px}
+      .foot{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:560px){
+      .wrap{width:min(1240px,100% - 32px)}
+      .concept .wrap{flex-direction:column;gap:4px}
+      .hero{min-height:640px}
+      .story-pics{min-height:400px}
+      form.res{grid-template-columns:1fr;padding:26px}
+      .foot{grid-template-columns:1fr}
+      .dish{grid-template-columns:60px 1fr auto;gap:4px 14px}
+      .dish img,.dish .thumb{width:60px;height:60px}
+    }
+  </style>
 </head>
 
-<body id="top">
-
-  <!-- 
-    - #PRELOADER
-  -->
-
-  <div class="preload" data-preaload>
-    <div class="circle"></div>
-    <p class="text">Smoke House</p>
-  </div>
-
-
-
-
-
-  <!-- 
-    - #TOP BAR
-  -->
-
-  <div class="topbar">
-    <div class="container">
-
-      <address class="topbar-item">
-        <div class="icon">
-          <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
-        </div>
-
-        <span class="span">
-          Restaurant Smoke House, Monastir, Tunisia  
-        </span>
-      </address>
-
-      <div class="separator"></div>
-
-      <div class="topbar-item item-2">
-        <div class="icon">
-          <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
-        </div>
-
-        <span class="span">Daily : 8.00 am to 12.00 pm</span>
-      </div>
-
-      <a href="tel:+11234567890" class="topbar-item link">
-        <div class="icon">
-          <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
-        </div>
-
-        <span class="span">+216 50 000 110</span>
-      </a>
-
-      <div class="separator"></div>
-
-      <a href="mailto:booking@smokehouse.example" class="topbar-item link">
-        <div class="icon">
-          <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-        </div>
-
-        <span class="span">booking@smokehouse.example</span>
-      </a>
-
+<body>
+  <div class="concept" role="note">
+    <div class="wrap">
+      <span>Concept website by Haythem Aljane. Smoke House is a fictional restaurant, and the details below are placeholders.</span>
+      <a href="/#projects">Back to the portfolio</a>
     </div>
   </div>
 
-
-
-
-
-  <!-- 
-    - #HEADER
-  -->
-
-  <header class="header" data-header>
-    <div class="container">
-
-      <a href="#" class="logo">
-        <img src="./assets/images/logo.png" width="300" height="300"  alt="Grilli - Home">
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="Smoke House, back to top">
+        <span class="flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+        <span><b>Smoke House</b><small>Wood-fire kitchen</small></span>
       </a>
-
-      <nav class="navbar" data-navbar>
-
-        <button class="close-btn" aria-label="close menu" data-nav-toggler>
-          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-        </button>
-
-        <a href="#" class="logo">
-          <img src="./assets/images/logo.png" width="300" height="300" alt="Grilli - Home">
-        </a>
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <a href="#home" class="navbar-link hover-underline active">
-              <div class="separator"></div>
-
-              <span class="span">Home</span>
-            </a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#menu" class="navbar-link hover-underline">
-              <div class="separator"></div>
-
-              <span class="span">Menus</span>
-            </a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#about" class="navbar-link hover-underline">
-              <div class="separator"></div>
-
-              <span class="span">About Us</span>
-            </a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#EVENT" class="navbar-link hover-underline">
-              <div class="separator"></div>
-
-              <span class="span">EVENT</span>
-            </a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#reservation" class="navbar-link hover-underline">
-              <div class="separator"></div>
-
-              <span class="span">Contact</span>
-            </a>
-          </li>
-
-        </ul>
-
-        <div class="text-center">
-          <p class="headline-1 navbar-title">Visit Us</p>
-
-          <address class="body-4">
-            Restaurant Smoke House, Monastir, Tunisia 
-          </address>
-
-          <p class="body-4 navbar-text">Open: 8.00 am - 12.00 pm</p>
-
-          <a href="mailto:booking@smokehouse.example" class="body-4 sidebar-link">booking@smokehouse.example</a>
-
-          <div class="separator"></div>
-
-          <p class="contact-label">Booking Request</p>
-
-          <a href="tel:+88123123456" class="body-1 contact-number hover-underline">
-            +216 50 000 110
-          </a>
-        </div>
-
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#special">Signature</a>
+        <a href="#menu">Menu</a>
+        <a href="#moments">Moments</a>
+        <a href="#story">Our story</a>
+        <a href="#book">Visit</a>
       </nav>
-
-      <a href="#reservation" class="btn btn-secondary">
-        <span class="text text-1">Find A Table</span>
-
-        <span class="text text-2" aria-hidden="true">Find A Table</span>
-      </a>
-
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <span class="line line-1"></span>
-        <span class="line line-2"></span>
-        <span class="line line-3"></span>
-      </button>
-
-      <div class="overlay" data-nav-toggler data-overlay></div>
-
+      <a href="#book" class="btn btn-ember">Book a table</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     </div>
   </header>
 
-
-
-
-
-  <main>
-    <article>
-
-      <!-- 
-        - #HERO
-      -->
-
-      <section class="hero text-center" aria-label="home" id="home">
-
-        <ul class="hero-slider" data-hero-slider>
-
-          <li class="slider-item active" data-hero-slider-item>
-
-            <div class="slider-bg">
-              <img src="./assets/images/hero-slider-1.jpg" width="1880" height="950" alt="" class="img-cover">
-            </div>
-
-            <p class="label-2 section-subtitle slider-reveal">Tradational & Hygine</p>
-
-            <h1 class="display-1 hero-title slider-reveal">
-              For the love of <br>
-              delicious food
-            </h1>
-
-            <p class="body-2 hero-text slider-reveal">
-              Come with family & feel the joy of mouthwatering food
-            </p>
-
-            <a href="#menu" class="btn btn-primary slider-reveal">
-              <span class="text text-1">View Our Menu</span>
-
-              <span class="text text-2" aria-hidden="true">View Our Menu</span>
-            </a>
-
-          </li>
-
-          <li class="slider-item" data-hero-slider-item>
-
-            <div class="slider-bg">
-              <img src="./assets/images/hero-slider-2.jpg" width="1880" height="950" alt="" class="img-cover">
-            </div>
-
-            <p class="label-2 section-subtitle slider-reveal">delightful experience</p>
-
-            <h1 class="display-1 hero-title slider-reveal">
-              Flavors Inspired by <br>
-              the Seasons
-            </h1>
-
-            <p class="body-2 hero-text slider-reveal">
-              Come with family & feel the joy of mouthwatering food
-            </p>
-
-            <a href="#menu" class="btn btn-primary slider-reveal">
-              <span class="text text-1">View Our Menu</span>
-
-              <span class="text text-2" aria-hidden="true">View Our Menu</span>
-            </a>
-
-          </li>
-
-          <li class="slider-item" data-hero-slider-item>
-
-            <div class="slider-bg">
-              <img src="./assets/images/hero-slider-3.jpg" width="1880" height="950" alt="" class="img-cover">
-            </div>
-
-            <p class="label-2 section-subtitle slider-reveal">amazing & delicious</p>
-
-            <h1 class="display-1 hero-title slider-reveal">
-              Where every flavor <br>
-              tells a story
-            </h1>
-
-            <p class="body-2 hero-text slider-reveal">
-              Come with family & feel the joy of mouthwatering food
-            </p>
-
-            <a href="#menu" class="btn btn-primary slider-reveal">
-              <span class="text text-1">View Our Menu</span>
-
-              <span class="text text-2" aria-hidden="true">View Our Menu</span>
-            </a>
-
-          </li>
-
-        </ul>
-
-        <button class="slider-btn prev" aria-label="slide to previous" data-prev-btn>
-          <ion-icon name="chevron-back"></ion-icon>
-        </button>
-
-        <button class="slider-btn next" aria-label="slide to next" data-next-btn>
-          <ion-icon name="chevron-forward"></ion-icon>
-        </button>
-
-        <a href="#reservation" class="hero-btn has-after">
-          <img src="./assets/images/hero-icon.png" width="48" height="48" alt="booking icon">
-
-          <span class="label-2 text-center span">Book A Table</span>
-        </a>
-
-      </section>
-
-
-
-
-
-      <!-- 
-        - #SERVICE
-      -->
-
-      <section class="section service bg-black-10 text-center" aria-label="service">
-        <div class="container">
-
-          <p class="section-subtitle label-2">Flavors For Royalty</p>
-
-          <h2 class="headline-1 section-title">We Offer Top Notch</h2>
-
-          <p class="section-text">
-            Welcome to our restaurant, where exceptional dining meets outstanding service. Our talented chefs use only the finest ingredients to create culinary masterpieces that will delight your taste buds. Whether you're joining us for a casual meal or a special occasion, we promise an unforgettable experience. From our carefully curated menu to our warm and inviting atmosphere, we strive to exceed your expectations at every turn. Come and discover why we are the destination for top-notch dining.
-          </p>
-
-          <ul class="grid-list">
-
-            <li>
-              <div class="service-card">
-
-                <a  class="has-before hover:shine">
-                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
-                    <img src="./assets/images/service-1.jpg" width="285" height="336" loading="lazy" alt="Breakfast"
-                      class="img-cover">
-                  </figure>
-                </a>
-
-                <div class="card-content">
-
-                  <h3 class="title-4 card-title">
-                    <a>Breakfast</a>
-                  </h3>
-
-                  <a href="#menu" class="btn-text hover-underline label-2">View Menu</a>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="service-card">
-
-                <a class="has-before hover:shine">
-                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
-                    <img src="./assets/images/service-2.jpg" width="285" height="336" loading="lazy" alt="Appetizers"
-                      class="img-cover">
-                  </figure>
-                </a>
-
-                <div class="card-content">
-
-                  <h3 class="title-4 card-title">
-                    <a>Appetizers</a>
-                  </h3>
-
-                  <a href="#menu" class="btn-text hover-underline label-2">View Menu</a>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="service-card">
-
-                <a  class="has-before hover:shine">
-                  <figure class="card-banner img-holder" style="--width: 285; --height: 336;">
-                    <img src="./assets/images/service-3.jpg" width="285" height="336" loading="lazy" alt="Drinks"
-                      class="img-cover">
-                  </figure>
-                </a>
-
-                <div class="card-content">
-
-                  <h3 class="title-4 card-title">
-                    <a>Drinks</a>
-                  </h3>
-
-                  <a href="#menu" class="btn-text hover-underline label-2">View Menu</a>
-
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-          <img src="./assets/images/shape-1.png" width="246" height="412" loading="lazy" alt="shape"
-            class="shape shape-1 move-anim">
-          <img src="./assets/images/shape-2.png" width="343" height="345" loading="lazy" alt="shape"
-            class="shape shape-2 move-anim">
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #ABOUT
-      -->
-
-      <section class="section about text-center" aria-labelledby="about-label" id="about">
-        <div class="container">
-
-          <div class="about-content">
-
-            <p class="label-2 section-subtitle" id="about-label">Our Story</p>
-
-            <h2 class="headline-1 section-title">Every Fla vor Tells a Story</h2>
-
-            <p class="section-text">
-              At our restaurant, every dish is more than just a meal; it's a narrative of passion, tradition, and creativity. Each flavor we present is carefully crafted to take you on a culinary journey, blending the rich heritage of time-honored recipes with innovative techniques. Our chefs pour their hearts into every plate, ensuring that every bite is a testament to our dedication to excellence. Join us and savor the stories behind each exquisite flavor, creating memories that will linger long after your meal.
-
-             
-            </p>
-
-            <div class="contact-label">Book Through Call</div>
-
-            <a href="+216 50 000 110" class="body-1 contact-number hover-underline">+216 50 000 110</a>
-
-            <a href="#" class="btn btn-primary">
-              <span class="text text-1">Read More</span>
-
-              <span class="text text-2" aria-hidden="true">Read More</span>
-            </a>
-
-          </div>
-
-          <figure class="about-banner">
-
-            <img src="./assets/images/about-banner.jpg" width="570" height="570" loading="lazy" alt="about banner"
-              class="w-100" data-parallax-item data-parallax-speed="1">
-
-            <div class="abs-img abs-img-1 has-before" data-parallax-item data-parallax-speed="1.75">
-              <img src="./assets/images/about-abs-image.jpg" width="285" height="285" loading="lazy" alt=""
-                class="w-100">
-            </div>
-
-            <div class="abs-img abs-img-2 has-before">
-              <img src="./assets/images/badge-2.png" width="133" height="134" loading="lazy" alt="">
-            </div>
-
-          </figure>
-
-          <img src="./assets/images/shape-3.png" width="197" height="194" loading="lazy" alt="" class="shape">
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #SPECIAL DISH
-      -->
-
-      <section class="special-dish text-center" aria-labelledby="dish-label">
-
-        <div class="special-dish-banner">
-          <img src="./assets/images/special-dish-banner.jpg" width="940" height="900" loading="lazy" alt="special dish"
-            class="img-cover">
-        </div>
-
-        <div class="special-dish-content bg-black-10">
-          <div class="container">
-
-            <img src="./assets/images/badge-1.png" width="28" height="41" loading="lazy" alt="badge" class="abs-img">
-
-            <p class="section-subtitle label-2">Special Dish</p>
-
-            <h2 class="headline-1 section-title">Lobster Tortellini</h2>
-
-            <p class="section-text">
-              Indulge in the luxurious taste of our Lobster Tortellini, a dish that epitomizes culinary excellence. Delicately handcrafted tortellini are filled with succulent lobster, perfectly seasoned to enhance its natural sweetness. The pasta is then gently simmered in a rich, creamy sauce that complements the lobster's flavor, creating a harmonious blend that will tantalize your taste buds. Each bite offers a symphony of textures and tastes, making our Lobster Tortellini an unforgettable dining experience. Join us and savor the elegance and sophistication of this exquisite dish.
-            </p>
-
-            <div class="wrapper">
-              <del class="del body-3">TDN 120.00</del>
-
-              <span class="span body-1">TDN 60.00</span>
-            </div>
-
-            <a href="#reservation" class="btn btn-primary">
-              <span class="text text-1">Find A Table</span>
-
-              <span class="text text-2" aria-hidden="true">Find A Table</span>
-            </a>
-
+  <main id="top">
+    <section class="hero" style="padding:0">
+      <img src="./assets/images/hero-slider-1.jpg" alt="" width="1880" height="950" fetchpriority="high">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="label">Wood-fire kitchen · Monastir</span>
+          <h1>Fire. Smoke.<span class="it">and a slow, good meal.</span></h1>
+          <p>Meat, fish and vegetables cooked over oak and olive wood, with sauces made in house. Come hungry, bring the family and take your time.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-ember">See the menu</a>
+            <a href="#book" class="btn btn-line">Book a table</a>
           </div>
         </div>
-
-        <img src="./assets/images/shape-4.png" width="179" height="359" loading="lazy" alt="" class="shape shape-1">
-
-        <img src="./assets/images/shape-9.png" width="351" height="462" loading="lazy" alt="" class="shape shape-2">
-
-      </section>
-
-
-
-
-
-      <!-- 
-        - #MENU
-      -->
-
-      <section class="section menu" aria-label="menu-label" id="menu">
-        <div class="container">
-
-          <p class="section-subtitle text-center label-2">Special Selection</p>
-
-          <h2 class="headline-1 section-title text-center">Delicious Menu</h2>
-
-          <ul class="grid-list">
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-1.png" width="100" height="100" loading="lazy" alt="Greek Salad"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Greek Salad</a>
-                    </h3>
-
-                    <span class="badge label-1">Seasonal</span>
-
-                    <span class="span title-2"> TDN 75.50</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Tomatoes, green bell pepper, sliced cucumber onion, olives, and feta cheese.
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-2.png" width="100" height="100" loading="lazy" alt="Lasagne"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Lasagne</a>
-                    </h3>
-
-                    <span class="span title-2">TDN 120.00</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Vegetables, cheeses, ground meats, tomato sauce, seasonings and spices
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-3.png" width="100" height="100" loading="lazy" alt="Butternut Pumpkin"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Butternut Pumpkin</a>
-                    </h3>
-
-                    <span class="span title-2">TDN 30.00</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Typesetting industry lorem Lorem Ipsum is simply dummy text of the priand.
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-4.png" width="100" height="100" loading="lazy" alt="Tokusen Wagyu"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Tokusen Wagyu</a>
-                    </h3>
-
-                    <span class="badge label-1">New</span>
-
-                    <span class="span title-2">TDN 119.00</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Vegetables, cheeses, ground meats, tomato sauce, seasonings and spices.
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-5.png" width="100" height="100" loading="lazy" alt="Olivas Rellenas"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Olivas Rellenas</a>
-                    </h3>
-
-                    <span class="span title-2">TDN 75.00</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Avocados with crab meat, red onion, crab salad stuffed red bell pepper and green bell pepper.
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="menu-card hover:card">
-
-                <figure class="card-banner img-holder" style="--width: 100; --height: 100;">
-                  <img src="./assets/images/menu-6.png" width="100" height="100" loading="lazy" alt="Opu Fish"
-                    class="img-cover">
-                </figure>
-
-                <div>
-
-                  <div class="title-wrapper">
-                    <h3 class="title-3">
-                      <a  class="card-title">Opu Fish</a>
-                    </h3>
-
-                    <span class="span title-2">TDN 149.00</span>
-                  </div>
-
-                  <p class="card-text label-1">
-                    Vegetables, cheeses, ground meats, tomato sauce, seasonings and spices
-                  </p>
-
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-          <p class="menu-text text-center">
-            During winter daily from <span class="span">8:00 am</span> to <span class="span">12:00 pm</span>
-          </p>
-
-          <a href="#reservation" class="btn btn-primary">
-            <span class="text text-1">Find A Table</span>
-
-            <span class="text text-2" aria-hidden="true">Find A Table</span>
-          </a>
-
-          <img src="./assets/images/shape-5.png" width="921" height="1036" loading="lazy" alt="shape"
-            class="shape shape-2 move-anim">
-          <img src="./assets/images/shape-6.png" width="343" height="345" loading="lazy" alt="shape"
-            class="shape shape-3 move-anim">
-
+        <div class="hours-card reveal">
+          <div><b>Lunch</b><span>12:00 to 15:00</span></div>
+          <div><b>Dinner</b><span>19:00 to 23:30</span></div>
+          <div><b>Weekend brunch</b><span>10:00 to 13:00</span></div>
         </div>
-      </section>
+      </div>
+    </section>
 
+    <div class="strip">
+      <div class="wrap">
+        <div><b>12 hours</b><span>Our brisket's time in the smoker</span></div>
+        <div><b>Oak &amp; olive</b><span>The only woods we cook with</span></div>
+        <div><b>Made in house</b><span>Sauces, bread and desserts</span></div>
+        <div><b>Family tables</b><span>Seats for groups up to 12</span></div>
+      </div>
+    </div>
 
+    <section class="special" id="special">
+      <div class="wrap">
+        <figure class="reveal"><img src="./assets/images/special-dish-banner.jpg" alt="Grilled chicken wings with red pepper sauce on a slate board" width="940" height="900" loading="lazy"><span class="stamp">Chef's signature</span></figure>
+        <div class="reveal">
+          <span class="label">Signature dish</span>
+          <h2 style="margin-top:18px">Smoked wings <span class="it">platter</span></h2>
+          <p class="lead" style="margin-top:22px">Chicken wings rubbed with smoked paprika and garlic, smoked low for two hours, then finished over open flame. Served with our red pepper sauce and a cool herb dip.</p>
+          <ul class="notes">
+            <li>Twelve wings, enough for two to share</li>
+            <li>Mild, medium or hot, your choice</li>
+            <li>Comes with grilled bread and pickles</li>
+          </ul>
+          <div class="price-row"><b>48 TND</b><span>For two people</span></div>
+          <a href="#book" class="btn btn-ember">Book a table</a>
+        </div>
+      </div>
+    </section>
 
-
-
-      <!-- 
-        - #TESTIMONIALS
-      -->
-
-      <section class="section testi text-center has-bg-image"
-        style="background-image: url('./assets/images/testimonial-bg.jpg')" aria-label="testimonials">
-        <div class="container">
-
-          <div class="quote">”</div>
-
-          <p class="headline-2 testi-text">
-            I wanted to thank you for inviting me down for that amazing dinner the other night. The food was
-            extraordinary.
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="label">The menu</span><h2>From the <span class="it">fire</span></h2></div>
+          <div class="tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab" role="tab" aria-selected="true" data-cat="grill">From the grill</button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="start">Starters</button>
+            <button class="tab" role="tab" aria-selected="false" data-cat="sweet">Desserts &amp; drinks</button>
           </div>
+        </div>
+        <div class="menu-grid reveal">
+          <div class="dish" data-cat="grill"><img src="./assets/images/menu-3.png" alt="" width="100" height="100" loading="lazy"><b>Smoked chicken &amp; saffron rice<span class="tag">Popular</span></b><span class="p">42 TND</span><p>Half chicken, smoked then grilled, on saffron rice with almonds.</p></div>
+          <div class="dish" data-cat="grill"><img src="./assets/images/menu-5.png" alt="" width="100" height="100" loading="lazy"><b>Cedar-grilled salmon</b><span class="p">58 TND</span><p>Salmon cooked on a cedar plank, with rice and green salad.</p></div>
+          <div class="dish" data-cat="grill"><img src="./assets/images/menu-6.png" alt="" width="100" height="100" loading="lazy"><b>Garlic prawns over coals</b><span class="p">64 TND</span><p>Large prawns with garlic butter, lemon and herb rice.</p></div>
+          <div class="dish" data-cat="grill"><span class="thumb" aria-hidden="true">12H</span><b>Beef brisket<span class="tag">Chef's pick</span></b><span class="p">72 TND</span><p>Smoked for twelve hours, sliced to order, with smoky beans.</p></div>
+          <div class="dish" data-cat="grill"><img src="./assets/images/menu-2.png" alt="" width="100" height="100" loading="lazy"><b>Smoked beef noodles</b><span class="p">38 TND</span><p>Wok noodles with smoked beef, mushrooms and spring onion.</p></div>
+          <div class="dish" data-cat="grill"><span class="thumb" aria-hidden="true">LMB</span><b>Lamb chops</b><span class="p">68 TND</span><p>Grilled with rosemary and harissa butter, with roast potatoes.</p></div>
+          <div class="dish" data-cat="start" hidden><img src="./assets/images/menu-1.png" alt="" width="100" height="100" loading="lazy"><b>Roasted tomato soup</b><span class="p">16 TND</span><p>Fire-roasted tomatoes and red pepper, with grilled bread.</p></div>
+          <div class="dish" data-cat="start" hidden><img src="./assets/images/menu-4.png" alt="" width="100" height="100" loading="lazy"><b>Grilled halloumi &amp; greens</b><span class="p">24 TND</span><p>Charred halloumi on spinach with a lemon and herb sauce.</p></div>
+          <div class="dish" data-cat="start" hidden><span class="thumb" aria-hidden="true">BRD</span><b>Flatbread &amp; dips</b><span class="p">18 TND</span><p>Bread from the wood oven with smoked aubergine and harissa dips.</p></div>
+          <div class="dish" data-cat="start" hidden><span class="thumb" aria-hidden="true">WNG</span><b>Smoked wings, half</b><span class="p">26 TND</span><p>Six wings with red pepper sauce and herb dip.</p></div>
+          <div class="dish" data-cat="sweet" hidden><span class="thumb" aria-hidden="true">PAN</span><b>Honey pancakes</b><span class="p">19 TND</span><p>Fluffy pancakes with honey and fresh berries. Weekends only.</p></div>
+          <div class="dish" data-cat="sweet" hidden><span class="thumb" aria-hidden="true">CHC</span><b>Chocolate lava cake</b><span class="p">22 TND</span><p>Warm, soft centre, with vanilla ice cream.</p></div>
+          <div class="dish" data-cat="sweet" hidden><span class="thumb" aria-hidden="true">MOC</span><b>House mocktails</b><span class="p">14 TND</span><p>Pomegranate and rose, smoked lemonade or mint and lime.</p></div>
+          <div class="dish" data-cat="sweet" hidden><span class="thumb" aria-hidden="true">TEA</span><b>Mint tea with pine nuts</b><span class="p">8 TND</span><p>Served the Tunisian way, in small glasses.</p></div>
+        </div>
+      </div>
+    </section>
 
-          
-      </section>
+    <section id="moments">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="label">Moments</span><h2>More than <span class="it">dinner</span></h2></div>
+          <p class="lead">A few reasons to come back during the week.</p>
+        </div>
+        <div class="moments">
+          <article class="moment reveal"><img src="./assets/images/service-1.jpg" alt="Pancakes with honey and berries" width="285" height="336" loading="lazy"><div><span>Saturday &amp; Sunday</span><h3>Weekend brunch</h3><p>Pancakes, eggs from the grill and fresh juice, from 10:00.</p></div></article>
+          <article class="moment reveal"><img src="./assets/images/event-1.jpg" alt="A long table set for a group dinner" width="350" height="450" loading="lazy"><div><span>For 8 to 12 people</span><h3>Family table</h3><p>A shared feast of grilled meats and sides, served in the middle of the table.</p></div></article>
+          <article class="moment reveal"><img src="./assets/images/service-3.jpg" alt="A red mocktail with a sprig of rosemary" width="285" height="336" loading="lazy"><div><span>Every evening</span><h3>Golden hour</h3><p>House mocktails and small plates on the terrace from 18:00.</p></div></article>
+        </div>
+      </div>
+    </section>
 
+    <section class="story" id="story" style="padding-top:0">
+      <div class="wrap">
+        <div class="story-pics reveal">
+          <img class="a" src="./assets/images/about-banner.jpg" alt="The warm dining room with hanging lamps" width="570" height="570" loading="lazy">
+          <img class="b" src="./assets/images/about-abs-image.jpg" alt="The chef plating a dish" width="285" height="285" loading="lazy">
+        </div>
+        <div class="reveal">
+          <span class="label">Our story</span>
+          <h2 style="margin-top:18px">Slow food, <span class="it">done properly</span></h2>
+          <p class="lead" style="margin-top:22px">We started with one smoker and a simple idea: cook over real wood and never rush it. Everything that leaves our kitchen has spent time over the fire, and everything else, from the bread to the sauces, is made by hand.</p>
+          <p class="lead">The dining room is built for long meals with friends and family, and the kitchen stays open late.</p>
+        </div>
+      </div>
+    </section>
 
-
-
-
-      <!-- 
-        - #RESERVATION
-      -->
-
-      <section class="reservation"id="reservation">
-        <div class="container">
-
-          <div class="form reservation-form bg-black-10"> 
-
-            <form action="" class="form-left">
-
-              <h2 class="headline-1 text-center">Online Reservation</h2>
-
-              <p class="form-text text-center">
-                Booking request <a href="tel:+88123123456" class="link">+216 50 000 110</a>
-                or fill out the order form
-              </p>
-
-              <div class="input-wrapper">
-                <input type="text" name="name" placeholder="Your Name" autocomplete="off" class="input-field">
-
-                <input type="tel" name="phone" placeholder="Phone Number" autocomplete="off" class="input-field">
-              </div>
-
-              <div class="input-wrapper">
-
-                <div class="icon-wrapper">
-                  <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
-
-                  <select name="person" class="input-field">
-                    <option value="1-person">1 Person</option>
-                    <option value="2-person">2 Person</option>
-                    <option value="3-person">3 Person</option>
-                    <option value="4-person">4 Person</option>
-                    <option value="5-person">5 Person</option>
-                    <option value="6-person">6 Person</option>
-                    <option value="7-person">7 Person</option>
-                  </select>
-
-                  <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
-                </div>
-
-                <div class="icon-wrapper">
-                  <ion-icon name="calendar-clear-outline" aria-hidden="true"></ion-icon>
-
-                  <input type="date" name="reservation-date" class="input-field">
-
-                  <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
-                </div>
-
-                <div class="icon-wrapper">
-                  <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
-
-                  <select name="person" class="input-field">
-                    <option value="08:00am">08 : 00 am</option>
-                    <option value="09:00am">09 : 00 am</option>
-                    <option value="010:00am">10 : 00 am</option>
-                    <option value="011:00am">11 : 00 am</option>
-                    <option value="012:00am">12 : 00 am</option>
-                    <option value="01:00pm">01 : 00 pm</option>
-                    <option value="02:00pm">02 : 00 pm</option>
-                    <option value="03:00pm">03 : 00 pm</option>
-                    <option value="04:00pm">04 : 00 pm</option>
-                    <option value="05:00pm">05 : 00 pm</option>
-                    <option value="06:00pm">06 : 00 pm</option>
-                    <option value="07:00pm">07 : 00 pm</option>
-                    <option value="08:00pm">08 : 00 pm</option>
-                    <option value="09:00pm">09 : 00 pm</option>
-                    <option value="10:00pm">10 : 00 pm</option>
-                  </select>
-
-                  <ion-icon name="chevron-down" aria-hidden="true"></ion-icon>
-                </div>
-
-              </div>
-
-              <textarea name="message" placeholder="Message" autocomplete="off" class="input-field"></textarea>
-
-              <button type="submit" class="btn btn-secondary">
-                <span class="text text-1">Book A Table</span>
-
-                <span class="text text-2" aria-hidden="true">Book A Table</span>
-              </button>
-
-            </form>
-
-            <div class="form-right text-center" style="background-image: url('./assets/images/form-pattern.png')">
-
-              <h2 class="headline-1 text-center">Contact Us</h2>
-
-              <p class="contact-label">Booking Request</p>
-
-              <a href="tel:+88123123456" class="body-1 contact-number hover-underline">+216 50 000 110</a>
-
-              <div class="separator"></div>
-
-              <p class="contact-label">Location</p>
-
-              <address class="body-4">
-                Restaurant Smoke House<br>
-                Monastir, Tunisia
-              </address>
-
-              <p class="contact-label">Lunch Time</p>
-
-              <p class="body-4">
-                Monday to Sunday <br>
-                11.00 am - 2.30pm
-              </p>
-
-              <p class="contact-label">Dinner Time</p>
-
-              <p class="body-4">
-                Monday to Sunday <br>
-                05.00 pm - 12.00pm
-              </p>
-
-            </div>
-
+    <section class="book" id="book">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="label">Visit</span>
+          <h2 style="margin-top:18px">Save your <span class="it">seat</span></h2>
+          <p class="lead" style="margin-top:20px">Book online and we will keep your table for 15 minutes. For the family table, book at least a day ahead.</p>
+          <div class="info">
+            <div><span>Address</span><p>Monastir, Tunisia (concept address)</p></div>
+            <div><span>Phone</span><p>+216 00 000 000 (demo)</p></div>
+            <div><span>Opening hours</span><p>Every day, 12:00 to 15:00 and 19:00 to 23:30</p></div>
           </div>
-
         </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #FEATURES
-      -->
-
-      <section class="section features text-center" aria-label="features">
-        <div class="container">
-
-          <p class="section-subtitle label-2">Why Choose Us</p>
-
-          <h2 class="headline-1 section-title">Our Strength</h2>
-
-          <ul class="grid-list">
-
-            <li class="feature-item">
-              <div class="feature-card">
-
-                <div class="card-icon">
-                  <img src="./assets/images/features-icon-1.png" width="100" height="80" loading="lazy" alt="icon">
-                </div>
-
-                <h3 class="title-2 card-title">Hygienic Food</h3>
-
-               
-
-              </div>
-            </li>
-
-            <li class="feature-item">
-              <div class="feature-card">
-
-                <div class="card-icon">
-                  <img src="./assets/images/features-icon-2.png" width="100" height="80" loading="lazy" alt="icon">
-                </div>
-
-                <h3 class="title-2 card-title">Fresh Environment</h3>
-
-
-              </div>
-            </li>
-
-            <li class="feature-item">
-              <div class="feature-card">
-
-                <div class="card-icon">
-                  <img src="./assets/images/features-icon-3.png" width="100" height="80" loading="lazy" alt="icon">
-                </div>
-
-                <h3 class="title-2 card-title">Skilled Chefs</h3>
-
-
-              </div>
-            </li>
-
-            <li class="feature-item">
-              <div class="feature-card">
-
-                <div class="card-icon">
-                  <img src="./assets/images/features-icon-4.png" width="100" height="80" loading="lazy" alt="icon">
-                </div>
-
-                <h3 class="title-2 card-title">Event & Party</h3>
-
-
-              </div>
-            </li>
-
-          </ul>
-
-          <img src="./assets/images/shape-7.png" width="208" height="178" loading="lazy" alt="shape"
-            class="shape shape-1">
-
-          <img src="./assets/images/shape-8.png" width="120" height="115" loading="lazy" alt="shape"
-            class="shape shape-2">
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #EVENT
-      -->
-
-      <section class="section event bg-black-10" aria-label="event" id="EVENT">
-        <div class="container">
-
-          <p class="section-subtitle label-2 text-center">Recent Updates</p>
-
-          <h2 class="section-title headline-1 text-center">Upcoming Event</h2>
-
-          <ul class="grid-list">
-
-            <li>
-              <div class="event-card has-before hover:shine">
-
-                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
-                  <img src="./assets/images/event-1.jpg" width="350" height="450" loading="lazy"
-                    alt="Flavour so good you’ll try to eat with your eyes." class="img-cover">
-
-                  <time class="publish-date label-2" datetime="2022-09-15">15/09/2022</time>
-                </div>
-
-                <div class="card-content">
-                  <p class="card-subtitle label-2 text-center">Food, Flavour</p>
-
-                  <h3 class="card-title title-2 text-center">
-                    Flavour so good you’ll try to eat with your eyes.
-                  </h3>
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="event-card has-before hover:shine">
-
-                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
-                  <img src="./assets/images/event-2.jpg" width="350" height="450" loading="lazy"
-                    alt="Flavour so good you’ll try to eat with your eyes." class="img-cover">
-
-                  <time class="publish-date label-2" datetime="2022-09-08">08/09/2022</time>
-                </div>
-
-                <div class="card-content">
-                  <p class="card-subtitle label-2 text-center">Healthy Food</p>
-
-                  <h3 class="card-title title-2 text-center">
-                    Flavour so good you’ll try to eat with your eyes.
-                  </h3>
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="event-card has-before hover:shine">
-
-                <div class="card-banner img-holder" style="--width: 350; --height: 450;">
-                  <img src="./assets/images/event-3.jpg" width="350" height="450" loading="lazy"
-                    alt="Flavour so good you’ll try to eat with your eyes." class="img-cover">
-
-                  <time class="publish-date label-2" datetime="2022-09-03">03/09/2022</time>
-                </div>
-
-                <div class="card-content">
-                  <p class="card-subtitle label-2 text-center">Recipie</p>
-
-                  <h3 class="card-title title-2 text-center">
-                    Flavour so good you’ll try to eat with your eyes.
-                  </h3>
-                </div>
-
-              </div>
-            </li>
-
-          </ul>
-
-          <a href="#" class="btn btn-primary">
-            <span class="text text-1">View Our Blog</span>
-
-            <span class="text text-2" aria-hidden="true">View Our Blog</span>
-          </a>
-
-        </div>
-      </section>
-
-    </article>
+        <form class="res reveal" id="res" novalidate>
+          <h3>Book a table</h3>
+          <div class="f full"><label for="r-name">Your name</label><input id="r-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required></div>
+          <div class="f"><label for="r-time">Time</label><select id="r-time" name="time"><option>12:30</option><option>13:30</option><option>19:30</option><option selected>20:30</option><option>21:30</option></select></div>
+          <div class="f"><label for="r-guests">Guests</label><select id="r-guests" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div>
+          <div class="f"><label for="r-seat">Seating</label><select id="r-seat" name="seat"><option>Dining room</option><option>Terrace</option><option>Family table</option></select></div>
+          <button class="btn btn-ember" type="submit">Request the table</button>
+          <p class="note" id="res-note" role="status" aria-live="polite">Demo form: nothing is sent or stored.</p>
+        </form>
+      </div>
+    </section>
   </main>
 
-
-
-
-
-  <!-- 
-    - #FOOTER
-  -->
-
-  <footer class="footer section has-bg-image text-center"
-    style="background-image: url('./assets/images/footer-bg.jpg')">
-    <div class="container">
-
-      <div class="footer-top grid-list">
-
-        <div class="footer-brand has-before has-after">
-
-          <a href="#" class="logo">
-            <img src="./assets/images/logo.png" width="300" height="300" loading="lazy" alt="grilli home">
-          </a>
-
-          <address class="body-4">
-            Restaurant Smoke House, Monastir, Tunisia
-          </address>
-
-
-          <a href="tel:+88123123456" class="body-4 contact-link">Booking Request : +88-123-123456</a>
-
-          <p class="body-4">
-            Open: 8.00 am - 12.00 pm
-          </p>
-
-          <div class="wrapper">
-            <div class="separator"></div>
-            <div class="separator"></div>
-            <div class="separator"></div>
-          </div>
-
-          <p class="title-1">Get News & Offers</p>
-
-          <p class="label-1">
-            Subscribe us & Get <span class="span">25% Off.</span>
-          </p>
-
-          <form action="" class="input-wrapper">
-            <div class="icon-wrapper">
-              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-
-              <input type="email" name="email_address" placeholder="Your email" autocomplete="off" class="input-field">
-            </div>
-
-            <button type="submit" class="btn btn-secondary">
-              <span class="text text-1">Subscribe</span>
-
-              <span class="text text-2" aria-hidden="true">Subscribe</span>
-            </button>
-          </form>
-
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="#top" class="logo"><span class="flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span><span><b>Smoke House</b><small>Wood-fire kitchen</small></span></a>
+          <p style="color:var(--muted);font-size:.93rem;margin-top:18px;max-width:26em">Meat, fish and vegetables cooked slowly over real wood.</p>
         </div>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="#" class="label-2 footer-link hover-underline">Home</a>
-          </li>
-
-          <li>
-            <a href="#menu" class="label-2 footer-link hover-underline">Menus</a>
-          </li>
-
-          <li>
-            <a href="#about" class="label-2 footer-link hover-underline">About Us</a>
-          </li>
-
-          <li>
-            <a href="#EVENT" class="label-2 footer-link hover-underline">EVENT</a>
-          </li>
-
-          <li>
-            <a href="#reservation" class="label-2 footer-link hover-underline">Contact</a>
-          </li>
-
-        </ul>
-
-        <ul class="footer-list">
-
-          <li>
-            <a href="https://www.facebook.com/profile.php?id=100086048028703&mibextid=ZbWKwL" class="label-2 footer-link hover-underline">Facebook</a>
-          </li>
-
-          <li>
-            <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fsmoke_house_67%3Figsh%3DMWthbXozY2RyaGpkaA%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAAR30biUeYMLMUQWdcTJf46Y1o_cpUSj_-YdbWXU_n4IuT6XFM2HS3seiTwI_aem_kEYccqLRi4dxtUwvuO3V7A&h=AT0ZqskJPmiL1ZSb2bse8ZVHqR2mv90g7d_rUCsJjOI4ez-UK1ge5Be2XCnPs5MO1GyqbiU0ieNf1CkUDRhFqPu5rQwp2T1B0x2DWYcGzaELcut7Fp56q2OABSpBzGG3AxTgUQ" class="label-2 footer-link hover-underline">Instagram</a>
-          </li>
-
-          <li>
-            <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.tiktok.com%2F%40smoke_house_67%3F_r%3D1%26_d%3Deach63mh5eii36%26sec_uid%3DMS4wLjABAAAA6IrasOck3fD5pPKN1BeenLPEntGFEEjEMKXJR_CNzsqTGewcQ0qBYCziTaj7zlfx%26share_author_id%3D6891187992009131013%26sharer_language%3Dfr%26source%3Dh5_m%26u_code%3Deach6i5d0dj7dl%26timestamp%3D1719517275%26user_id%3D7287805514682516486%26sec_user_id%3DMS4wLjABAAAAHKvjTkYbTXcCAmMcMwUAIyHxcXWQHgmhb0poOqWpPX8SdXeLdfPtrjmrdRITJJFa%26utm_source%3Dmore%26utm_campaign%3Dclient_share%26utm_medium%3Dandroid%26share_iid%3D7380246471549781765%26share_link_id%3Deec23f10-0bbe-476d-baca-2c17ec7846eb%26share_app_id%3D1233%26ugbiz_name%3DACCOUNT%26ug_btm%3Db6880%252Cb2878%26social_share_type%3D5%26enable_checksum%3D1%26fbclid%3DIwZXh0bgNhZW0CMTAAAR0Hdiu8VbguLZN48fRYMiugQ-4o2OT2UMLEAowjh-hhg3WirXy4w8EVHdI_aem_lXsTNKmc-Ud4V9XQGeHbzQ&h=AT0ZqskJPmiL1ZSb2bse8ZVHqR2mv90g7d_rUCsJjOI4ez-UK1ge5Be2XCnPs5MO1GyqbiU0ieNf1CkUDRhFqPu5rQwp2T1B0x2DWYcGzaELcut7Fp56q2OABSpBzGG3AxTgUQ" class="label-2 footer-link hover-underline">TikTok</a>
-          </li>
-
-          <li>
-            <a href="#" class="label-2 footer-link hover-underline">Youtube</a>
-          </li>
-
-          <li>
-            <a href="" class="label-2 footer-link hover-underline">Google Map</a>
-          </li>
-
-        </ul>
-
+        <div><h4>Explore</h4><ul><li><a href="#special">Signature dish</a></li><li><a href="#menu">Menu</a></li><li><a href="#moments">Moments</a></li><li><a href="#story">Our story</a></li></ul></div>
+        <div><h4>Visit</h4><ul><li>Monastir, Tunisia (concept address)</li><li>+216 00 000 000 (demo)</li><li><a href="#book">Book a table</a></li></ul></div>
       </div>
-
-      <div class="footer-bottom">
-
-        <p class="copyright">
-          &copy; 2022 Grilli. All Rights Reserved | Crafted by <a href="https://github.com/haythemalj/portfolio-haythem-"
-            target="_blank" class="link">haythemalj</a>
-          | Based on the Grilli template by <a href="https://github.com/codewithsadee/grilli" target="_blank" rel="noopener" class="link">codewithsadee</a>
-        </p>
-
+      <div class="legal">
+        <span>Smoke House is a fictional restaurant. Photos come from the open-source Grilli template (MIT).</span>
+        <span>Concept website by Haythem Aljane</span>
       </div>
-
     </div>
   </footer>
 
-
-
-
-
-  <!-- 
-    - #BACK TO TOP
-  -->
-
-  <a href="#top" class="back-top-btn active" aria-label="back to top" data-back-top-btn>
-    <ion-icon name="chevron-up" aria-hidden="true"></ion-icon>
-  </a>
-
-
-
-
-
-  <!-- 
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
-
-  <!-- 
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script>
+    (function(){
+      var nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');
+      btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close the menu':'Open the menu');});
+      document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+      var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+      var els=document.querySelectorAll('.reveal');
+      if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
+      document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});document.querySelectorAll('.dish').forEach(function(d){d.hidden=d.dataset.cat!==t.dataset.cat});});});
+      document.getElementById('r-date').min=new Date().toISOString().slice(0,10);
+      document.getElementById('res').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('res-note'),name=this.querySelector('[name=name]').value.trim(),date=this.querySelector('[name=date]').value;
+        if(!name||!date){n.className='note';n.textContent='Please add your name and a date.';return;}
+        n.className='note ok';n.textContent='Thanks, '+name+'. On a live site we would confirm '+this.querySelector('[name=guests]').value+' guests at '+this.querySelector('[name=time]').value+' ('+this.querySelector('[name=seat]').value.toLowerCase()+'). This demo sends nothing.';this.reset();});
+    })();
+  </script>
 
 <a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
 </body>
