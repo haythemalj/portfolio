@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corvane Talent Recruitment &amp; HR Website | Demo by Haythem Aljane</title>
+<!-- SEO (data-ha-seo) -->
+<meta name="description" content="Corvane Talent recruitment and HR concept. A concept brand made up by Haythem Aljane, not a real business or client.">
+<link rel="canonical" href="https://haythemdev.site/demos/corvane-talent/">
+<meta name="author" content="Haythem Aljane">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haythem Aljane">
+<meta property="og:title" content="Corvane Talent Recruitment &amp; HR Website | Demo by Haythem Aljane">
+<meta property="og:description" content="Corvane Talent recruitment and HR concept. A concept brand made up by Haythem Aljane, not a real business or client.">
+<meta property="og:url" content="https://haythemdev.site/demos/corvane-talent/">
+<meta property="og:image" content="https://haythemdev.site/images/projects/corvane-talent.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Corvane Talent Recruitment &amp; HR Website | Demo by Haythem Aljane">
+<meta name="twitter:description" content="Corvane Talent recruitment and HR concept. A concept brand made up by Haythem Aljane, not a real business or client.">
+<meta name="twitter:image" content="https://haythemdev.site/images/projects/corvane-talent.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Corvane Talent Recruitment & HR Website", "description": "Corvane Talent recruitment and HR concept. A concept brand made up by Haythem Aljane, not a real business or client.", "url": "https://haythemdev.site/demos/corvane-talent/", "image": "https://haythemdev.site/images/projects/corvane-talent.webp", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "HTML5, CSS3, JavaScript, Responsive Design"}</script>
+
+  <meta name="theme-color" content="#0d1b2a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d1b2a'/%3E%3Cpath d='M21 11.5a7 7 0 1 0 0 9' fill='none' stroke='%23c6f36b' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ivory:#f6f5f0;--paper:#fff;--ink:#0d1b2a;--ink-2:#1b2b3f;--muted:#5f6b7a;--line:rgba(13,27,42,.1);--teal:#0f766e;--teal-2:#14907f;--lime:#c6f36b;--r:22px;--serif:'Newsreader',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    .wrap{width:min(1220px,100% - 48px);margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--teal)}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 3px rgba(198,243,107,.35)}
+    h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.04;margin:0}
+    h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+    h2 em,h1 em{font-style:italic;color:var(--teal)}
+    .lead{color:var(--muted);font-size:1.07rem;max-width:36em}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;border:1px solid transparent;background:transparent;font:600 .95rem/1 var(--sans);cursor:pointer;transition:transform .25s,background .25s,border-color .25s,color .25s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-ink{background:var(--ink);color:#fff}
+    .btn-ink:hover{background:var(--ink-2)}
+    .btn-lime{background:var(--lime);color:var(--ink)}
+    .btn-lime:hover{background:#d4f78a}
+    .btn-line{border-color:rgba(13,27,42,.25)}
+    .btn-line:hover{border-color:var(--ink)}
+    .concept{background:var(--ink);color:#c7d0db;font-size:12.5px}
+    .concept .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    .concept a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+    .nav.scrolled{border-color:var(--line)}
+    .nav .wrap{display:flex;align-items:center;gap:30px;height:76px}
+    .logo{display:flex;align-items:center;gap:11px;margin-right:auto;font:700 1.12rem/1 var(--sans);letter-spacing:-.02em}
+    .logo svg{width:36px;height:36px}
+    .logo small{display:block;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+    .nav-links{display:flex;gap:28px;font-size:.94rem;font-weight:500;color:#2d3b4c}
+    .nav-links a:hover{color:var(--teal)}
+    .menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+    .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--ink);position:relative;transition:transform .3s}
+    .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+    .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+    .nav.open .menu-btn span{background:transparent}
+    .nav.open .menu-btn span::before{transform:translateY(6px) rotate(45deg)}
+    .nav.open .menu-btn span::after{transform:translateY(-6px) rotate(-45deg)}
+    /* hero */
+    .hero{padding:70px 0 100px}
+    .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+    .hero .wrap>*{min-width:0}
+    .hero h1{font-size:clamp(3rem,6.4vw,5.6rem);margin:22px 0 22px}
+    .search{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;grid-template-columns:1fr 1fr auto;gap:6px;box-shadow:0 20px 50px rgba(13,27,42,.07)}
+    .search label{display:grid;gap:2px;padding:8px 14px;border-radius:12px}
+    .search label:hover{background:var(--ivory)}
+    .search span{font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .search input,.search select{border:0;background:transparent;padding:4px 0;min-height:30px;width:100%}
+    .search input:focus,.search select:focus{outline:none}
+    .search .btn{min-height:60px}
+    .hero-note{margin-top:16px;font-size:.88rem;color:var(--muted)}
+    .board{position:relative;background:var(--ink);border-radius:30px;padding:28px;color:#fff;overflow:hidden;min-height:520px}
+    .board::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,rgba(198,243,107,.22),transparent 45%),radial-gradient(circle at 0% 100%,rgba(20,144,127,.35),transparent 50%)}
+    .board>*{position:relative}
+    .board-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .board-top b{font:500 1.35rem/1 var(--serif)}
+    .pill{font:600 .75rem/1 var(--sans);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 12px}
+    .cand{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-bottom:12px;animation:rise .8s both}
+    .cand:nth-child(3){animation-delay:.15s}.cand:nth-child(4){animation-delay:.3s}
+    @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+    .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 .95rem/1 var(--sans);color:var(--ink)}
+    .cand b{display:block;font-weight:600}
+    .cand small{color:#a9b6c5}
+    .match{font:700 .82rem/1 var(--sans);color:var(--ink);background:var(--lime);border-radius:999px;padding:7px 10px}
+    .stage{display:flex;gap:6px;margin-top:22px}
+    .stage div{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+    .stage div.on{background:var(--lime)}
+    .stage-l{display:flex;justify-content:space-between;font-size:.74rem;color:#a9b6c5;margin-top:8px}
+    .board .float{position:absolute;right:22px;bottom:22px;background:#fff;color:var(--ink);border-radius:16px;padding:14px 16px;font-size:.84rem;box-shadow:0 20px 40px rgba(0,0,0,.3);max-width:230px}
+    .board .float b{display:block;font:500 1.05rem/1.2 var(--serif)}
+    section{padding:110px 0}
+    .sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+    .sec-head h2{margin-top:16px}
+    /* services */
+    .services{background:var(--paper);border-block:1px solid var(--line)}
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .svc{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--ivory);transition:transform .3s,background .3s,border-color .3s}
+    .svc:hover{transform:translateY(-5px);background:#fff;border-color:rgba(15,118,110,.35)}
+    .svc .ic{width:48px;height:48px;border-radius:14px;background:var(--ink);display:grid;place-items:center;margin-bottom:22px}
+    .svc .ic svg{width:22px;height:22px;stroke:var(--lime)}
+    .svc h3{font-size:1.6rem;margin-bottom:10px}
+    .svc p{margin:0;color:var(--muted);font-size:.95rem}
+    /* process */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+    .step{position:relative;padding-top:26px;border-top:2px solid var(--ink)}
+    .step::before{counter-increment:s;content:"0" counter(s);font:500 2.6rem/1 var(--serif);color:var(--teal);display:block;margin-bottom:14px}
+    .step h3{font-size:1.4rem;margin-bottom:8px}
+    .step p{margin:0;color:var(--muted);font-size:.93rem}
+    /* roles */
+    .roles{background:var(--ink);color:#fff}
+    .roles .lead{color:#a9b6c5}
+    .roles h2 em{color:var(--lime)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-weight:600;font-size:.88rem;cursor:pointer;transition:all .2s}
+    .chip[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+    .role-list{display:grid;gap:12px}
+    .role{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:18px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 22px;transition:background .25s,border-color .25s}
+    .role[hidden]{display:none}
+    .role:hover{background:rgba(255,255,255,.08);border-color:rgba(198,243,107,.4)}
+    .role b{display:block;font:500 1.3rem/1.2 var(--serif)}
+    .role small{color:#a9b6c5}
+    .role .meta{font-size:.9rem;color:#d5dde6}
+    .role .btn{min-height:44px;padding:0 18px;border-color:rgba(255,255,255,.25);color:#fff}
+    .role .btn:hover{background:#fff;color:var(--ink)}
+    .empty{color:#a9b6c5;padding:20px 0}
+    .roles-note{margin-top:22px;font-size:.86rem;color:#8796a8}
+    /* faq + contact */
+    .two{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:start}
+    details{border-bottom:1px solid var(--line);padding:20px 0}
+    summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:500 1.25rem/1.3 var(--serif)}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font:400 1.6rem/1 var(--sans);color:var(--teal);transition:transform .3s}
+    details[open] summary::after{transform:rotate(45deg)}
+    details p{margin:12px 0 0;color:var(--muted)}
+    form.contact{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 30px 70px rgba(13,27,42,.07)}
+    form.contact h3{grid-column:1/-1;font-size:2.2rem}
+    .seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;background:var(--ivory);border-radius:14px;padding:5px}
+    .seg button{min-height:46px;border:0;border-radius:10px;background:transparent;font-weight:600;cursor:pointer}
+    .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+    .f{display:grid;gap:7px}
+    .f.full{grid-column:1/-1}
+    .f label{font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .f input,.f select,.f textarea{min-height:50px;border:1px solid #dcdcd4;border-radius:12px;background:var(--ivory);padding:0 14px}
+    .f textarea{min-height:110px;padding:12px 14px;resize:vertical}
+    .f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+    form.contact .btn{grid-column:1/-1}
+    .note{grid-column:1/-1;margin:0;font-size:.86rem;color:var(--muted);min-height:1.3em}
+    .note.ok{color:var(--teal);font-weight:600}
+    footer{background:var(--ink);color:#c7d0db;padding:70px 0 36px}
+    .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+    .foot .logo{color:#fff}
+    .foot h4{font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8796a8;margin:0 0 16px}
+    .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem}
+    .foot ul a:hover{color:var(--lime)}
+    .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:.84rem;color:#8796a8}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:500;font-size:.9rem;box-shadow:0 20px 50px rgba(13,27,42,.3);transition:transform .4s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+    .toast.show{transform:translate(-50%,0);visibility:visible}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.in{opacity:1;transform:none}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+    @media (max-width:1000px){
+      .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);border-bottom:1px solid var(--line);padding:8px 24px 20px;display:none}
+      .nav.open .nav-links{display:flex}
+      .nav-links a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+      .menu-btn{display:grid}
+      .nav .btn-ink{display:none}
+      .hero .wrap,.two{grid-template-columns:1fr}
+      .hero{padding:40px 0 80px}
+      .svc-grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr;gap:30px 18px}
+      .role{grid-template-columns:1fr 1fr;gap:10px 18px}
+      .role>div:first-child{grid-column:1/-1}
+      .role .btn{grid-column:1/-1;justify-self:start}
+      section{padding:84px 0}
+      .two{gap:44px}
+    }
+    @media (max-width:600px){
+      .wrap{width:min(1220px,100% - 32px)}
+      .concept .wrap{flex-direction:column;gap:4px}
+      .search{grid-template-columns:1fr}
+      .svc-grid,.steps{grid-template-columns:1fr}
+      .board{padding:20px;min-height:0;padding-bottom:120px}
+      .cand{grid-template-columns:auto 1fr;gap:12px}
+      .cand .match{grid-column:2;justify-self:start}
+      form.contact{grid-template-columns:1fr;padding:24px}
+      .foot{grid-template-columns:1fr}
+      .board .float{left:20px;right:20px;max-width:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="concept" role="note">
+    <div class="wrap">
+      <span>Concept website by Haythem Aljane. Corvane Talent is a fictional recruitment firm, and the roles and details below are placeholders.</span>
+      <a href="/#projects">Back to the portfolio</a>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="Corvane Talent, back to top">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0d1b2a"/><path d="M24 13a8 8 0 1 0 0 10" fill="none" stroke="#c6f36b" stroke-width="3.4" stroke-linecap="round"/></svg>
+        <span>Corvane Talent<small>Recruitment &amp; HR</small></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#process">How we work</a>
+        <a href="#roles">Open roles</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-ink">Hire with us</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow">Recruitment &amp; HR partner</span>
+          <h1>The right people, <em>in the right seats.</em></h1>
+          <p class="lead">We find, vet and onboard the people your business needs, then take care of the paperwork that comes with them: visas, contracts, payroll and a desk to work from.</p>
+          <form class="search" id="search" role="search">
+            <label><span>Role or skill</span><input id="s-q" name="q" placeholder="e.g. accountant, developer" autocomplete="off"></label>
+            <label><span>Area</span><select id="s-area" name="area"><option value="all">Any area</option><option value="finance">Finance</option><option value="tech">Technology</option><option value="ops">Operations</option><option value="sales">Sales</option></select></label>
+            <button class="btn btn-ink" type="submit">Find roles</button>
+          </form>
+          <p class="hero-note">Hiring? <a href="#contact" style="color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px">Tell us about the role</a> and we reply within one working day.</p>
+        </div>
+        <div class="board reveal" aria-hidden="true">
+          <div class="board-top"><b>Shortlist: Finance Manager</b><span class="pill">Example</span></div>
+          <div class="cand"><span class="avatar" style="background:#c6f36b">AL</span><div><b>Candidate A</b><small>9 years · audit &amp; reporting</small></div><span class="match">Strong fit</span></div>
+          <div class="cand"><span class="avatar" style="background:#9ee6d8">RK</span><div><b>Candidate B</b><small>7 years · FP&amp;A, ERP rollout</small></div><span class="match">Strong fit</span></div>
+          <div class="cand"><span class="avatar" style="background:#f3d27a">SM</span><div><b>Candidate C</b><small>6 years · treasury, team lead</small></div><span class="match" style="background:#e7ecf2">Good fit</span></div>
+          <div class="stage"><div class="on"></div><div class="on"></div><div class="on"></div><div></div><div></div></div>
+          <div class="stage-l"><span>Brief</span><span>Search</span><span>Shortlist</span><span>Interviews</span><span>Offer</span></div>
+          <div class="float"><b>Interviews next week</b>Three vetted candidates, each with a written summary.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="eyebrow">Services</span><h2>One partner for hiring <em>and everything after.</em></h2></div>
+          <p class="lead">Use one service or all of them. Every client gets a single contact person.</p>
+        </div>
+        <div class="svc-grid">
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Talent acquisition</h3><p>Full search for permanent roles, from writing the job brief to the signed offer.</p></article>
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 8.5l7 1-5 4.9 1.2 7L12 18l-6.2 3.4 1.2-7-5-4.9 7-1z"/></svg></div><h3>Executive search</h3><p>Discreet searches for senior and leadership roles, with in-depth references.</p></article>
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h3>Visa &amp; relocation</h3><p>Work permits, visas and moving support for people joining you from abroad.</p></article>
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><h3>Workspace solutions</h3><p>Ready-to-use desks and offices for new teams, so people can start on day one.</p></article>
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6.5 6.5 0 0 0-2.5-5.1"/></svg></div><h3>HR outsourcing</h3><p>Contracts, onboarding, policies and day-to-day HR, handled for you.</p></article>
+          <article class="svc reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg></div><h3>Payroll</h3><p>Monthly payroll, payslips and social security filings, on time every month.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="eyebrow">How we work</span><h2>From brief to <em>first day.</em></h2></div>
+          <p class="lead">A clear process, so you always know what happens next.</p>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><h3>Brief</h3><p>A 30-minute call to understand the role, the team and what success looks like.</p></div>
+          <div class="step reveal"><h3>Search</h3><p>We search our network and the market, and screen every candidate ourselves.</p></div>
+          <div class="step reveal"><h3>Shortlist</h3><p>You meet a short list of vetted people, each with a written summary.</p></div>
+          <div class="step reveal"><h3>Onboard</h3><p>We handle the offer, the contract and the paperwork, then check in after 90 days.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="roles" id="roles">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><span class="eyebrow" style="color:var(--lime)">Open roles</span><h2>Looking for <em>your next role?</em></h2></div>
+          <div class="chips" role="group" aria-label="Filter the roles">
+            <button class="chip" aria-pressed="true" data-a="all">All</button>
+            <button class="chip" aria-pressed="false" data-a="finance">Finance</button>
+            <button class="chip" aria-pressed="false" data-a="tech">Technology</button>
+            <button class="chip" aria-pressed="false" data-a="ops">Operations</button>
+            <button class="chip" aria-pressed="false" data-a="sales">Sales</button>
+          </div>
+        </div>
+        <div class="role-list" id="role-list">
+          <article class="role reveal" data-a="finance"><div><b>Finance Manager</b><small>Finance · Full time</small></div><span class="meta">Hybrid</span><span class="meta">Senior</span><button class="btn apply" data-role="Finance Manager">Apply</button></article>
+          <article class="role reveal" data-a="tech"><div><b>Full-stack Developer</b><small>Technology · Full time</small></div><span class="meta">Remote</span><span class="meta">Mid level</span><button class="btn apply" data-role="Full-stack Developer">Apply</button></article>
+          <article class="role reveal" data-a="ops"><div><b>HR Generalist</b><small>Operations · Full time</small></div><span class="meta">On site</span><span class="meta">Mid level</span><button class="btn apply" data-role="HR Generalist">Apply</button></article>
+          <article class="role reveal" data-a="sales"><div><b>Key Account Manager</b><small>Sales · Full time</small></div><span class="meta">Hybrid</span><span class="meta">Senior</span><button class="btn apply" data-role="Key Account Manager">Apply</button></article>
+          <article class="role reveal" data-a="tech"><div><b>UI/UX Designer</b><small>Technology · Contract</small></div><span class="meta">Remote</span><span class="meta">Mid level</span><button class="btn apply" data-role="UI/UX Designer">Apply</button></article>
+          <article class="role reveal" data-a="finance"><div><b>Payroll Specialist</b><small>Finance · Full time</small></div><span class="meta">On site</span><span class="meta">Junior</span><button class="btn apply" data-role="Payroll Specialist">Apply</button></article>
+          <p class="empty" id="empty" hidden>No roles match that search yet. Send us your CV and we will keep you in mind.</p>
+        </div>
+        <p class="roles-note">These roles are examples for this concept site.</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap two">
+        <div class="reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 style="margin-top:16px">Questions we <em>hear often.</em></h2>
+          <details open><summary>How long does a search take?</summary><p>Most searches reach a shortlist in two to three weeks. Senior roles can take longer.</p></details>
+          <details><summary>How do you charge?</summary><p>For permanent roles, a fee once the person starts. HR and payroll services are a fixed monthly price.</p></details>
+          <details><summary>What if the hire doesn't work out?</summary><p>If someone leaves in the first three months, we search again at no extra cost.</p></details>
+          <details><summary>Can you help people move from abroad?</summary><p>Yes. We handle work permits, visas and relocation for people joining from other countries.</p></details>
+        </div>
+        <form class="contact reveal" id="contact" novalidate>
+          <h3>Talk to us</h3>
+          <div class="seg" role="group" aria-label="I am"><button type="button" aria-pressed="true" data-who="employer">I'm hiring</button><button type="button" aria-pressed="false" data-who="candidate">I'm looking for work</button></div>
+          <div class="f"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f full" id="f-company"><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization"></div>
+          <div class="f full"><label for="c-role" id="l-role">Role you want to fill</label><input id="c-role" name="role"></div>
+          <div class="f full"><label for="c-msg">Message</label><textarea id="c-msg" name="message"></textarea></div>
+          <button class="btn btn-ink" type="submit">Send</button>
+          <p class="note" id="contact-note" role="status" aria-live="polite">Demo form: nothing is sent or stored.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a href="#top" class="logo"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c6f36b"/><path d="M24 13a8 8 0 1 0 0 10" fill="none" stroke="#0d1b2a" stroke-width="3.4" stroke-linecap="round"/></svg><span>Corvane Talent<small style="color:#8796a8">Recruitment &amp; HR</small></span></a>
+          <p style="font-size:.93rem;margin-top:18px;max-width:26em">Hiring, visas, workspace and HR, handled by one team.</p>
+        </div>
+        <div><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#process">How we work</a></li><li><a href="#roles">Open roles</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>hello@corvane.example (demo)</li><li>+00 000 000 000 (demo)</li><li><a href="#contact">Send a message</a></li></ul></div>
+      </div>
+      <div class="legal">
+        <span>Corvane Talent is a fictional recruitment firm. The roles and contact details are placeholders.</span>
+        <span>Concept website by Haythem Aljane</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function(){
+      var nav=document.getElementById('nav'),btn=document.getElementById('menu-btn');
+      btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close the menu':'Open the menu');});
+      document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');});});
+      var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>10)};onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+      var els=document.querySelectorAll('.reveal');
+      if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});els.forEach(function(el){io.observe(el)});}else{els.forEach(function(el){el.classList.add('in')});}
+      var toast=document.getElementById('toast'),timer;function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3400);}
+      var area='all',query='';
+      function filter(){var n=0;document.querySelectorAll('.role').forEach(function(r){var t=r.textContent.toLowerCase();var hit=(area==='all'||r.dataset.a===area)&&(!query||t.indexOf(query)>-1);r.hidden=!hit;if(hit)n++;});document.getElementById('empty').hidden=n>0;}
+      function setArea(a){area=a;document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.a===a)});document.getElementById('s-area').value=a;filter();}
+      document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){setArea(c.dataset.a)});});
+      document.getElementById('search').addEventListener('submit',function(e){e.preventDefault();query=document.getElementById('s-q').value.trim().toLowerCase();setArea(document.getElementById('s-area').value);document.getElementById('roles').scrollIntoView({behavior:'smooth'});});
+      var form=document.getElementById('contact'),who='employer';
+      function setWho(w){who=w;form.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.who===w)});document.getElementById('f-company').hidden=w!=='employer';document.getElementById('l-role').textContent=w==='employer'?'Role you want to fill':'Role you are looking for';}
+      form.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){setWho(b.dataset.who)});});
+      document.querySelectorAll('.apply').forEach(function(b){b.addEventListener('click',function(){setWho('candidate');form.querySelector('[name=role]').value=b.dataset.role;document.getElementById('contact').scrollIntoView({behavior:'smooth'});show('Tell us a little about yourself to apply for '+b.dataset.role+'.');});});
+      form.addEventListener('submit',function(e){e.preventDefault();var note=document.getElementById('contact-note'),name=form.querySelector('[name=name]').value.trim(),email=form.querySelector('[name=email]').value.trim();
+        if(!name||!/^\S+@\S+\.\S+$/.test(email)){note.className='note';note.textContent='Please add your name and a valid email.';return;}
+        note.className='note ok';note.textContent='Thanks, '+name+'. On a live site we would reply within one working day. This demo sends nothing.';form.reset();setWho(who);});
+    })();
+  </script>
+
+<a data-ha-seo href="https://haythemdev.site/#projects" title="More work by Haythem Aljane, remote web UI/UX designer" style="position:fixed;left:12px;bottom:12px;z-index:2147483647;font:500 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:rgba(8,8,8,.85);border:1px solid rgba(229,0,0,.65);padding:7px 12px;border-radius:999px;text-decoration:none;letter-spacing:.2px;box-shadow:0 4px 14px rgba(0,0,0,.35)">Demo by Haythem Aljane ↗</a>
+</body>
+
+</html>

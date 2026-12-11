@@ -97,9 +97,10 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
-        $mbs = \App\Models\Project::where('title', 'MBS Recruitment & HR Website')->firstOrFail();
-        $this->assertStringContainsString('not a client project', $mbs->description);
-        $this->assertNull($mbs->url);
+        $this->assertFalse(\App\Models\Project::where('title', 'like', 'MBS%')->exists());
+        $corvane = \App\Models\Project::where('title', 'Corvane Talent Recruitment & HR Website')->firstOrFail();
+        $this->assertStringContainsString('not a client project', $corvane->description);
+        $this->assertSame('/demos/corvane-talent/', $corvane->url);
         $terrasses = \App\Models\Project::where('title', 'like', 'Les Terrasses de Sax%')->firstOrFail();
         $this->assertStringContainsString('fictional guest house', $terrasses->details);
         $this->assertStringNotContainsString('unsolicited', $terrasses->details);

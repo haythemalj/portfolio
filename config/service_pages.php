@@ -146,10 +146,10 @@ return [
             'shop' => 'Si vous voulez aussi vendre en ligne.',
         ],
         'examples_title' => ['Exemples de', 'réalisations'],
-        'examples_intro' => 'Un site client et une démo de site vitrine de plusieurs pages.',
+        'examples_intro' => 'Deux démos de sites vitrines que j’ai conçues et développées.',
         'examples' => [
             ['title' => 'Darna Guest House', 'type' => 'Démo maison d’hôte', 'image' => '/images/projects/darna-guest-house.webp', 'url' => '/demos/darna-guest-house/', 'text' => 'Site de cinq pages pour une maison d\'hôte : chambres, galerie photo, barre de réservation et page contact.'],
-            ['title' => 'MBS Recruitment & HR', 'type' => 'Cabinet RH', 'image' => '/images/projects/mbs-recruitment.svg', 'url' => 'https://mbs.com.eg/', 'text' => null],
+            ['title' => 'Corvane Talent', 'type' => 'Démo cabinet RH', 'image' => '/images/projects/corvane-talent.webp', 'url' => '/demos/corvane-talent/', 'text' => 'Site d\'un cabinet de recrutement et RH fictif : services, offres d\'emploi filtrables et formulaire de contact.'],
         ],
         'faq_title' => ['Questions', 'fréquentes'],
         'faq' => [
