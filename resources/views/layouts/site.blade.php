@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large' }}">
 <meta name="author" content="{{ $brand ?? 'Haythem Aljane' }}">
 <link rel="canonical" href="{{ $canonical }}">
 @foreach(($alternates ?? []) as $hreflang => $href)
@@ -145,7 +145,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   <div class="wrap">
     <a class="brand notranslate" translate="no" href="{{ $home }}">HAYTHEM <span>ALJANE</span></a>
     <nav aria-label="{{ $ui['menu'] }}">
+      <a href="/services" @if(request()->is('services')) aria-current="page" @endif>Services</a>
       <a href="/#projects">Projects</a>
+      <a href="/shop" @if(request()->is('shop')) aria-current="page" @endif>Shop</a>
       <a href="/case-studies" @if(request()->is('case-studies')) aria-current="page" @endif>Case studies</a>
       <a href="/#contact" class="keep">Contact</a>
     </nav>
@@ -160,7 +162,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   <div class="wrap">
     <div>© {{ date('Y') }} Haythem Aljane · {{ $ui['tagline'] }}</div>
     <nav class="notranslate" translate="no">
-      <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/case-studies">{{ $ui['cases'] }}</a>
+      <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="/free-guide">Free guide</a><a href="/case-studies">{{ $ui['cases'] }}</a>
       {{-- Freelance platforms live here, away from the contact form. --}}
       @foreach(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url'])) as $link)
         <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>

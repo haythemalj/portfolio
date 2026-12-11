@@ -7,6 +7,7 @@
     ['admin.messages.index', 'Messages', 'fa-envelope', 'admin/messages*', $unreadCount ?: null],
     ['admin.projects.index', 'Projects', 'fa-layer-group', 'admin/projects*', null],
   ];
+  if ($me->canEdit()) { $nav[] = ['admin.leads.index', 'Guide sign-ups', 'fa-file-arrow-down', 'admin/leads*', null]; }
   if ($me->isOwner()) { $nav[] = ['admin.team.index', 'Team access', 'fa-user-group', 'admin/team*', null]; }
   $nav[] = ['admin.account.edit', 'Settings', 'fa-gear', 'admin/account*', null];
 @endphp

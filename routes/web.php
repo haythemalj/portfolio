@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ContactMessageAdminController;
 use App\Http\Controllers\Admin\ProjectAdminController;
 use App\Http\Controllers\Admin\TeamController;
+use App\Http\Controllers\Admin\LeadAdminController;
+use App\Http\Controllers\LeadController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\InviteController;
 use App\Http\Controllers\ContactController;
@@ -106,6 +108,21 @@ Route::get('/case-studies/{slug}', function (string $slug) {
     ]);
 })->where('slug', '[a-z0-9-]+')->name('case-studies.show');
 
+// Digital products and the full list of services.
+Route::get('/shop', function () {
+    return view('shop.index');
+})->name('shop');
+Route::get('/services', function () {
+    return view('services.catalog');
+})->name('services');
+
+// Free short e-book in exchange for an email (with consent). The download only
+// works through a signed, time-limited link.
+Route::get('/free-guide', [LeadController::class, 'show'])->name('free-guide.show');
+Route::post('/free-guide', [LeadController::class, 'store'])->middleware('throttle:5,1')->name('free-guide.store');
+Route::get('/free-guide/thanks/{lead}', [LeadController::class, 'thanks'])->middleware('signed')->name('free-guide.thanks');
+Route::get('/free-guide/download/{lead}', [LeadController::class, 'download'])->middleware(['signed', 'throttle:20,1'])->name('free-guide.download');
+
 Route::redirect('/about', '/cv');
 Route::get('/contact', function () {
     return redirect('/#contact');
@@ -120,6 +137,7 @@ Route::middleware(['auth', 'admin:viewer'])->prefix('admin')->name('admin.')->gr
     Route::get('/messages', [ContactMessageAdminController::class, 'index'])->name('messages.index');
     Route::get('/messages/{message}', [ContactMessageAdminController::class, 'show'])->name('messages.show');
     Route::get('/projects', [ProjectAdminController::class, 'index'])->name('projects.index');
+    Route::get('/leads', [LeadAdminController::class, 'index'])->middleware('admin:editor')->name('leads.index');
 
     // Account: every team member manages their own name, email and password.
     Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
@@ -137,6 +155,8 @@ Route::middleware(['auth', 'admin:viewer'])->prefix('admin')->name('admin.')->gr
     });
 
     Route::middleware('admin:owner')->group(function () {
+        Route::get('/leads/export', [LeadAdminController::class, 'export'])->name('leads.export');
+        Route::delete('/leads/{lead}', [LeadAdminController::class, 'destroy'])->name('leads.destroy');
         Route::get('/team', [TeamController::class, 'index'])->name('team.index');
         Route::post('/team', [TeamController::class, 'store'])->name('team.store');
         Route::put('/team/{member}', [TeamController::class, 'update'])->name('team.update');
