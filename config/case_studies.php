@@ -8,6 +8,39 @@
 
 return [
 
+    'lumen-website-kit' => [
+        'title' => 'Lumen: Website Kit for Local Businesses',
+        'seo_title' => 'Lumen Website Kit for Local Businesses | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Lumen, a 4-page Figma and HTML website kit for cafés, bakeries, salons and small shops, designed and built by Haythem Aljane.',
+        'tagline' => 'A Figma and HTML website template for local businesses, designed and built to sell.',
+        'image' => '/images/projects/lumen-website-kit.webp',
+        'demo' => '/demos/lumen-website-kit/',
+        'role' => 'Product idea, UI design, design system and front-end build',
+        'type' => 'Website template / small business',
+        'tools' => ['Figma', 'HTML', 'CSS', 'JavaScript', 'Design system'],
+        'challenge' => 'Small businesses want a site that feels premium, but they rarely have a designer. The goal was a template that a café or salon owner, or a freelancer working for one, can make their own in an afternoon without breaking the design.',
+        'approach' => [
+            'Four pages that cover what local businesses need most: who they are, what they sell, where to find them and how to book.',
+            'One header, one footer and one set of named styles, so a new brand colour or font changes every page at once.',
+            'A warm, calm look with one accent colour for actions, so the photos and the products stay in front.',
+            'Mobile layouts drawn for every page, not left to the browser: full-width buttons, a menu button and an easy form.',
+        ],
+        'built' => [
+            'Eight Figma layouts: Home, Menu, About and Contact, each for desktop (1440) and mobile (390).',
+            'Header and footer components, 11 colour styles and 14 text styles in Fraunces and Inter.',
+            'A ready HTML and CSS version with the same values as CSS variables, and a small script for the mobile menu.',
+            'Store visuals, a style guide and a quick-start guide for buyers.',
+        ],
+        'shows' => 'Product thinking for templates, a clean design system in Figma, and turning a design into tidy, responsive HTML and CSS.',
+        'note' => 'Ember & Oak, the café in the preview, is a made-up demo business. The photos are AI-generated placeholders, and the contact form sends nothing.',
+        'gallery' => [
+            ['src' => '/images/case-studies/lumen/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Lumen', 'caption' => 'The kit at a glance: a Figma file and HTML version with desktop and mobile layouts.', 'alt' => 'Lumen cover with a desktop and a mobile view of the Ember and Oak demo café home page'],
+            ['src' => '/images/case-studies/lumen/desktop-pages.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop pages', 'caption' => 'Home, Menu, About and Contact, sharing one header, footer and style set.', 'alt' => 'Four Lumen desktop page layouts side by side'],
+            ['src' => '/images/case-studies/lumen/mobile-pages.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Mobile pages', 'caption' => 'A phone layout for every page, with full-width buttons and a one-thumb form.', 'alt' => 'Four Lumen mobile page layouts side by side'],
+            ['src' => '/images/case-studies/lumen/style-guide.jpg', 'w' => 1275, 'h' => 1600, 'title' => 'Style guide', 'caption' => 'Named colour and text styles that match the CSS variables.', 'alt' => 'Lumen style guide with colour swatches and text styles'],
+        ],
+    ],
+
     'strikeline-game-ui' => [
         'title' => 'Strikeline: Mobile Shooter Game UI',
         'seo_title' => 'Strikeline Mobile Shooter Game UI | Game UI Case Study by Haythem Aljane',

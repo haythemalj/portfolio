@@ -273,6 +273,18 @@ class ProjectSeeder extends Seeder
                 'order' => 24,
             ],
             [
+                'title' => 'Lumen: Website Kit for Local Businesses',
+                'description' => 'Website template of my own for cafés, bakeries, salons and small shops: 4 pages in Figma and HTML, desktop and mobile.',
+                'details' => 'Lumen is a website kit I designed and built to sell as a template under AH Web Design. Home, Menu, About and Contact pages, each with a desktop and a mobile layout in Figma, reusable header and footer components, 11 colour styles and 14 text styles, plus a ready HTML and CSS version. The demo café, Ember & Oak, is made up, and the photos are AI-generated placeholders.',
+                'image' => '/images/projects/lumen-website-kit.webp',
+                'url' => '/demos/lumen-website-kit/',
+                'github_url' => null,
+                'technologies' => ['Figma', 'HTML', 'CSS', 'Template'],
+                'category' => 'design',
+                'featured' => true,
+                'order' => 25,
+            ],
+            [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax Guest House (Prototype)',
