@@ -46,7 +46,6 @@
 
   $ui = [
       'en' => ['packages' => ['Prices', 'for your site'], 'from' => 'from', 'more' => 'Digital services for small businesses', 'more_text' => 'I also design user interfaces, improve sites for Google and create logos and social media visuals.'],
-      'fr' => ['packages' => ['Tarifs', 'pour votre site'], 'from' => 'à partir de', 'more' => 'Services digitaux pour petites entreprises', 'more_text' => 'Je conçois aussi des interfaces (UI/UX), j’améliore le référencement Google et je crée logos et visuels pour vos réseaux sociaux.'],
   ][$lang];
 
   $faq = array_map(fn ($qa) => [$fill($qa[0]), $fill($qa[1])], $p['faq'] ?? []);
@@ -102,7 +101,7 @@
   'description' => $fill($p['description']),
   'canonical' => $url,
   'alternates' => $alternates,
-  'ogLocale' => $lang === 'fr' ? 'fr_FR' : 'en_US',
+  'ogLocale' => 'en_US',
   'schema' => $schema,
 ])
 
@@ -197,7 +196,7 @@
     <h2>{{ $ui['more'] }}</h2>
     <p>{{ $ui['more_text'] }}</p>
     <div class="svc-links">
-      <a href="{{ $home }}#services">{{ $lang === 'fr' ? 'Tous les services' : 'All services' }}</a>
+      <a href="{{ $home }}#services">All services</a>
       @foreach($siblings as $s)
         <a href="{{ $s['path'] }}">{{ $s['crumb'] }}</a>
       @endforeach

@@ -39,26 +39,25 @@ class SitePagesTest extends TestCase
         return rawurldecode(substr($location, strpos($location, '?text=') + 6));
     }
 
-    public function test_whatsapp_greets_haythem_in_each_language()
+    public function test_whatsapp_greets_haythem_in_english()
     {
-        $this->assertStringStartsWith('Bonjour Haythem, j\'ai vu votre site', $this->whatsappText('lang=fr'));
         $this->assertStringStartsWith('Hi Haythem, I saw your website', $this->whatsappText('lang=en'));
-        $this->assertStringStartsWith('Merhaba Haythem', $this->whatsappText('lang=tr'));
-        $this->assertStringStartsWith('مرحبًا هيثم', $this->whatsappText('lang=ar'));
+        // Old links with another language still get the English greeting.
         foreach (['en', 'fr', 'ar', 'tr'] as $lang) {
+            $this->assertStringStartsWith('Hi Haythem, I saw your website', $this->whatsappText('lang='.$lang));
             $this->assertStringNotContainsString('AH Web Design', $this->whatsappText('lang='.$lang));
         }
     }
 
     public function test_whatsapp_names_a_client_project_only_from_the_known_list()
     {
-        $this->assertStringContainsString('Je voudrais un site comme « Sushi by Skhiri ».', $this->whatsappText('lang=fr&project=sushi-by-skhiri'));
-        $this->assertSame($this->whatsappText('lang=fr'), $this->whatsappText('lang=fr&project=anything%20else'));
+        $this->assertStringContainsString('I would like a site like "Sushi by Skhiri".', $this->whatsappText('lang=en&project=sushi-by-skhiri'));
+        $this->assertSame($this->whatsappText('lang=en'), $this->whatsappText('lang=en&project=anything%20else'));
     }
 
     public function test_no_project_is_shown_as_client_work()
     {
-        foreach (['/fr' => 'Je veux un site comme celui-ci', '/' => 'I want a site like this'] as $url => $cta) {
+        foreach (['/' => 'I want a site like this'] as $url => $cta) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertStringNotContainsString('id="clientWork"', $html, $url);
             $this->assertStringNotContainsString('mbs.com.eg', $html, $url);
@@ -70,14 +69,9 @@ class SitePagesTest extends TestCase
             }
             $this->assertStringContainsString('The brands are my own ideas, not real clients.', $url === '/' ? $html : $this->get('/')->getContent());
             $this->assertStringContainsString($cta, $html, $url);
-            $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $concept, $url);
+            $this->assertStringContainsString('/whatsapp?lang=en&amp;project=darna-guest-house', $concept, $url);
             $this->assertStringNotContainsString('tutorial layout', $html, $url);
         }
-        $fr = $this->get('/fr')->getContent();
-        $this->assertStringContainsString('Maison d&#039;hôte', $fr);
-        $this->assertStringContainsString('Les marques sont mes propres idées, pas de vrais clients.', $fr);
-        $this->assertStringNotContainsString('Travail client', $fr);
-        $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="conceptWork"'));
         $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
         $this->assertStringContainsString('Final study project', $case);
         $this->assertStringNotContainsString('not commissioned by Visinova', $case);
@@ -153,16 +147,6 @@ class SitePagesTest extends TestCase
 
     public function test_hero_shows_prices_portrait_and_one_main_action()
     {
-        $fr = $this->get('/fr')->getContent();
-        $this->assertStringContainsString('Site vitrine dès 590', $fr);
-        $this->assertStringContainsString('Landing page dès 290', $fr);
-        $this->assertStringContainsString('En ligne en 5 à 15 jours', $fr);
-        $this->assertStringContainsString('src="/images/profile.webp"', $fr);
-        $this->assertStringContainsString('je réponds moi-même sous 24 h', $fr);
-        $this->assertStringContainsString('du monde entier, en français et en anglais', $fr);
-        $this->assertStringContainsString('Écrire sur WhatsApp', $fr);
-        $this->assertStringNotContainsString('CV (EN)', $fr);
-        $this->assertStringNotContainsString('Création de sites pour petites entreprises</span>', $fr);
         $en = $this->get('/')->getContent();
         $this->assertStringContainsString('Business website from €590', $en);
         $this->assertStringContainsString('Live in 5–15 days', $en);
@@ -171,7 +155,7 @@ class SitePagesTest extends TestCase
 
     public function test_pricing_has_one_button_per_plan_and_no_popular_badge()
     {
-        foreach (['/', '/fr', '/ar', '/tr'] as $url) {
+        foreach (['/'] as $url) {
             $html = $this->get($url)->getContent();
             $this->assertSame(3, substr_count($html, 'class="pr-btn"'), $url);
             $this->assertStringNotContainsString('pr-badge', $html, $url);
@@ -190,16 +174,12 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('Phone / WhatsApp: +33 6 12 34 56 78', $saved->message);
         $this->postJson('/contact', ['name' => 'Ana', 'email' => 'ana@example.com', 'phone' => '<script>', 'message' => 'x'])
             ->assertStatus(422);
-        $fr = $this->get('/fr')->getContent();
-        $this->assertStringContainsString('Réponse sous 24 h, devis gratuit, sans engagement.', $fr);
-        $this->assertStringContainsString('<span>Téléphone ou WhatsApp (facultatif)</span>', $fr);
-        $this->assertDoesNotMatchRegularExpression('/name="subject"[^>]*required/', $fr);
         $this->assertDoesNotMatchRegularExpression('/name="subject"[^>]*required/', $this->get('/')->getContent());
     }
 
     public function test_freelance_platforms_sit_in_the_footer()
     {
-        foreach (['/', '/fr'] as $url) {
+        foreach (['/', '/restaurant-websites'] as $url) {
             $html = $this->get($url)->getContent();
             $upwork = strpos($html, 'upwork.com');
             $this->assertNotFalse($upwork, $url);
@@ -211,7 +191,6 @@ class SitePagesTest extends TestCase
     {
         // #a3a3a3 on the #080808 background is about 7.9:1 (WCAG AA needs 4.5:1).
         $this->assertStringContainsString('--muted:#a3a3a3', $this->get('/')->getContent());
-        $this->assertStringContainsString('--muted:#a3a3a3', $this->get('/fr')->getContent());
     }
 
     public function test_whatsapp_number_is_the_turkish_business_line()
@@ -221,7 +200,7 @@ class SitePagesTest extends TestCase
 
     public function test_social_links_point_to_the_business_accounts()
     {
-        foreach (['/', '/cv', '/fr', '/ar', '/tr', '/case-studies'] as $url) {
+        foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertStringNotContainsString('facebook.com/haythem.aljane', $html, $url);
             $this->assertStringNotContainsString('instagram.com/haythem_alj', $html, $url);
@@ -233,7 +212,7 @@ class SitePagesTest extends TestCase
 
     public function test_new_tab_links_use_noopener()
     {
-        foreach (['/', '/cv', '/fr', '/ar', '/tr', '/case-studies'] as $url) {
+        foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             preg_match_all('/<a\b[^>]*target=["\']_blank["\'][^>]*>/i', $html, $links);
             foreach ($links[0] as $link) {
@@ -298,28 +277,7 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString("['about','experience','resume','certs','leadership']", $html);
     }
 
-    /** @dataProvider locales */
-    public function test_translated_pages_have_how_it_works($locale)
-    {
-        $html = $this->get('/'.$locale)->assertOk()->getContent();
-        $this->assertStringContainsString('id="process"', $html);
-        $this->assertSame(4, substr_count($html, 'class="card step"'));
-        $this->assertStringNotContainsString('href="/CV_Haythem_Aljane.pdf"', $html);
-        if ($locale === 'fr') {
-            // The French page is for business owners: no CV link.
-            $this->assertStringNotContainsString('href="/cv"', $html);
-        } else {
-            $this->assertStringContainsString('href="/cv"', $html);
-        }
-        if ($locale === 'ar') {
-            $this->assertStringContainsString('dir="rtl"', $html);
-        }
-    }
 
-    public function locales(): array
-    {
-        return [['fr'], ['ar'], ['tr']];
-    }
 
     public function test_sections_display_in_the_order_they_are_written()
     {
@@ -348,15 +306,11 @@ class SitePagesTest extends TestCase
     {
         $html = $this->get('/')->getContent();
         $this->assertSame(2, substr_count($html, 'reveal-stagger phone-swipe'));
-        foreach (['fr', 'ar', 'tr'] as $locale) {
-            // Projects and How it works become phone swipe rows; services stay a grid.
-            $this->assertSame(2, substr_count($this->get('/'.$locale)->getContent(), 'class="grid row-phone"'), $locale);
-        }
     }
 
     public function test_animations_respect_reduced_motion()
     {
-        foreach (['/', '/cv', '/fr', '/case-studies'] as $path) {
+        foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $path) {
             $this->assertStringContainsString('prefers-reduced-motion', $this->get($path)->getContent(), $path);
         }
     }
@@ -376,14 +330,6 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('<h3>5–15</h3>', $html);
     }
 
-    /** @dataProvider locales */
-    public function test_translated_pages_describe_the_same_service($locale)
-    {
-        $html = $this->get('/'.$locale)->getContent();
-        $this->assertStringContainsString('"name":"AH Web Design"', $html);
-        $this->assertStringContainsString('"alternateName":"Haythem Aljane, Web Design"', $html);
-        $this->assertStringNotContainsString('Game UI design', $html);
-    }
 
     public function test_contact_faq_is_english_only_and_only_on_the_homepage()
     {
@@ -438,14 +384,6 @@ class SitePagesTest extends TestCase
         }
         $language = collect($faq['items'])->firstWhere('q', 'Which languages can the site be in?');
         $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $language['a']);
-
-        foreach (['fr', 'ar', 'tr'] as $locale) {
-            $page = $this->get('/'.$locale)->assertOk()->getContent();
-            $this->assertStringNotContainsString('id="faq"', $page, $locale);
-            $this->assertStringNotContainsString('FAQPage', $page, $locale);
-            $this->assertStringNotContainsString('class="faq-item"', $page, $locale);
-            $this->assertStringNotContainsString('contact-pair', $page, $locale);
-        }
     }
 
     public function test_contact_faq_omits_a_missing_pricing_line_instead_of_failing()
@@ -500,17 +438,6 @@ class SitePagesTest extends TestCase
         $this->assertGreaterThanOrEqual(3, count($phrases));
     }
 
-    /** @dataProvider locales */
-    public function test_translated_why_list_speaks_to_business_owners($locale)
-    {
-        $why = config('landing.'.$locale.'.why');
-        $this->assertCount(5, $why);
-        foreach (['jeux', 'الألعاب', 'oyun'] as $gameWord) {
-            $this->assertStringNotContainsString($gameWord, implode(' ', $why));
-        }
-        $html = $this->get('/'.$locale)->getContent();
-        $this->assertStringContainsString(e($why[0]), $html);
-    }
 
     /** Service pages: one per kind of client, all in the sitemap, prices from config/pricing.php. */
     public function test_service_pages_render_with_live_prices_and_are_in_the_sitemap()
@@ -525,16 +452,47 @@ class SitePagesTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/:(landing|business|shop|fix|care)(_days)?\b/', strip_tags(preg_replace('#<script.*?</script>#s', '', $html)));
             $this->assertStringContainsString('<loc>https://haythemdev.site'.$page['path'].'</loc>', $sitemap);
         }
-        $this->get('/restaurant-websites')->assertSee('€290')->assertSee('hreflang="fr"', false);
-        $this->get('/fr/refonte-maintenance-site-internet')->assertSee('49')->assertSee('39');
+        $this->get('/restaurant-websites')->assertSee('€290')->assertDontSee('hreflang="fr"', false);
+        $this->assertSame(['en'], array_values(array_unique(array_column(config('service_pages'), 'lang'))));
     }
 
     public function test_old_render_address_redirects_to_the_real_domain()
     {
         config(['app.url' => 'https://haythemdev.site']);
-        $this->get('http://portfolio-h13d.onrender.com/fr?x=1')
+        $this->get('http://portfolio-h13d.onrender.com/cv?x=1')
             ->assertStatus(301)
-            ->assertRedirect('https://haythemdev.site/fr?x=1');
-        $this->get('https://haythemdev.site/fr')->assertOk();
+            ->assertRedirect('https://haythemdev.site/cv?x=1');
+        $this->get('https://haythemdev.site/cv')->assertOk();
+    }
+
+    /** The site is English only; visitors translate it with the globe button. */
+    public function test_site_is_english_only_and_old_language_addresses_redirect()
+    {
+        foreach ([
+            '/fr' => '/', '/ar' => '/', '/tr' => '/',
+            '/fr/creation-site-internet-restaurant' => '/restaurant-websites',
+            '/fr/creation-site-vitrine' => '/#services',
+            '/fr/refonte-maintenance-site-internet' => '/#services',
+        ] as $old => $new) {
+            $this->get($old)->assertStatus(301)->assertRedirect($new);
+        }
+        $sitemap = file_get_contents(public_path('sitemap.xml'));
+        $this->assertDoesNotMatchRegularExpression('#haythemdev\.site/(fr|ar|tr)(/|<)#', $sitemap);
+        foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('<html lang="en"', $html, $url);
+            $this->assertStringNotContainsString('hreflang="fr"', $html, $url);
+            $this->assertStringNotContainsString('href="/fr"', $html, $url);
+            $this->assertStringNotContainsString('href="/ar"', $html, $url);
+            $this->assertStringNotContainsString('href="/tr"', $html, $url);
+        }
+        // Automatic translation stays available, French, Arabic and Turkish included.
+        $home = $this->get('/')->getContent();
+        $this->assertStringContainsString('id="lswBtn"', $home);
+        foreach (['fr', 'ar', 'tr', 'de'] as $code) {
+            $this->assertStringContainsString('data-lsw-auto="'.$code.'"', $home);
+        }
+        $this->assertStringNotContainsString('data-lsw-native="fr"', $home);
+        $this->assertNull(config('landing'));
     }
 }

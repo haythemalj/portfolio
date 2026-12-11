@@ -61,7 +61,7 @@
     @empty
       <div class="empty"><i class="fa-solid fa-language"></i>No data yet</div>
     @endforelse
-    <p class="small muted">Pages read in English, Français, العربية or Türkçe, plus languages picked in the automatic translation menu.</p>
+    <p class="small muted">The site is in English. Other languages here are the ones visitors picked in the automatic translation menu (older visits may also show the former French, Arabic and Turkish pages).</p>
   </div>
 </div>
 

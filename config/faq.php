@@ -3,7 +3,7 @@
 /*
 | Questions beside the homepage contact form.
 | Answers are assembled in App\Support\Faq from the English homepage and
-| config/pricing.php. The French, Arabic, and Turkish pages do not include this FAQ.
+| config/pricing.php.
 */
 
 return [

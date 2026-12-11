@@ -35,7 +35,7 @@ class HiddenDemoTest extends TestCase
         $this->assertNotNull($project);
         $this->assertFalse($project->active);
         $this->assertNull($project->github_url);
-        foreach (['/', '/fr', '/ar', '/tr', '/case-studies'] as $url) {
+        foreach (['/', '/restaurant-websites', '/case-studies'] as $url) {
             $this->assertStringNotContainsString('Terrasses', $this->get($url)->assertOk()->getContent(), $url);
         }
         $this->assertStringNotContainsString('Terrasses', file_get_contents(public_path('sitemap.xml')));
@@ -46,10 +46,21 @@ class HiddenDemoTest extends TestCase
         $this->assertTrue($project->fresh()->active);
     }
 
+    public function test_renamed_terrasses_card_keeps_the_owner_show_hide_choice()
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\Project::create(['user_id' => $user->id, 'title' => 'Les Terrasses de Sax — maison d\'hôte (prototype)', 'description' => 'Maison d\'hôtes fictive.', 'active' => true, 'seeded' => true]);
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+        $this->assertSame(1, \App\Models\Project::where('title', 'like', 'Les Terrasses de Sax%')->count());
+        $card = \App\Models\Project::where('title', 'Les Terrasses de Sax Guest House (Prototype)')->firstOrFail();
+        $this->assertTrue($card->active);
+        $this->assertStringStartsWith('Fictional guest house.', $card->description);
+    }
+
     public function test_no_page_or_sitemap_links_to_a_hidden_demo()
     {
         $sources = [file_get_contents(public_path('sitemap.xml'))];
-        foreach (['/', '/fr', '/ar', '/tr', '/cv', '/case-studies'] as $url) {
+        foreach (['/', '/restaurant-websites', '/cv', '/case-studies'] as $url) {
             $sources[] = $this->get($url)->assertOk()->getContent();
         }
         foreach ($sources as $html) {

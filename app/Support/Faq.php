@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Log;
 
 /**
  * Homepage contact-form FAQ. Answers are built from the English homepage
- * and the English price list. The /fr, /ar, and /tr pages do not use it.
+ * and the English price list.
  */
 class Faq
 {

@@ -41,16 +41,10 @@ Route::post('/chat', [ChatController::class, 'reply'])->middleware('throttle:20,
 Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
     $greetings = [
         'en' => 'Hi Haythem, I saw your website and would like to talk about a project.',
-        'fr' => 'Bonjour Haythem, j\'ai vu votre site et j\'aimerais parler d\'un projet.',
-        'ar' => 'مرحبًا هيثم، رأيت موقعك وأودّ التحدث معك عن مشروع.',
-        'tr' => 'Merhaba Haythem, web sitenizi gördüm ve bir proje hakkında konuşmak istiyorum.',
     ];
     // From a client-work card ("I want a site like this"): names the project.
     $likeProject = [
         'en' => 'I would like a site like ":name".',
-        'fr' => 'Je voudrais un site comme « :name ».',
-        'ar' => 'أريد موقعًا مثل «:name».',
-        'tr' => '":name" gibi bir site istiyorum.',
     ];
     $lang = array_key_exists($request->query('lang'), $greetings) ? $request->query('lang') : 'en';
     $text = $greetings[$lang];
@@ -88,14 +82,14 @@ foreach (config('service_pages', []) as $serviceSlug => $servicePage) {
     })->name('service.'.$serviceSlug);
 }
 
-// Localized landing pages (French, Arabic, Turkish). Text lives in config/landing.php.
-Route::get('/{locale}', function (string $locale) {
-    return view('landing', [
-        'locale' => $locale,
-        'copy' => config('landing.'.$locale),
-        'studies' => config('case_studies'),
-    ]);
-})->where('locale', 'fr|ar|tr')->name('landing.locale');
+// The site is English only. Old French, Arabic and Turkish addresses send
+// visitors (and search engines) to the matching English page.
+Route::permanentRedirect('/fr', '/');
+Route::permanentRedirect('/ar', '/');
+Route::permanentRedirect('/tr', '/');
+Route::permanentRedirect('/fr/creation-site-internet-restaurant', '/restaurant-websites');
+Route::permanentRedirect('/fr/creation-site-vitrine', '/#services');
+Route::permanentRedirect('/fr/refonte-maintenance-site-internet', '/#services');
 
 // Case studies: one page per selected project, content in config/case_studies.php.
 Route::get('/case-studies', function () {

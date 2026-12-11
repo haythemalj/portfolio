@@ -81,9 +81,8 @@ class TrackPageView
 
     private function localeFor(Request $request): string
     {
-        $first = strtolower(explode('/', trim($request->path(), '/'))[0] ?? '');
-
-        return in_array($first, ['fr', 'ar', 'tr'], true) ? $first : 'en';
+        // The site is English only; translation is tracked separately (googtrans).
+        return 'en';
     }
 
     private static function translatedTo(Request $request): ?string

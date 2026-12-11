@@ -1,16 +1,11 @@
 @php
   $siteUrl = rtrim(config('app.url'), '/');
-  $lang = $lang ?? 'en';
+  $lang = 'en';
   $ogImage = $ogImage ?? '/images/og-cover.jpg';
   if (\Illuminate\Support\Str::endsWith($ogImage, '.svg')) { $ogImage = '/images/og-cover.jpg'; }
-  $rtl = $lang === 'ar';
-  $home = $lang === 'en' ? '/' : '/'.$lang;
-  $ui = [
-    'en' => ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Digital services for small businesses · remote, worldwide'],
-    'tr' => ['menu' => 'Ana menü', 'services' => 'Hizmetler', 'projects' => 'Projeler', 'contact' => 'İletişim', 'home' => 'Ana sayfa', 'cases' => 'Vaka çalışmaları (EN)', 'tagline' => 'Küçük işletmeler için dijital hizmetler · uzaktan'],
-    'fr' => ['menu' => 'Menu principal', 'services' => 'Services', 'projects' => 'Projets', 'contact' => 'Contact', 'home' => 'Accueil', 'cases' => 'Études de cas (EN)', 'tagline' => 'Services digitaux pour petites entreprises · à distance'],
-    'ar' => ['menu' => 'القائمة الرئيسية', 'services' => 'الخدمات', 'projects' => 'المشاريع', 'contact' => 'تواصل', 'home' => 'الرئيسية', 'cases' => 'دراسات الحالة (EN)', 'tagline' => 'خدمات رقمية للمشاريع الصغيرة · عن بُعد'],
-  ][$lang] ?? null;
+  $rtl = false;
+  $home = '/';
+  $ui = ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Digital services for small businesses · remote, worldwide'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $lang }}" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
@@ -150,16 +145,9 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   <div class="wrap">
     <a class="brand notranslate" translate="no" href="{{ $home }}">HAYTHEM <span>ALJANE</span></a>
     <nav aria-label="{{ $ui['menu'] }}">
-      @if($lang === 'en')
-        <a href="/#projects">Projects</a>
-        <a href="/case-studies" @if(request()->is('case-studies')) aria-current="page" @endif>Case studies</a>
-        <a href="/#contact" class="keep">Contact</a>
-      @else
-        <a href="{{ $home }}#services">{{ $ui['services'] }}</a>
-        <a href="{{ $home }}#projects">{{ $ui['projects'] }}</a>
-        <a href="{{ $home }}#contact" class="keep">{{ $ui['contact'] }}</a>
-        <a href="/" class="lang notranslate" translate="no" hreflang="en" lang="en">EN</a>
-      @endif
+      <a href="/#projects">Projects</a>
+      <a href="/case-studies" @if(request()->is('case-studies')) aria-current="page" @endif>Case studies</a>
+      <a href="/#contact" class="keep">Contact</a>
     </nav>
   </div>
 </header>
@@ -173,9 +161,6 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
     <div>© {{ date('Y') }} Haythem Aljane · {{ $ui['tagline'] }}</div>
     <nav class="notranslate" translate="no">
       <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/case-studies">{{ $ui['cases'] }}</a>
-      @foreach(['en' => 'English', 'fr' => 'Français', 'ar' => 'العربية', 'tr' => 'Türkçe'] as $code => $name)
-        @if($code !== $lang)<a href="{{ $code === 'en' ? '/' : '/'.$code }}" hreflang="{{ $code }}" lang="{{ $code }}">{{ $name }}</a>@endif
-      @endforeach
       {{-- Freelance platforms live here, away from the contact form. --}}
       @foreach(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url'])) as $link)
         <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>

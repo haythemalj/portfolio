@@ -1,16 +1,13 @@
 {{-- Featured project cards. Client work is config/client_work.php. Concept
      projects are config/concept_work.php. Each card ends with a WhatsApp
      button that names the project in the pre-filled message.
-     Usage: @include('partials.client-work', ['cwLang' => 'fr', 'cwItems' => config('client_work'), 'cwId' => 'clientWork', 'cwHeading' => 'Travail client']) --}}
+     Usage: @include('partials.client-work', ['cwLang' => 'en', 'cwItems' => config('client_work'), 'cwId' => 'clientWork', 'cwHeading' => 'Client work']) --}}
 @php
   $cwl = $cwLang ?? 'en';
   $cwItems = $cwItems ?? config('client_work');
   $cwId = $cwId ?? 'clientWork';
   $cwText = [
     'en' => ['view' => 'View the site', 'cta' => 'I want a site like this', 'result' => 'Result'],
-    'fr' => ['view' => 'Voir le site', 'cta' => 'Je veux un site comme celui-ci', 'result' => 'Résultat'],
-    'ar' => ['view' => 'شاهد الموقع', 'cta' => 'أريد موقعًا مثل هذا', 'result' => 'النتيجة'],
-    'tr' => ['view' => 'Siteyi gör', 'cta' => 'Bunun gibi bir site istiyorum', 'result' => 'Sonuç'],
   ][$cwl] ?? null;
   $cwWa = '<svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.33 4 14.9c0 2.3.66 4.45 1.82 6.28L4 29l8.05-1.78a12.2 12.2 0 0 0 3.99.67C22.68 27.9 28 22.56 28 16S22.68 3 16.04 3zm5.4 15.3c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.48.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>';
 @endphp
