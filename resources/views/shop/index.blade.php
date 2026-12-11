@@ -1,0 +1,94 @@
+@php
+  // Digital products. Data in config/products.php. A product's buy button shows
+  // only once its 'buy_url' (a payment link) is set; until then it says "Coming soon".
+  $siteUrl = rtrim(config('app.url'), '/');
+  $cur = config('products.currency', '$');
+  $items = config('products.items', []);
+  $schema = [
+      '@context' => 'https://schema.org',
+      '@type' => 'ItemList',
+      'name' => 'AH Web Design shop',
+      'itemListElement' => array_values(array_map(fn ($p, $i) => [
+          '@type' => 'ListItem',
+          'position' => $i + 1,
+          'item' => [
+              '@type' => 'Product',
+              'name' => $p['name'].': '.$p['type'],
+              'description' => $p['tagline'],
+              'image' => $siteUrl.$p['image'],
+              'url' => $siteUrl.$p['page'],
+              'brand' => ['@type' => 'Brand', 'name' => 'AH Web Design'],
+              'offers' => ['@type' => 'Offer', 'price' => (string) ($p['launch_price'] ?? $p['price']), 'priceCurrency' => 'USD', 'url' => $siteUrl.$p['page']],
+          ],
+      ], $items, array_keys(array_values($items)))),
+  ];
+@endphp
+@extends('layouts.site', [
+  'title' => 'Shop: Website Kits, Templates and Guides | AH Web Design',
+  'description' => 'Website kits, WordPress and Shopify templates, Canva packs, a freelancer toolkit and an e-book by AH Web Design. One-time price, instant download.',
+  'canonical' => $siteUrl.'/shop',
+  'schema' => $schema,
+  'ogImage' => '/images/projects/lumen-website-kit.webp',
+])
+
+@section('content')
+<style>
+.shop-grid{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.prod{display:flex;flex-direction:column}
+.prod .type{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 6px}
+.prod h3{margin:0 0 8px}
+.prod ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.9rem}
+.prod ul li{margin:3px 0}
+.prod .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px}
+.prod .price{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;color:#fff;letter-spacing:1px;line-height:1}
+.prod .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.prod .price s{font-family:'Outfit',sans-serif;font-size:1rem;color:var(--muted);letter-spacing:0;margin-left:4px}
+.btn-sm{height:40px;padding:0 16px;font-size:.88rem}
+.btn-soon{background:#1d1d1d;color:#bdbdbd;border:1px dashed #4a4a4a;cursor:not-allowed}
+.shop-free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+</style>
+<div class="wrap">
+  <section class="hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Shop</span></nav>
+    <span class="kicker">AH Web Design shop</span>
+    <h1>Templates and kits <span>made to sell for you</span></h1>
+    <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, Canva packs and guides I designed for small businesses and freelancers. One-time price, instant download, no subscription.</p>
+  </section>
+
+  <section>
+    <div class="grid shop-grid">
+      @foreach($items as $slug => $p)
+        <article class="card prod" id="{{ $slug }}">
+          <a class="thumb" href="{{ $p['page'] }}"><img src="{{ $p['image'] }}" alt="{{ $p['name'] }}, {{ $p['type'] }}" loading="lazy" decoding="async" width="1200" height="750"></a>
+          <p class="type">{{ $p['type'] }}</p>
+          <h3>{{ $p['name'] }}</h3>
+          <p>{{ $p['tagline'] }}</p>
+          <ul>@foreach($p['includes'] as $inc)<li>{{ $inc }}</li>@endforeach</ul>
+          <div class="foot">
+            <span class="price">@if(!empty($p['launch_price'])){{ $cur }}{{ $p['launch_price'] }} <s>{{ $cur }}{{ $p['price'] }}</s>@else{{ $cur }}{{ $p['price'] }}@endif</span>
+            <span class="acts">
+              <a class="btn btn-ghost btn-sm" href="{{ $p['page'] }}">View details</a>
+              @if(!empty($p['buy_url']))
+                <a class="btn btn-primary btn-sm" href="{{ $p['buy_url'] }}" target="_blank" rel="noopener noreferrer">Buy now</a>
+              @else
+                <span class="btn btn-soon btn-sm" aria-disabled="true" data-buy="{{ $slug }}">{{ $p['soon_note'] ?? 'Coming soon' }}</span>
+              @endif
+            </span>
+          </div>
+        </article>
+      @endforeach
+    </div>
+    <p class="note" style="margin-top:18px">Prices are in US dollars. Need a custom version of a template for your business? <a href="/#contact" style="color:#fff;text-decoration:underline">Send me a message</a>.</p>
+  </section>
+
+  <section>
+    <div class="card shop-free">
+      <div>
+        <h3 style="margin:0 0 6px">Free: the short version of Found</h3>
+        <p>Seven quick wins to get more customers from your website, in a short PDF.</p>
+      </div>
+      <a class="btn btn-primary" href="/free-guide">Get the free guide</a>
+    </div>
+  </section>
+</div>
+@endsection
