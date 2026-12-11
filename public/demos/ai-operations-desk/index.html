@@ -22,70 +22,91 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "AI Operations Desk: 24-Agent Team", "description": "A one-person company run by a team of 24 AI agents, with a live control desk to assign work, follow results, and talk with each agent.", "url": "https://haythemdev.site/demos/ai-operations-desk/", "image": "https://haythemdev.site/images/og-cover.jpg", "author": {"@type": "Person", "@id": "https://haythemdev.site/#person", "name": "Haythem Aljane", "url": "https://haythemdev.site/"}, "isPartOf": {"@id": "https://haythemdev.site/#website"}, "keywords": "Claude Code, AI Agents, Laravel, JavaScript, Gmail API, QuickBooks API"}</script>
 
   <meta name="description" content="A one-person company run by a team of 24 AI agents, with a live control desk to assign work, follow results, and talk with each agent.">
-  <style>
-    :root{--bg:#0f1720;--side:#141f2b;--card:#18263a;--card2:#1f2f45;--line:#2a3c55;--ink:#e8eef5;--muted:#8a9bb0;--blue:#7cc4ff;--green:#4ade80;--amber:#fbbf24;--red:#f87171}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-    button,input,select,textarea{font:inherit}
-    .app{min-height:100vh;display:grid;grid-template-columns:230px 1fr}
-    aside{background:var(--side);padding:24px 16px;border-right:1px solid var(--line)}
-    .logo{font-size:1.25rem;font-weight:800;margin:0 10px 26px}
-    .logo span{color:var(--blue)}
-    nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:4px;cursor:pointer}
-    nav a.active,nav a:hover{background:#1f3a52;color:var(--blue);font-weight:700}
-    nav a b{margin-left:auto;font-size:.7rem;background:var(--amber);color:#1a1300;border-radius:99px;padding:1px 7px}
-    .rule{margin-top:26px;padding:14px;border-radius:10px;background:#1a2838;color:var(--muted);font-size:.78rem}
-    .rule strong{display:block;color:var(--ink);margin-bottom:4px}
-    main{padding:28px clamp(16px,4vw,56px);max-width:1200px;width:100%}
-    .banner{background:#1f3a52;border:1px solid #2c5373;color:#cfe7ff;border-radius:10px;padding:10px 14px;font-size:.8rem;margin-bottom:22px}
-    h1{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 4px;letter-spacing:-.02em}
-    .sub{color:var(--muted);margin:0 0 22px}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
-    .stat{background:var(--card);border-radius:12px;padding:14px 16px}
-    .stat small{color:var(--muted)}
-    .stat strong{display:block;font-size:1.6rem}
-    h2{font-size:1rem;margin:26px 0 12px}
-    .agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-    .agent{background:var(--card);border-radius:12px;padding:14px;border:1px solid transparent}
-    .agent.off{opacity:.55}
-    .agent-head{display:flex;align-items:center;gap:8px;font-weight:700}
-    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
-    .agent.off .dot{background:#5b6b80}
-    .agent.busy .dot{background:var(--amber);animation:pulse 1s infinite}
-    @keyframes pulse{50%{opacity:.3}}
-    .agent p{color:var(--muted);font-size:.8rem;margin:6px 0 10px;min-height:2.4em}
-    .agent .tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
-    .tag{font-size:.65rem;background:var(--card2);color:#c9d4e1;border-radius:99px;padding:2px 8px}
-    .row{display:flex;gap:8px;align-items:center}
-    .btn{border:0;border-radius:8px;background:var(--blue);color:#06233a;font-weight:700;padding:8px 12px;cursor:pointer}
-    .btn:hover{filter:brightness(1.1)}
-    .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-    .btn.green{background:var(--green);color:#052e16}
-    .btn.red{background:transparent;border:1px solid var(--red);color:var(--red)}
-    .btn:disabled{opacity:.4;cursor:not-allowed}
-    .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-    form.ask{display:grid;grid-template-columns:180px 1fr auto;gap:8px;background:var(--card);padding:12px;border-radius:12px}
-    form.ask select,form.ask input{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 10px}
-    .feed{display:grid;gap:8px}
-    .item{background:var(--card);border-radius:10px;padding:12px 14px;border-left:3px solid var(--blue)}
-    .item.need{border-left-color:var(--amber)}
-    .item.ok{border-left-color:var(--green)}
-    .item.no{border-left-color:var(--red)}
-    .meta{display:flex;gap:10px;font-size:.72rem;color:var(--muted);margin-bottom:4px}
-    .meta b{color:var(--blue)}
-    .item .actions{margin-top:10px}
-    .empty{color:var(--muted);font-size:.85rem;padding:14px;background:var(--card);border-radius:10px}
-    .page{display:none}.page.show{display:block}
-    footer{color:#5f7189;font-size:.72rem;margin-top:32px}
-    @media(max-width:860px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;z-index:3;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}.logo{margin:0;font-size:1rem}nav{display:flex;gap:2px}nav a{padding:8px;margin:0;font-size:.8rem}.rule{display:none}.stats{grid-template-columns:repeat(2,1fr)}form.ask{grid-template-columns:1fr}}
-    @media(max-width:420px){nav a span.lbl{display:none}}
-    @media(prefers-reduced-motion:reduce){.agent.busy .dot{animation:none}}
-  </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--side:#0b0e17;--card:rgba(255,255,255,.035);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--ink:#eef0f6;--muted:#8b91a7;--blue:#8ab4ff;--violet:#a78bfa;--green:#4ade80;--amber:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(700px 400px at 20% 110%,rgba(138,180,255,.1),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.55 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+aside{background:rgba(11,14,23,.75);backdrop-filter:blur(14px);padding:26px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0 10px 30px}
+.logo i{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 200deg,var(--violet),var(--blue),var(--green),var(--violet));box-shadow:0 0 24px rgba(167,139,250,.5)}
+.logo span{color:var(--violet)}
+nav a{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:10px;color:var(--muted);text-decoration:none;margin-bottom:4px;cursor:pointer;font-weight:500;border:1px solid transparent;transition:background .2s,color .2s}
+nav a:hover{background:var(--card2);color:var(--ink)}
+nav a.active{background:linear-gradient(90deg,rgba(167,139,250,.18),rgba(167,139,250,.04));border-color:rgba(167,139,250,.25);color:#fff}
+nav a b{margin-left:auto;font:500 11px 'Geist Mono',monospace;background:var(--amber);color:#1a1300;border-radius:99px;padding:2px 8px}
+.rule{margin-top:auto;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.rule strong{display:block;color:var(--ink);margin-bottom:6px;font-size:14px}
+main{padding:28px clamp(16px,4vw,56px) 60px;max-width:1240px;width:100%}
+.banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);color:#c9cde0;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:34px}
+.banner a{color:var(--violet);margin-left:auto}
+.live{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(74,222,128,.15)}
+.eyebrow{font:500 12px 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--violet);margin:0 0 10px}
+h1{font-size:clamp(28px,3.8vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.035em;font-weight:600}
+h1 span{background:linear-gradient(90deg,var(--violet),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 0 28px;font-size:16px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.2),transparent 70%)}
+.stat small{color:var(--muted);font-size:13px}
+.stat strong{display:block;font:500 34px/1.2 'Geist Mono',monospace;letter-spacing:-.04em;margin-top:6px}
+.stat:nth-child(3) strong{color:var(--amber)}
+.stat:nth-child(2) strong{color:var(--green)}
+h2{font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:34px 0 14px}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.agent{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.agent:hover{border-color:rgba(167,139,250,.35);transform:translateY(-2px)}
+.agent.off{opacity:.5}
+.agent-head{display:flex;align-items:center;gap:10px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 10px rgba(74,222,128,.6)}
+.agent.off .dot{background:#5b6276;box-shadow:none}
+.agent.busy .dot{background:var(--amber);box-shadow:0 0 10px rgba(251,191,36,.7);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.agent p{color:var(--muted);font-size:13px;margin:8px 0 12px;min-height:2.6em}
+.agent .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.tag{font:500 11px 'Geist Mono',monospace;background:var(--card2);color:#c9cde0;border-radius:6px;padding:3px 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;background:#fff;color:#0b0e17;font-weight:600;min-height:40px;padding:0 16px;cursor:pointer;transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(.92)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line);color:var(--ink)}
+.btn.green{background:var(--green);color:#052e16}
+.btn.red{background:transparent;border:1px solid rgba(248,113,113,.6);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.quick .btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:999px}
+.quick .btn:hover{border-color:rgba(167,139,250,.5);filter:none}
+form.ask{display:grid;grid-template-columns:200px 1fr auto;gap:8px;background:var(--card);border:1px solid var(--line);padding:10px;border-radius:16px}
+form.ask select,form.ask input{background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 12px}
+form.ask .btn{background:linear-gradient(135deg,var(--violet),var(--blue));color:#0b0e17;min-height:44px;padding:0 22px}
+.feed{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative;padding-left:20px}
+.item::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--blue)}
+.item.need::before{background:var(--amber)}
+.item.ok::before{background:var(--green)}
+.item.no::before{background:var(--red)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font:500 12px 'Geist Mono',monospace;color:var(--muted);margin-bottom:6px}
+.meta b{color:var(--violet);font-weight:500}
+.item .actions{margin-top:12px}
+.empty{color:var(--muted);font-size:14px;padding:18px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.page{display:none}.page.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+footer{color:#5d6378;font-size:12px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:sticky;top:0;height:auto;z-index:3;padding:10px 12px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}.logo{margin:0;font-size:16px}nav{display:flex;gap:2px}nav a{min-height:40px;padding:0 10px;margin:0;font-size:13px}.rule{display:none}.stats{grid-template-columns:repeat(2,1fr)}form.ask{grid-template-columns:1fr}.banner a{margin-left:0}}
+@media(max-width:480px){nav a span.lbl{display:none}.stat strong{font-size:28px}body [data-ha-seo]{font-size:11px!important;padding:5px 10px!important;left:8px!important;bottom:8px!important;box-shadow:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+
 <div class="app">
   <aside>
-    <div class="logo">Agent<span>Desk</span></div>
+    <div class="logo"><i aria-hidden="true"></i>Agent<span>Desk</span></div>
     <nav>
       <a data-page="desk" class="active">▦ <span class="lbl">Desk</span></a>
       <a data-page="agents">◎ <span class="lbl">Agents</span></a>
@@ -96,9 +117,10 @@
   </aside>
 
   <main>
-    <div class="banner">Demo with sample data. No real email, accounts or money are connected. Your changes stay in this browser.</div>
+    <div class="banner"><span class="live"></span>Concept website by Haythem Aljane, with sample data. No real email, accounts or money are connected, and your changes stay in this browser. <a href="/#projects">Back to the portfolio</a></div>
 
     <section class="page show" id="p-desk">
+      <p class="eyebrow">Operations desk</p>
       <h1>Good morning. <span id="onCount">0</span> agents on duty.</h1>
       <p class="sub">Send a request to any agent. Results come back here; anything outward-facing goes to Approvals.</p>
       <div class="stats">

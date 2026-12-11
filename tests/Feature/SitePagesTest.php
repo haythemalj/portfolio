@@ -240,8 +240,8 @@ class SitePagesTest extends TestCase
     {
         $html = file_get_contents(public_path('demos/react-store/index.html'));
         $this->assertStringNotContainsString('Aljane', $html);
-        $this->assertStringContainsString('Démo · AH Web Design', $html);
-        $this->assertStringContainsString('aria-label="Trier les produits"', $html);
+        $this->assertStringContainsString('Demo · AH Web Design', $html);
+        $this->assertStringContainsString('aria-label="Sort products"', $html);
     }
 
     public function test_sitemap_lists_cv()
