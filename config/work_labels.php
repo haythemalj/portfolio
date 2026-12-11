@@ -23,10 +23,10 @@ return [
     ],
 
     'concept_note' => [
-        'en' => 'Unofficial redesign concepts I built to show what\'s possible for local businesses. Not commissioned by the brands shown.',
-        'fr' => 'Concepts de refonte non officiels, réalisés pour montrer ce qui est possible pour des commerces locaux. Non commandés par les marques présentées.',
-        'ar' => 'أفكار إعادة تصميم غير رسمية بنيتها لأظهر ما يمكن للمشاريع المحلية. لم تكلّفني بها العلامات المعروضة.',
-        'tr' => 'Yerel işletmeler için nelerin mümkün olduğunu göstermek üzere yaptığım resmi olmayan yeniden tasarım konseptleri. Gösterilen markalar tarafından sipariş edilmedi.',
+        'en' => 'Concept projects I designed myself to show what I can build for small businesses. The brands are my own ideas, not real clients.',
+        'fr' => 'Projets concept que j\'ai conçus moi-même pour montrer ce que je peux créer pour les petites entreprises. Les marques sont mes propres idées, pas de vrais clients.',
+        'ar' => 'مشاريع مفاهيمية صمّمتها بنفسي لأُظهر ما يمكنني إنجازه للمشاريع الصغيرة. هذه العلامات من أفكاري الخاصة وليست عملاء حقيقيين.',
+        'tr' => 'Küçük işletmeler için neler yapabileceğimi göstermek amacıyla kendim tasarladığım konsept projeler. Markalar benim kendi fikirlerim, gerçek müşteriler değil.',
     ],
 
 ];

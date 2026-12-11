@@ -75,7 +75,7 @@ class SitePagesTest extends TestCase
             foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova'] as $name) {
                 $this->assertStringContainsString($name, $concept, $url.' '.$name);
             }
-            $this->assertStringContainsString('Not commissioned by the brands shown.', $url === '/' ? $html : $this->get('/')->getContent());
+            $this->assertStringContainsString('The brands are my own ideas, not real clients.', $url === '/' ? $html : $this->get('/')->getContent());
             $this->assertStringContainsString($cta, $html, $url);
             $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $concept, $url);
             $this->assertStringNotContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $client, $url);
@@ -83,7 +83,7 @@ class SitePagesTest extends TestCase
         }
         $fr = $this->get('/fr')->getContent();
         $this->assertStringContainsString('Maison d&#039;hôte', $fr);
-        $this->assertStringContainsString('Non commandés par les marques présentées.', $fr);
+        $this->assertStringContainsString('Les marques sont mes propres idées, pas de vrais clients.', $fr);
         $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="clientWork"'));
         $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
         $this->assertStringContainsString('Final study project', $case);
@@ -95,13 +95,14 @@ class SitePagesTest extends TestCase
         $this->seed(\Database\Seeders\ProjectSeeder::class);
         $sushi = \App\Models\Project::where('title', 'Sushi by Skhiri')->firstOrFail();
         $makhlouf = \App\Models\Project::where('title', 'Makhlouf Rent Car Website Maintenance')->firstOrFail();
-        $this->assertStringContainsString('Not commissioned', $sushi->description);
+        $this->assertStringContainsString('not a client project', $sushi->description);
+        $this->assertStringNotContainsString('public', $sushi->description.$sushi->details);
         $this->assertStringContainsString('Not a paid client project', $sushi->details);
         $this->assertStringNotContainsString('took it over', $makhlouf->details);
         $this->assertNull($makhlouf->url);
-        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
-        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
-        $this->assertStringContainsString('Not commissioned', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
+        $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
+        $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
+        $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
         $visinova = \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail();
         $this->assertStringContainsString('Final study project', $visinova->description);
         $this->assertStringNotContainsString('Unofficial Visinova concept', $visinova->description);

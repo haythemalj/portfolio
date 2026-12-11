@@ -1,8 +1,8 @@
 <?php
 
 /*
-| Self-initiated concept and demo sites. They use those businesses' public
-| names and photos. None of them was commissioned.
+| Concept and demo sites Haythem made up for his portfolio. The brands are his
+| own ideas, not real businesses, and none of them is client work.
 |
 | 'project' matches the title in the projects table so the homepage does not
 | show the same site twice.
@@ -65,10 +65,10 @@ return [
         'url' => '/demos/chinchin/',
         'type' => ['en' => 'Dessert shop', 'fr' => 'Salon de desserts', 'ar' => 'محل حلويات', 'tr' => 'Tatlıcı'],
         'summary' => [
-            'en' => 'Dessert-shop concept: brand story, menu and a reservation path, using the shop\'s public photos.',
-            'fr' => 'Concept de salon de desserts : histoire de la marque, menu et parcours de réservation, avec les photos publiques du commerce.',
-            'ar' => 'مفهوم محل حلويات: قصة العلامة، والقائمة، ومسار الحجز، باستخدام الصور العامة للمحل.',
-            'tr' => 'Tatlıcı konsepti: marka hikâyesi, menü ve rezervasyon akışı; işletmenin herkese açık fotoğraflarıyla.',
+            'en' => 'Dessert-shop concept: brand story, menu and a reservation path.',
+            'fr' => 'Concept de salon de desserts : histoire de la marque, menu et parcours de réservation.',
+            'ar' => 'مفهوم محل حلويات: قصة العلامة، والقائمة، ومسار الحجز.',
+            'tr' => 'Tatlıcı konsepti: marka hikâyesi, menü ve rezervasyon akışı.',
         ],
         'result' => null,
         'before_after' => null,
