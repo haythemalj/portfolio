@@ -94,10 +94,10 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'MBS Recruitment & HR Website',
-                'description' => 'Corporate WordPress website for a recruitment and HR services company serving Egypt and the GCC region, built solo.',
-                'details' => 'I built this site on my own in WordPress for Multi Business Services, a licensed recruitment firm established in 2007. It presents talent acquisition, visa processing, workspace solutions, and outsourcing services for petroleum, construction, healthcare, technology, and retail clients.',
+                'description' => 'MBS Recruitment & HR concept: a WordPress company site for a recruitment and HR firm. A concept brand of my own, not a client project.',
+                'details' => 'A self-initiated WordPress concept for a recruitment and HR firm: talent acquisition, visa processing, workspace solutions and outsourcing services. The brand is my own idea. Not a paid client project.',
                 'image' => '/images/projects/mbs-recruitment.svg',
-                'url' => 'https://mbs.com.eg/',
+                'url' => null,
                 'github_url' => null,
                 'technologies' => ['WordPress', 'PHP', 'MySQL', 'WooCommerce'],
                 'category' => 'wordpress',
@@ -264,8 +264,8 @@ class ProjectSeeder extends Seeder
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax — maison d\'hôte (prototype)',
-                'description' => 'Maison d\'hôte. Prototype gratuit, non commandé : site vitrine FR/NL avec chambres, tarifs, plan et demande de réservation.',
-                'details' => 'Free, unsolicited prototype for a guest house in Dinant (Belgium), not a paid client project. French and Dutch, rooms, prices table, a schematic map and a booking request form. Photos, room names and prices are placeholders to confirm with the owner; the form and WhatsApp button send nothing.',
+                'description' => 'Maison d\'hôtes fictive. Projet concept : site vitrine FR/NL avec chambres, tarifs, plan et demande de réservation.',
+                'details' => 'Concept site for a fictional guest house in Dinant (Belgium), a brand of my own, not a client project. French and Dutch, rooms, prices table, a schematic map and a booking request form. Photos, room names and prices are examples; the form and WhatsApp button send nothing.',
                 'image' => '/images/projects/terrasses-de-sax.webp',
                 'url' => '/demo/terrasses-de-sax-qwfee8wh/',
                 'github_url' => null,

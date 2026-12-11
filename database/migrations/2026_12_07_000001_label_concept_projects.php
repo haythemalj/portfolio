@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * MBS Recruitment is the only paid client project. The other business sites
+ * There is no paid client project on the site. The business sites
  * are concept projects he made up (the brands are his own ideas). This updates rows that were seeded with the
  * old "built for the business" wording. Dashboard-only projects are untouched.
  */

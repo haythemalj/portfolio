@@ -1,6 +1,6 @@
-// Prototype only: no data is sent anywhere.
+// Concept site for a fictional guest house: no data is sent anywhere.
 const NL = {
-  proto: "Gratis prototype — voorbeeldontwerp, niet officieel. Foto's, teksten en prijzen zijn voorbeelden.",
+  proto: "Fictief concept — voorbeeldwebsite bedacht door Haythem Aljane. Foto's, teksten en prijzen zijn voorbeelden.",
   navRooms: "Kamers", navPrices: "Prijzen", navMap: "Ligging", navReviews: "Reviews",
   phHero: "FOTO TE VERVANGEN — terras / gevel", phRoom: "FOTO TE VERVANGEN",
   heroEyebrow: "Gastenkamers · Dinant · Maasvallei",
@@ -16,13 +16,12 @@ const NL = {
   pricesEyebrow: "Prijzen", pricesTitle: "Prijs per nacht",
   thRoom: "Kamer", thWeek: "Week", thWeekend: "Weekend",
   pricesNote: "Ontbijt, toeristenbelasting en annuleringsvoorwaarden: te bevestigen.",
-  mapEyebrow: "Ligging", mapTitle: "Rue Adolphe Sax 52, Dinant",
+  mapEyebrow: "Ligging", mapTitle: "Rue Adolphe Sax, Dinant",
   mapNote: "Schematisch plan, niet op schaal. De echte interactieve kaart is nog niet gebouwd.",
-  mapCap: "Posities zijn indicatief — te vervangen door een echte kaart (OpenStreetMap of Google Maps).",
-  openMap: "Adres openen in OpenStreetMap",
+  mapCap: "Schematisch plan, posities bij benadering.",
   revEyebrow: "Reviews van gasten", revTitle: "op 5 · 28 Google-reviews",
   revNote: "Score te controleren. Echte reviews worden met toestemming van de eigenaar van Google overgenomen; hier is niets verzonnen.",
-  revPh: "[Echte Google-review invoegen]", revAuthor: "Voornaam gast · datum",
+  revPh: "[Voorbeeld van een gastrecensie]", revAuthor: "Voornaam gast · datum",
   bookEyebrow: "Direct reserveren", bookTitle: "Reserveringsaanvraag",
   bookNote: "Reserveer direct, zonder platformcommissie. De eigenaar bevestigt per e-mail.",
   fIn: "Aankomst", fOut: "Vertrek", fRoom: "Kamer", fGuests: "Personen", noPref: "Geen voorkeur",
@@ -32,7 +31,7 @@ const NL = {
   doneNote: "Demo: er is geen aanvraag verstuurd. Op de echte site krijgt de eigenaar een e-mail.",
   again: "Nieuwe aanvraag",
   footNote: "Telefoon en e-mail van de eigenaar: te bevestigen.",
-  credit: "Prototype door Haythem Aljane — pakket « Bedrijfswebsite » vanaf € 590: tot 5 pagina's, 2 talen, formulier, WhatsApp en kaart.",
+  credit: "Concept door Haythem Aljane — pakket « Bedrijfswebsite » vanaf € 590: tot 5 pagina's, 2 talen, formulier, WhatsApp en kaart.",
   wa: "WhatsApp"
 };
 const MSG = {

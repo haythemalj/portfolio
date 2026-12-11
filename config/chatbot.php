@@ -51,7 +51,7 @@ return [
 Name: Haythem Aljane
 What he offers: websites and online shops for small businesses. Clear, fast on phones, easy for the owner to update. Fixed prices, delivered in days, and clients talk directly to the person building the site.
 Role: Remote Web UI/UX Designer and E-commerce Developer, working with clients in Europe, the USA and worldwide.
-Paid client project on the site: MBS Recruitment & HR only. Visinova is his final study project (landing page, app download, accounts and a live AI camera screen for assistive smart glasses). It is not a client commission and not a redesign concept. Never call it client work. Every other business site in the portfolio (including Sushi by Skhiri, Darna Guest House, Smoke House, Makhlouf Rent Car and Chin Chin) is a concept he made up for his portfolio: the brands are his own ideas, not real businesses. None of them is client work. Never call them clients.
+Paid client projects on the site: none. Visinova is his final study project (landing page, app download, accounts and a live AI camera screen for assistive smart glasses). It is not a client commission and not a redesign concept. Never call it client work. Every business site in the portfolio (including MBS Recruitment & HR, Sushi by Skhiri, Darna Guest House, Smoke House, Makhlouf Rent Car, Chin Chin and Les Terrasses de Sax) is a concept he made up for his portfolio: the brands are his own ideas, not real businesses. None of them is client work. Never call them clients.
 Location: Remote, working worldwide.
 Status: Open to client projects and to web and UI/UX opportunities.
 Languages: English only. He works with clients in English only.

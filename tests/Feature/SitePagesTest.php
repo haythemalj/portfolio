@@ -56,21 +56,14 @@ class SitePagesTest extends TestCase
         $this->assertSame($this->whatsappText('lang=fr'), $this->whatsappText('lang=fr&project=anything%20else'));
     }
 
-    public function test_only_mbs_is_shown_as_client_work()
+    public function test_no_project_is_shown_as_client_work()
     {
         foreach (['/fr' => 'Je veux un site comme celui-ci', '/' => 'I want a site like this'] as $url => $cta) {
             $html = $this->get($url)->assertOk()->getContent();
-            $clientAt = strpos($html, 'id="clientWork"');
+            $this->assertStringNotContainsString('id="clientWork"', $html, $url);
+            $this->assertStringNotContainsString('mbs.com.eg', $html, $url);
             $conceptAt = strpos($html, 'id="conceptWork"');
-            $this->assertNotFalse($clientAt, $url);
             $this->assertNotFalse($conceptAt, $url);
-            $this->assertLessThan($conceptAt, $clientAt, $url);
-            $client = substr($html, $clientAt, $conceptAt - $clientAt);
-            $this->assertStringContainsString('MBS Recruitment &amp; HR', $client, $url);
-            $this->assertSame(1, substr_count($client, 'class="cw-card"'), $url);
-            foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova', 'Makhlouf'] as $name) {
-                $this->assertStringNotContainsString($name, $client, $url.' '.$name);
-            }
             $concept = substr($html, $conceptAt);
             foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova'] as $name) {
                 $this->assertStringContainsString($name, $concept, $url.' '.$name);
@@ -78,19 +71,20 @@ class SitePagesTest extends TestCase
             $this->assertStringContainsString('The brands are my own ideas, not real clients.', $url === '/' ? $html : $this->get('/')->getContent());
             $this->assertStringContainsString($cta, $html, $url);
             $this->assertStringContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $concept, $url);
-            $this->assertStringNotContainsString('/whatsapp?lang='.($url === '/' ? 'en' : 'fr').'&amp;project=darna-guest-house', $client, $url);
             $this->assertStringNotContainsString('tutorial layout', $html, $url);
         }
         $fr = $this->get('/fr')->getContent();
         $this->assertStringContainsString('Maison d&#039;hôte', $fr);
         $this->assertStringContainsString('Les marques sont mes propres idées, pas de vrais clients.', $fr);
-        $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="clientWork"'));
+        $this->assertStringNotContainsString('Travail client', $fr);
+        $this->assertLessThan(strpos($fr, 'Autres travaux'), strpos($fr, 'id="conceptWork"'));
         $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
         $this->assertStringContainsString('Final study project', $case);
         $this->assertStringNotContainsString('not commissioned by Visinova', $case);
+        $this->assertStringContainsString('Paid client projects on the site: none.', config('chatbot.profile'));
     }
 
-    public function test_seeded_business_sites_are_concepts_except_mbs()
+    public function test_seeded_business_sites_are_all_concepts()
     {
         $this->seed(\Database\Seeders\ProjectSeeder::class);
         $sushi = \App\Models\Project::where('title', 'Sushi by Skhiri')->firstOrFail();
@@ -103,6 +97,12 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
+        $mbs = \App\Models\Project::where('title', 'MBS Recruitment & HR Website')->firstOrFail();
+        $this->assertStringContainsString('not a client project', $mbs->description);
+        $this->assertNull($mbs->url);
+        $terrasses = \App\Models\Project::where('title', 'like', 'Les Terrasses de Sax%')->firstOrFail();
+        $this->assertStringContainsString('fictional guest house', $terrasses->details);
+        $this->assertStringNotContainsString('unsolicited', $terrasses->details);
         $visinova = \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail();
         $this->assertStringContainsString('Final study project', $visinova->description);
         $this->assertStringNotContainsString('Unofficial Visinova concept', $visinova->description);
@@ -111,11 +111,9 @@ class SitePagesTest extends TestCase
     public function test_visinova_is_a_final_study_project_not_client_work()
     {
         $html = $this->get('/')->assertOk()->getContent();
-        $clientAt = strpos($html, 'id="clientWork"');
         $conceptAt = strpos($html, 'id="conceptWork"');
-        $client = substr($html, $clientAt, $conceptAt - $clientAt);
         $concept = substr($html, $conceptAt);
-        $this->assertStringNotContainsString('Visinova', $client);
+        $this->assertStringNotContainsString('id="clientWork"', $html);
         $this->assertStringContainsString('class="cw-badge"', $concept);
         $this->assertStringContainsString('Final study project', $concept);
         $this->assertStringContainsString('Final study project: landing page, app download, accounts and a live AI camera screen.', $concept);
