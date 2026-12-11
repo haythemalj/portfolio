@@ -263,8 +263,10 @@ class ProjectSeeder extends Seeder
             [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
-                'title' => 'Les Terrasses de Sax — maison d\'hôte (prototype)',
-                'description' => 'Maison d\'hôtes fictive. Projet concept : site vitrine FR/NL avec chambres, tarifs, plan et demande de réservation.',
+                'title' => 'Les Terrasses de Sax Guest House (Prototype)',
+                // The card was in French; the old title is kept so the show/hide choice survives.
+                'renamed_from' => 'Les Terrasses de Sax — maison d\'hôte (prototype)',
+                'description' => 'Fictional guest house. Concept business website in French and Dutch, with rooms, prices, a map and a booking request.',
                 'details' => 'Concept site for a fictional guest house in Dinant (Belgium), a brand of my own, not a client project. French and Dutch, rooms, prices table, a schematic map and a booking request form. Photos, room names and prices are examples; the form and WhatsApp button send nothing.',
                 'image' => '/images/projects/terrasses-de-sax.webp',
                 'url' => '/demo/terrasses-de-sax-qwfee8wh/',
@@ -280,10 +282,13 @@ class ProjectSeeder extends Seeder
         $titles = array_column($projects, 'title');
 
         foreach ($projects as $project) {
+            $renamedFrom = $project['renamed_from'] ?? null;
+            unset($project['renamed_from']);
             $project['user_id'] = $user->id;
             $project['seeded'] = true;
 
-            $existing = Project::where('title', $project['title'])->first();
+            $existing = Project::where('title', $project['title'])->first()
+                ?? ($renamedFrom ? Project::where('title', $renamedFrom)->first() : null);
             if ($existing) {
                 // Keep what the owner chose in the dashboard: order, featured and show/hide.
                 unset($project['order'], $project['featured'], $project['active']);

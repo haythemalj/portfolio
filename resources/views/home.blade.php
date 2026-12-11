@@ -11,11 +11,6 @@
 <meta name="author" content="Haythem Aljane">
 <title>AH Web Design | Websites & Digital Services for Small Businesses</title>
 <link rel="canonical" href="{{ $siteUrl }}/">
-<link rel="alternate" hreflang="en" href="{{ $siteUrl }}/">
-<link rel="alternate" hreflang="fr" href="{{ $siteUrl }}/fr">
-<link rel="alternate" hreflang="ar" href="{{ $siteUrl }}/ar">
-<link rel="alternate" hreflang="tr" href="{{ $siteUrl }}/tr">
-<link rel="alternate" hreflang="x-default" href="{{ $siteUrl }}/">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ $siteUrl }}/favicon-16x16.png">
@@ -349,7 +344,7 @@
 <footer>
   <div class="footer-copy">© {{ date('Y') }} <span>Haythem Aljane</span> · All rights reserved · Websites for small businesses, worldwide</div>
   <div class="footer-links">
-    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a><a href="/fr" hreflang="fr" lang="fr">Français</a><a href="/ar" hreflang="ar" lang="ar">العربية</a><a href="/tr" hreflang="tr" lang="tr">Türkçe</a>
+    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
   </div>
   @if(count($hireLinks))
   {{-- Freelance platforms, moved here from the contact section. --}}

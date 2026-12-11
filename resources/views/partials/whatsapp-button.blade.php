@@ -1,12 +1,9 @@
 {{-- Floating WhatsApp chat button. Links to /whatsapp, which redirects to the chat,
-     so the phone number is never in the page. Sits above the language switcher. --}}
+     so the phone number is never in the page. Sits above the translate button. --}}
 @php
   $waLang = $pageLang ?? 'en';
   $waLabel = [
     'en' => 'Chat on WhatsApp',
-    'fr' => 'Discuter sur WhatsApp',
-    'ar' => 'تواصل عبر واتساب',
-    'tr' => "WhatsApp'tan yazın",
   ][$waLang] ?? 'Chat on WhatsApp';
 @endphp
 <a class="wa-float" href="/whatsapp?lang={{ $waLang }}" target="_blank" rel="noopener noreferrer nofollow" aria-label="{{ $waLabel }}" title="{{ $waLabel }}">

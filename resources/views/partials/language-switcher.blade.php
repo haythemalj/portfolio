@@ -1,13 +1,13 @@
 {{--
-  Language switcher: English, French, Arabic and Turkish are real pages (/, /fr, /ar, /tr). Every other
-  language uses Google's automatic page translation. The Google script is only
+  Language switcher: the site is written in English only. Every other language uses
+  Google's automatic page translation. The Google script is only
   loaded after a visitor picks a language, so normal visits load nothing extra.
   The choice is kept in the "googtrans" cookie, so it follows the visitor across pages.
 --}}
 @php
-  $pageLang = $pageLang ?? 'en';
+  $pageLang = 'en';
   $autoLangs = [
-    'de' => 'Deutsch', 'es' => 'Español', 'it' => 'Italiano',
+    'fr' => 'Français', 'ar' => 'العربية', 'tr' => 'Türkçe', 'de' => 'Deutsch', 'es' => 'Español', 'it' => 'Italiano',
     'pt' => 'Português', 'nl' => 'Nederlands', 'pl' => 'Polski', 'ru' => 'Русский', 'uk' => 'Українська',
     'ro' => 'Română', 'sv' => 'Svenska', 'el' => 'Ελληνικά', 'zh-CN' => '中文', 'ja' => '日本語',
     'ko' => '한국어', 'hi' => 'हिन्दी', 'id' => 'Bahasa Indonesia', 'fa' => 'فارسی', 'ur' => 'اردو',
@@ -21,9 +21,6 @@
   <div class="lsw-menu" id="lswMenu" role="menu" hidden>
     <div class="lsw-head">Language</div>
     <a role="menuitem" href="/" data-lsw-native="en" hreflang="en" lang="en">English</a>
-    <a role="menuitem" href="/fr" data-lsw-native="fr" hreflang="fr" lang="fr">Français</a>
-    <a role="menuitem" href="/ar" data-lsw-native="ar" hreflang="ar" lang="ar">العربية</a>
-    <a role="menuitem" href="/tr" data-lsw-native="tr" hreflang="tr" lang="tr">Türkçe</a>
     <div class="lsw-head">Automatic translation</div>
     <div class="lsw-grid">
       @foreach($autoLangs as $code => $name)
