@@ -34,12 +34,13 @@
         var p = (v || '').split('/');
         return p.length === 3 ? new Date(+p[2], +p[1] - 1, +p[0]) : null;
       };
-      var a = toDate(form.arrival.value), d = toDate(form.departure.value);
+      var arrival = form.querySelector('[name="arrival"]'), departure = form.querySelector('[name="departure"]');
+      var a = toDate(arrival.value), d = toDate(departure.value);
       if (a && d && d <= a) {
         event.preventDefault();
-        form.departure.value = '';
-        form.departure.setAttribute('placeholder', 'Pick a date after arrival');
-        form.departure.focus();
+        departure.value = '';
+        departure.setAttribute('placeholder', 'Pick a date after arrival');
+        departure.focus();
       }
     });
   });
@@ -51,15 +52,16 @@
     var room = q.get('room'), arrival = q.get('arrival'), departure = q.get('departure');
     var adults = q.get('adults'), children = q.get('children');
     if (room || arrival || departure) {
-      contact.subject.value = 'Booking request' + (room ? ': ' + room : '');
+      var field = function (name) { return contact.querySelector('[name="' + name + '"]'); };
+      field('subject').value = 'Booking request' + (room ? ': ' + room : '');
       var lines = [];
       if (arrival) lines.push('Arrival: ' + arrival);
       if (departure) lines.push('Departure: ' + departure);
       if (adults) lines.push('Adults: ' + adults);
       if (children && children !== '0') lines.push('Children: ' + children);
       if (room) lines.push('Room: ' + room);
-      contact.message.value = (lines.length ? lines.join('\n') + '\n\n' : '') + 'Hello, I would like to check availability for these dates.';
-      contact.name.focus();
+      field('message').value = (lines.length ? lines.join('\n') + '\n\n' : '') + 'Hello, I would like to check availability for these dates.';
+      field('name').focus();
     }
   }
 })();
