@@ -142,8 +142,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Northline Studio Landing Page (Demo)',
-                'description' => 'Responsive concept landing page for a small digital studio, with a mobile menu, service overview, and clear contact calls to action.',
-                'details' => 'A self-contained portfolio demo built to showcase responsive layout, visual hierarchy, accessible navigation, and conversion-focused content. This is a concept project, not client work.',
+                'description' => 'Responsive concept landing page for a small digital studio: services, three sample projects, a four-step approach and a project enquiry form.',
+                'details' => 'A self-contained portfolio demo built to showcase responsive layout, visual hierarchy, accessible navigation, and conversion-focused content, with a mobile menu and a contact form that checks its fields. This is a concept project, not client work; the form sends nothing.',
                 'image' => '/images/projects/northline-studio.svg',
                 'url' => '/demos/northline-studio/',
                 'github_url' => null,
@@ -154,8 +154,8 @@ class ProjectSeeder extends Seeder
             ],
             [
                 'title' => 'Marketday Storefront (Demo)',
-                'description' => 'Responsive product storefront concept with category filters, product cards, and an interactive shopping bag counter.',
-                'details' => 'A frontend commerce demo with responsive product browsing and lightweight cart interactions. No payments or real product orders are processed; this is a concept project.',
+                'description' => 'Storefront concept for small-batch goods: eight products, category filters, sorting, and a bag drawer with quantities and free-delivery progress.',
+                'details' => 'A front-end commerce demo in plain JavaScript: drawn product illustrations, filters and sorting, a bag saved in the browser with localStorage, and About, delivery and newsletter sections. No payments or real orders are processed; this is a concept project.',
                 'image' => '/images/projects/marketday-storefront.svg',
                 'url' => '/demos/marketday/',
                 'github_url' => null,
