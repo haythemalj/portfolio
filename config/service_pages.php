@@ -148,7 +148,7 @@ return [
         'examples_title' => ['Exemples de', 'réalisations'],
         'examples_intro' => 'Deux démos de sites vitrines que j’ai conçues et développées.',
         'examples' => [
-            ['title' => 'Darna Guest House', 'type' => 'Démo maison d’hôte', 'image' => '/images/projects/darna-guest-house.webp', 'url' => '/demos/darna-guest-house/', 'text' => 'Site de cinq pages pour une maison d\'hôte : chambres, galerie photo, barre de réservation et page contact.'],
+            ['title' => 'Darna Guest House', 'type' => 'Démo maison d’hôte', 'image' => '/images/projects/darna-guest-house.webp', 'url' => '/demos/darna-guest-house/', 'text' => 'Site d\'une maison d\'hôte fictive : chambres, galerie photo, barre de réservation et demande de réservation avec estimation du prix.'],
             ['title' => 'Corvane Talent', 'type' => 'Démo cabinet RH', 'image' => '/images/projects/corvane-talent.webp', 'url' => '/demos/corvane-talent/', 'text' => 'Site d\'un cabinet de recrutement et RH fictif : services, offres d\'emploi filtrables et formulaire de contact.'],
         ],
         'faq_title' => ['Questions', 'fréquentes'],
