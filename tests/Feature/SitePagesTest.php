@@ -379,7 +379,8 @@ class SitePagesTest extends TestCase
     public function test_translated_pages_describe_the_same_service($locale)
     {
         $html = $this->get('/'.$locale)->getContent();
-        $this->assertStringContainsString('"name":"Haythem Aljane, Web Design"', $html);
+        $this->assertStringContainsString('"name":"AH Web Design"', $html);
+        $this->assertStringContainsString('"alternateName":"Haythem Aljane, Web Design"', $html);
         $this->assertStringNotContainsString('Game UI design', $html);
     }
 
@@ -395,7 +396,7 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('summary:focus-visible', $html);
         $this->assertStringContainsString('#ff4d4d', $html);
         $this->assertStringContainsString('"@type":"FAQPage"', $html);
-        $this->assertStringContainsString('"text":"The site is in English, and visitors can translate it into any language with the Translate button."', $html);
+        $this->assertStringContainsString('"text":"The site is in English, and visitors can translate it into other languages with the globe button."', $html);
         $this->assertStringNotContainsString('"text":"I work with clients in English only."', $html);
         $this->assertStringNotContainsString('[CONFIRM', $html);
         $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html);
@@ -435,7 +436,7 @@ class SitePagesTest extends TestCase
             $this->assertStringContainsString(e($item['a']), $html);
         }
         $language = collect($faq['items'])->firstWhere('q', 'Which languages can the site be in?');
-        $this->assertSame('The site is in English, and visitors can translate it into any language with the Translate button.', $language['a']);
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $language['a']);
 
         foreach (['fr', 'ar', 'tr'] as $locale) {
             $page = $this->get('/'.$locale)->assertOk()->getContent();
@@ -479,7 +480,7 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('30 days of support', $after['a']);
         $this->assertStringNotContainsString('Online shop:', $after['a']);
         $this->assertStringContainsString('Your site goes live on your domain, and I stay available for fixes and updates.', $after['a']);
-        $this->assertSame('The site is in English, and visitors can translate it into any language with the Translate button.', $items->firstWhere('q', 'Which languages can the site be in?')['a']);
+        $this->assertSame('The site is in English, and visitors can translate it into other languages with the globe button.', $items->firstWhere('q', 'Which languages can the site be in?')['a']);
 
         $html = $this->get('/')->assertOk()->getContent();
         $this->assertStringNotContainsString('Pricing feature not found', $html);
@@ -508,5 +509,31 @@ class SitePagesTest extends TestCase
         }
         $html = $this->get('/'.$locale)->getContent();
         $this->assertStringContainsString(e($why[0]), $html);
+    }
+
+    /** Service pages: one per kind of client, all in the sitemap, prices from config/pricing.php. */
+    public function test_service_pages_render_with_live_prices_and_are_in_the_sitemap()
+    {
+        $sitemap = file_get_contents(public_path('sitemap.xml'));
+        foreach (config('service_pages') as $slug => $page) {
+            $html = $this->get($page['path'])->assertOk()->getContent();
+            $this->assertStringContainsString('<html lang="'.$page['lang'].'"', $html);
+            $this->assertStringContainsString('<link rel="canonical" href="'.rtrim(config('app.url'), '/').$page['path'].'">', $html);
+            $this->assertSame(1, substr_count($html, '<h1'));
+            $this->assertStringContainsString('"@type":"Service"', $html);
+            $this->assertDoesNotMatchRegularExpression('/:(landing|business|shop|fix|care)(_days)?\b/', strip_tags(preg_replace('#<script.*?</script>#s', '', $html)));
+            $this->assertStringContainsString('<loc>https://haythemdev.site'.$page['path'].'</loc>', $sitemap);
+        }
+        $this->get('/restaurant-websites')->assertSee('€290')->assertSee('hreflang="fr"', false);
+        $this->get('/fr/refonte-maintenance-site-internet')->assertSee('49')->assertSee('39');
+    }
+
+    public function test_old_render_address_redirects_to_the_real_domain()
+    {
+        config(['app.url' => 'https://haythemdev.site']);
+        $this->get('http://portfolio-h13d.onrender.com/fr?x=1')
+            ->assertStatus(301)
+            ->assertRedirect('https://haythemdev.site/fr?x=1');
+        $this->get('https://haythemdev.site/fr')->assertOk();
     }
 }

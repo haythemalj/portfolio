@@ -10,9 +10,9 @@ return [
 
     'tr' => [
         'og_locale' => 'tr_TR',
-        'title' => 'Haythem Aljane | Küçük İşletmeler için Web Siteleri',
-        'description' => 'Küçük işletmeler için web siteleri ve online mağazalar, Haythem Aljane tarafından tasarlanır ve geliştirilir. 290 €\'dan başlayan sabit fiyatlar, mobil öncelikli tasarım.',
-        'kicker' => 'Küçük işletmeler için web tasarım',
+        'title' => 'Haythem Aljane | Küçük İşletmeler için Dijital Hizmetler',
+        'description' => 'Küçük işletmeler için dijital hizmetler: 290 €\'dan başlayan web siteleri ve online mağazalar, UI/UX tasarım, SEO, marka kimliği ve sosyal medya içerikleri.',
+        'kicker' => 'Küçük işletmeler için dijital hizmetler',
         'h1' => ['Küçük işletmeler için', 'web siteleri'],
         'lead' => 'Telefonda hızlı, anlaşılır ve kolayca güncellenen siteler, sabit fiyatlarla. Sitenizi yapan kişiyle doğrudan konuşursunuz.',
         'proof_item' => ':name: :price\'dan itibaren',
@@ -32,6 +32,9 @@ return [
             ['Yeniden tasarım', 'Eski veya yavaş sitenize, içeriğinizi kaybetmeden telefonda iyi çalışan modern bir görünüm.'],
             ['WordPress', 'Metinleri, fotoğrafları ve fiyatları bir geliştiriciye ihtiyaç duymadan kendiniz düzenleyebileceğiniz bir site.'],
             ['Bakım ve düzeltmeler', 'Güncellemeler, yedeklemeler ve hızlı düzeltmeler; tek seferlik ya da küçük bir aylık paketle.'],
+            ['UI/UX tasarım', 'Siteniz veya uygulamanız için ilk taslaktan son tasarıma kadar net ve kolay kullanılan arayüzler.'],
+            ['SEO', 'Müşterilerin sizi Google\'da bulması için başlıklar, açıklamalar, hız ve Google Search Console kurulumu.'],
+            ['Marka kimliği ve sosyal medya', 'İsteğe bağlı olarak logo, renkler ve sosyal medya paylaşımlarınız için hazır görseller.'],
         ],
         'projects_kicker' => 'Projeler',
         'projects_title' => ['Öne çıkan', 'çalışmalar'],
@@ -76,10 +79,10 @@ return [
 
     'fr' => [
         'og_locale' => 'fr_FR',
-        'title' => 'Haythem Aljane | Sites web pour petites entreprises',
-        'description' => 'Sites web et boutiques en ligne pour petites entreprises, conçus et développés par Haythem Aljane. Prix fixes dès 290 €, pensés pour le mobile, en français, anglais ou arabe.',
-        'kicker' => 'Création de sites pour petites entreprises',
-        'h1' => ['Des sites web pour', 'les petites entreprises'],
+        'title' => 'Développeur web freelance et services digitaux | Haythem Aljane',
+        'description' => 'Services digitaux pour petites entreprises : sites web dès 290 €, boutiques en ligne, UI/UX, SEO, identité visuelle et réseaux sociaux. En français, anglais ou arabe.',
+        'kicker' => 'Développeur web freelance · services digitaux',
+        'h1' => ['Services digitaux pour', 'les petites entreprises'],
         'lead' => 'Des sites clairs, rapides sur mobile et faciles à modifier, à prix fixe. Vous échangez directement avec la personne qui construit votre site.',
         'proof_item' => ':name dès :price',
         'proof_days' => 'En ligne en :min à :max jours',
@@ -92,6 +95,12 @@ return [
         'btn_cv' => null,
         'services_kicker' => 'Services',
         'services_title' => ['Ce que je', 'propose'],
+        // Links to the French service pages (config/service_pages.php), under the cards.
+        'service_links' => [
+            ['/fr/creation-site-vitrine', 'Création de site vitrine'],
+            ['/fr/creation-site-internet-restaurant', 'Site internet pour restaurant'],
+            ['/fr/refonte-maintenance-site-internet', 'Refonte et maintenance'],
+        ],
         'services' => [
             ['Site vitrine', 'Un site professionnel jusqu\'à cinq pages qui présente votre activité et permet de vous contacter facilement.'],
             ['Boutique en ligne', 'Vendez en ligne avec paiement, livraison et suivi des stocks, sur WooCommerce ou une boutique Laravel sur mesure.'],
@@ -99,6 +108,9 @@ return [
             ['Refonte', 'Donnez à un site ancien ou lent un look moderne qui fonctionne bien sur mobile, sans perdre votre contenu.'],
             ['WordPress', 'Un site que vous modifiez vous-même : textes, photos et prix, sans appeler un développeur.'],
             ['Maintenance et corrections', 'Mises à jour, sauvegardes et corrections rapides, à la demande ou avec un petit forfait mensuel.'],
+            ['Design UI/UX', 'Des écrans clairs et faciles à utiliser pour votre site ou votre application, de la maquette au design final.'],
+            ['Référencement (SEO)', 'Titres, descriptions, vitesse et configuration de Google Search Console pour que vos clients vous trouvent sur Google.'],
+            ['Identité visuelle et réseaux sociaux', 'Logo, couleurs et visuels prêts à publier sur vos réseaux sociaux, sur demande.'],
         ],
         'projects_kicker' => 'Projets',
         'projects_title' => ['Réalisations', 'à la une'],
@@ -143,9 +155,9 @@ return [
 
     'ar' => [
         'og_locale' => 'ar_AR',
-        'title' => 'Haythem Aljane | مواقع إلكترونية للمشاريع الصغيرة',
-        'description' => 'مواقع ومتاجر إلكترونية للمشاريع والشركات الصغيرة، من تصميم وتطوير Haythem Aljane. أسعار ثابتة تبدأ من 290 يورو، مصمّمة للهاتف أولًا، بالعربية أو الفرنسية أو الإنجليزية.',
-        'kicker' => 'تصميم مواقع للمشاريع الصغيرة',
+        'title' => 'Haythem Aljane | خدمات رقمية للمشاريع الصغيرة',
+        'description' => 'خدمات رقمية للمشاريع الصغيرة: مواقع ومتاجر إلكترونية تبدأ من 290 يورو، وتصميم واجهات، وتحسين الظهور في Google، وهوية بصرية ومحتوى للتواصل الاجتماعي.',
+        'kicker' => 'خدمات رقمية للمشاريع الصغيرة',
         'h1' => ['مواقع إلكترونية', 'للمشاريع الصغيرة'],
         'lead' => 'مواقع ومتاجر واضحة، وسريعة على الهاتف، وسهلة التحديث، بأسعار ثابتة. تتواصل مباشرة مع من يبني موقعك.',
         'proof_item' => ':name ابتداءً من :price',
@@ -165,6 +177,9 @@ return [
             ['إعادة التصميم', 'امنح موقعك القديم أو البطيء مظهرًا عصريًا يعمل جيدًا على الهاتف، دون فقدان محتواك.'],
             ['ووردبريس', 'موقع تعدّله بنفسك: النصوص والصور والأسعار، دون الحاجة إلى مطوّر.'],
             ['الصيانة والإصلاحات', 'تحديثات ونسخ احتياطية وإصلاحات سريعة، عند الطلب أو ضمن باقة شهرية صغيرة.'],
+            ['تصميم واجهات المستخدم (UI/UX)', 'واجهات واضحة وسهلة الاستخدام لموقعك أو تطبيقك، من المخطط الأولي إلى التصميم النهائي.'],
+            ['تحسين الظهور في محركات البحث (SEO)', 'عناوين وأوصاف وسرعة وإعداد Google Search Console ليجدك العملاء على Google.'],
+            ['الهوية البصرية ومحتوى التواصل الاجتماعي', 'شعار وألوان وتصاميم جاهزة لمنشوراتك على مواقع التواصل الاجتماعي، حسب الطلب.'],
         ],
         'projects_kicker' => 'المشاريع',
         'projects_title' => ['أبرز', 'الأعمال'],

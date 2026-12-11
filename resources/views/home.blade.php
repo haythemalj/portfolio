@@ -6,10 +6,10 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
+<meta name="description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
-<title>Haythem Aljane | Websites for Small Businesses</title>
+<title>AH Web Design | Websites & Digital Services for Small Businesses</title>
 <link rel="canonical" href="{{ $siteUrl }}/">
 <link rel="alternate" hreflang="en" href="{{ $siteUrl }}/">
 <link rel="alternate" hreflang="fr" href="{{ $siteUrl }}/fr">
@@ -25,16 +25,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
-<meta property="og:title" content="Haythem Aljane | Websites for Small Businesses">
-<meta property="og:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
+<meta property="og:title" content="AH Web Design | Websites & Digital Services for Small Businesses">
+<meta property="og:description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
 <meta property="og:url" content="{{ $siteUrl }}/">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haythem Aljane, websites for small businesses">
+<meta property="og:image:alt" content="Haythem Aljane, AH Web Design: websites and digital services for small businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Haythem Aljane | Websites for Small Businesses">
-<meta name="twitter:description" content="Websites and online shops for small businesses, designed and built by Haythem Aljane. Fixed prices from €290, mobile-first, in English only. Remote, worldwide.">
+<meta name="twitter:title" content="AH Web Design | Websites & Digital Services for Small Businesses">
+<meta name="twitter:description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -44,8 +44,11 @@
     [
       '@type' => 'ProfessionalService',
       '@id' => $siteUrl.'/#service',
-      'name' => 'Haythem Aljane, Web Design',
-      'description' => 'Websites, online shops and landing pages for small businesses.',
+      'name' => 'AH Web Design',
+      'alternateName' => 'Haythem Aljane, Web Design',
+      'description' => 'Digital services for small businesses: web design and development, online shops, landing pages, UI/UX design, SEO, branding and social media content.',
+      'logo' => $siteUrl.'/logo.png',
+      'knowsAbout' => ['Web design', 'Web development', 'E-commerce', 'Shopify', 'WordPress', 'UI/UX design', 'SEO', 'Branding', 'Social media content'],
       'url' => $siteUrl.'/',
       'image' => $siteUrl.'/images/og-cover.jpg',
       'founder' => ['@id' => $siteUrl.'/#person'],
@@ -145,12 +148,12 @@
       <div class="hero-tools">
         @include('partials.language-switcher', ['pageLang' => 'en'])
       </div>
-      <div class="hero-tag"><span class="hero-dot"></span>Web design for small businesses</div>
+      <div class="hero-tag"><span class="hero-dot"></span>Digital services for small businesses</div>
       <p class="hero-name notranslate" translate="no">Haythem <span>Aljane</span></p>
-      <h1>Websites for <span class="red">small businesses</span></h1>
+      <h1>Websites and digital services for <span class="red">small businesses</span></h1>
       {{-- Proof line: prices and delivery times from config/pricing.php. --}}
       <p class="hero-proof">@foreach(\App\Support\Pricing::proof('en', ':name from :price', 'Live in :min–:max days') as $part)<span>{{ $part }}</span>@endforeach</p>
-      <p class="hero-desc">Clear websites and online shops, fast on phones and easy to update, at a fixed price. I work remotely with businesses worldwide, in English only, and reply myself within 24 h.</p>
+      <p class="hero-desc">Clear websites and online shops at a fixed price, fast on phones and easy to update, plus UI/UX design, SEO, branding and social media content. I work remotely with businesses worldwide, in English only, and reply myself within 24 h.</p>
       <div class="hero-btns">
         <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('whatsapp', 18) !!}Message me on WhatsApp</a>
         <a href="#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Get a quote</a>
@@ -178,7 +181,7 @@
 <!-- ===== SERVICES ===== -->
 <section class="services" id="services">
   <div class="section-label">What I Build</div>
-  <h2 class="section-title">Websites for <span>your business</span></h2>
+  <h2 class="section-title">Digital services for <span>your business</span></h2>
   <div class="services-grid reveal-stagger">
     <div class="service-card">{!! \App\Support\Icons::html('briefcase', 32) !!}<h3>Business website</h3><p>A professional site of up to five pages that tells people what you do and makes it easy to contact you.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('store', 32) !!}<h3>Online shop</h3><p>Sell online with payments, shipping and stock tracking, on WooCommerce or a custom Laravel store.</p></div>
@@ -186,7 +189,11 @@
     <div class="service-card">{!! \App\Support\Icons::html('spark', 32) !!}<h3>Redesign</h3><p>Give an old or slow site a modern look that works well on phones, without losing your content.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('wordpress', 32) !!}<h3>WordPress</h3><p>A site you can edit yourself: change text, photos and prices without calling a developer.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('wrench', 32) !!}<h3>Care &amp; fixes</h3><p>Updates, backups and quick fixes, as a one-off job or a small monthly plan.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('pen', 32) !!}<h3>UI/UX design</h3><p>Clear, easy-to-use screens for your website or app, from the first wireframe to the final design.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('search', 32) !!}<h3>SEO</h3><p>Titles, descriptions, speed and a Google Search Console setup, so customers can find you on Google.</p></div>
+    <div class="service-card">{!! \App\Support\Icons::html('tags', 32) !!}<h3>Branding &amp; social media</h3><p>A logo, colours and ready-to-post visuals for your social media, on request.</p></div>
   </div>
+  <p class="services-more">Run a restaurant or café? See <a href="/restaurant-websites">websites for restaurants and cafés</a>.</p>
 </section>
 
 <!-- ===== SERVICES & PRICES ===== -->
@@ -291,10 +298,10 @@
       <div class="contact-item"><div class="contact-item-icon">{!! \App\Support\Icons::html('mail', 20) !!}</div><div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:haythem@haythemdev.site" style="color:inherit">haythem@haythemdev.site</a></div></div></div>
       <div class="contact-item"><div class="contact-item-icon">{!! \App\Support\Icons::html('pin', 20) !!}</div><div><div class="contact-item-label">Location</div><div class="contact-item-value">Remote · businesses worldwide, in English only</div></div></div>
       <div class="contact-socials">
-        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{!! \App\Support\Icons::html('facebook', 18) !!}</a>
-        <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{!! \App\Support\Icons::html('github', 18) !!}</a>
-        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{!! \App\Support\Icons::html('instagram', 18) !!}</a>
-        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{!! \App\Support\Icons::html('linkedin', 18) !!}</a>
+        <a href="https://www.facebook.com/ahwebdesign.studio" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="AH Web Design on Facebook">{!! \App\Support\Icons::html('facebook', 18) !!}</a>
+        <a href="https://github.com/haythemalj" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Haythem Aljane on GitHub">{!! \App\Support\Icons::html('github', 18) !!}</a>
+        <a href="https://www.instagram.com/ah_web_design/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="AH Web Design on Instagram">{!! \App\Support\Icons::html('instagram', 18) !!}</a>
+        <a href="https://www.linkedin.com/in/aljane-haythem-077713193/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Haythem Aljane on LinkedIn">{!! \App\Support\Icons::html('linkedin', 18) !!}</a>
         <a href="/whatsapp" class="social-link" target="_blank" rel="noopener noreferrer nofollow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">{!! \App\Support\Icons::html('whatsapp', 18) !!}</a>
       </div>
     </div>

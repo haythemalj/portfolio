@@ -80,6 +80,14 @@ Route::get('/cv', function () {
     return view('cv');
 })->name('cv');
 
+// Service pages, one per kind of client or job (restaurant websites, site vitrine...).
+// Copy lives in config/service_pages.php; each entry carries its own path.
+foreach (config('service_pages', []) as $serviceSlug => $servicePage) {
+    Route::get($servicePage['path'], function () use ($serviceSlug, $servicePage) {
+        return view('services.page', ['slug' => $serviceSlug, 'page' => $servicePage]);
+    })->name('service.'.$serviceSlug);
+}
+
 // Localized landing pages (French, Arabic, Turkish). Text lives in config/landing.php.
 Route::get('/{locale}', function (string $locale) {
     return view('landing', [
