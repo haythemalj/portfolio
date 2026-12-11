@@ -261,6 +261,18 @@ class ProjectSeeder extends Seeder
                 'order' => 21,
             ],
             [
+                'title' => 'Strikeline: Mobile Shooter Game UI',
+                'description' => 'Original mobile shooter concept: store, limited-time offer popup and battle pass screens, designed in Figma.',
+                'details' => 'Concept and UI design for Strikeline, a fictional mobile shooter of my own. Three monetisation screens for a landscape phone: a store with a featured bundle and rarity-coded item cards, a limited-time offer popup with a countdown, and a battle pass with free and premium tiers in claimed, current and locked states. Every name, item and price is made up for the concept.',
+                'image' => '/images/projects/strikeline-game-ui.webp',
+                'url' => '/demos/strikeline-game-ui/',
+                'github_url' => null,
+                'technologies' => ['Figma', 'Game UI', 'UI Design', 'Mobile'],
+                'category' => 'design',
+                'featured' => true,
+                'order' => 24,
+            ],
+            [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax Guest House (Prototype)',
