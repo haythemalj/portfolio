@@ -8,6 +8,102 @@
 
 return [
 
+    'atelier-framer-template' => [
+        'title' => 'Atelier: Framer Template for Design Studios',
+        'seo_title' => 'Atelier Framer Template for Design Studios | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Atelier, a dark one-page website template for design studios and freelancers, designed for Framer by Haythem Aljane.',
+        'tagline' => 'A dark, bold one-page website template for studios and freelancers, designed for Framer.',
+        'image' => '/images/projects/atelier-framer-template.webp',
+        'demo' => '/demos/atelier-framer-template/',
+        'role' => 'Product idea, UI design and responsive layouts',
+        'type' => 'Website template / Framer',
+        'tools' => ['Figma', 'Framer', 'Auto layout', 'Responsive design'],
+        'challenge' => 'Freelancers and small studios need a site that feels confident and premium on day one. The goal was a single page that sells their work and services, and that a buyer can rebrand in an afternoon.',
+        'approach' => [
+            'One page with twelve sections in the order a client reads them: who you are, proof, work, services, process, price and next step.',
+            'A dark base with one lime accent, so buttons and key numbers stand out and rebranding means changing one colour.',
+            'Abstract project artwork, so the template never looks like someone else\'s portfolio.',
+            'A phone layout drawn for every section, with full-width buttons and stacked cards.',
+        ],
+        'built' => [
+            'Desktop (1440) and phone (390) layouts in Figma, every section in auto layout so it maps to Framer stacks.',
+            'A small colour and type system: six colours and one font family.',
+            'Store visuals and a step-by-step build and publishing guide for Framer.',
+        ],
+        'shows' => 'Landing page design, layout systems that translate to no-code tools, and template product thinking.',
+        'note' => 'Atelier is a demo studio. Every name, project, price and the testimonial are placeholders.',
+        'gallery' => [
+            ['src' => '/images/case-studies/atelier/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Atelier', 'caption' => 'The template at a glance, on desktop and phone.', 'alt' => 'Atelier cover with the desktop hero in a browser and the phone layout beside it'],
+            ['src' => '/images/case-studies/atelier/desktop-1.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop, part one', 'caption' => 'Hero, showreel, client names, work and services.', 'alt' => 'Top half of the Atelier desktop page'],
+            ['src' => '/images/case-studies/atelier/desktop-2.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop, part two', 'caption' => 'Process, testimonial, pricing, FAQ and footer.', 'alt' => 'Bottom half of the Atelier desktop page'],
+            ['src' => '/images/case-studies/atelier/mobile.jpg', 'w' => 1600, 'h' => 880, 'wide' => true, 'title' => 'Mobile', 'caption' => 'A phone layout for every section.', 'alt' => 'Four Atelier phone screens'],
+        ],
+    ],
+
+    'hearth-social-pack' => [
+        'title' => 'Hearth: Canva Instagram Pack for Cafés',
+        'seo_title' => 'Hearth Canva Instagram Pack for Cafés | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Hearth, 20 Canva Instagram post templates for cafés, bakeries and small food brands, designed by Haythem Aljane.',
+        'tagline' => 'Twenty Canva Instagram templates for cafés, made to match the Lumen website kit.',
+        'image' => '/images/projects/hearth-social-pack.webp',
+        'demo' => '/demos/hearth-social-pack/',
+        'role' => 'Product idea, social media design and brand system',
+        'type' => 'Social media template / Canva',
+        'tools' => ['Canva', 'Social media design', 'Typography', 'Brand system'],
+        'challenge' => 'Small cafés post often but rarely have time to design. The goal was a pack that covers a normal week of posts, looks premium, and stays easy to edit for someone who has never used design software.',
+        'approach' => [
+            'Templates picked from what cafés really post: new items, specials, menus, hours, reviews, offers and events.',
+            'One colour system (cream, espresso, terracotta) and two free fonts, so a whole feed looks consistent.',
+            'Big, simple type and a lot of space, so each post reads in a second on a phone.',
+            'A carousel set and engagement posts to help the account grow, not only announce.',
+        ],
+        'built' => [
+            'Twenty 1080x1350 Instagram posts in one Canva design, named page by page.',
+            'A 3-slide carousel set: cover, tip slide and call to action.',
+            'Store visuals, a buyer guide and a licence note for selling it as a template.',
+        ],
+        'shows' => 'Social media design, a consistent visual system across many layouts, and turning design work into a sellable product.',
+        'note' => 'Ember & Oak, the café in the templates, is a made-up demo business. The photo is an AI-generated placeholder.',
+        'gallery' => [
+            ['src' => '/images/case-studies/hearth/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Hearth', 'caption' => 'The pack at a glance: 20 Canva posts for cafés and bakeries.', 'alt' => 'Hearth cover with three Instagram templates on a dark espresso background'],
+            ['src' => '/images/case-studies/hearth/templates-01-10.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Templates 1 to 10', 'caption' => 'Weekly café posts: new items, specials, menu, hours, reviews and offers.', 'alt' => 'Ten Hearth Instagram templates in a grid'],
+            ['src' => '/images/case-studies/hearth/templates-11-20.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Templates 11 to 20', 'caption' => 'Carousel set, engagement, hiring, gift card, location and thank-you posts.', 'alt' => 'Ten more Hearth Instagram templates in a grid'],
+        ],
+    ],
+
+    'lumen-website-kit' => [
+        'title' => 'Lumen: Website Kit for Local Businesses',
+        'seo_title' => 'Lumen Website Kit for Local Businesses | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Lumen, a 4-page Figma and HTML website kit for cafés, bakeries, salons and small shops, designed and built by Haythem Aljane.',
+        'tagline' => 'A Figma and HTML website template for local businesses, designed and built to sell.',
+        'image' => '/images/projects/lumen-website-kit.webp',
+        'demo' => '/demos/lumen-website-kit/',
+        'role' => 'Product idea, UI design, design system and front-end build',
+        'type' => 'Website template / small business',
+        'tools' => ['Figma', 'HTML', 'CSS', 'JavaScript', 'Design system'],
+        'challenge' => 'Small businesses want a site that feels premium, but they rarely have a designer. The goal was a template that a café or salon owner, or a freelancer working for one, can make their own in an afternoon without breaking the design.',
+        'approach' => [
+            'Four pages that cover what local businesses need most: who they are, what they sell, where to find them and how to book.',
+            'One header, one footer and one set of named styles, so a new brand colour or font changes every page at once.',
+            'A warm, calm look with one accent colour for actions, so the photos and the products stay in front.',
+            'Mobile layouts drawn for every page, not left to the browser: full-width buttons, a menu button and an easy form.',
+        ],
+        'built' => [
+            'Eight Figma layouts: Home, Menu, About and Contact, each for desktop (1440) and mobile (390).',
+            'Header and footer components, 11 colour styles and 14 text styles in Fraunces and Inter.',
+            'A ready HTML and CSS version with the same values as CSS variables, and a small script for the mobile menu.',
+            'Store visuals, a style guide and a quick-start guide for buyers.',
+        ],
+        'shows' => 'Product thinking for templates, a clean design system in Figma, and turning a design into tidy, responsive HTML and CSS.',
+        'note' => 'Ember & Oak, the café in the preview, is a made-up demo business. The photos are AI-generated placeholders, and the contact form sends nothing.',
+        'gallery' => [
+            ['src' => '/images/case-studies/lumen/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Lumen', 'caption' => 'The kit at a glance: a Figma file and HTML version with desktop and mobile layouts.', 'alt' => 'Lumen cover with a desktop and a mobile view of the Ember and Oak demo café home page'],
+            ['src' => '/images/case-studies/lumen/desktop-pages.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop pages', 'caption' => 'Home, Menu, About and Contact, sharing one header, footer and style set.', 'alt' => 'Four Lumen desktop page layouts side by side'],
+            ['src' => '/images/case-studies/lumen/mobile-pages.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Mobile pages', 'caption' => 'A phone layout for every page, with full-width buttons and a one-thumb form.', 'alt' => 'Four Lumen mobile page layouts side by side'],
+            ['src' => '/images/case-studies/lumen/style-guide.jpg', 'w' => 1275, 'h' => 1600, 'title' => 'Style guide', 'caption' => 'Named colour and text styles that match the CSS variables.', 'alt' => 'Lumen style guide with colour swatches and text styles'],
+        ],
+    ],
+
     'strikeline-game-ui' => [
         'title' => 'Strikeline: Mobile Shooter Game UI',
         'seo_title' => 'Strikeline Mobile Shooter Game UI | Game UI Case Study by Haythem Aljane',
