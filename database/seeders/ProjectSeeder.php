@@ -285,6 +285,18 @@ class ProjectSeeder extends Seeder
                 'order' => 25,
             ],
             [
+                'title' => 'Hearth: Canva Instagram Pack for Cafés',
+                'description' => 'Template pack of my own: 20 Canva Instagram posts for cafés and bakeries, matching the Lumen website kit.',
+                'details' => 'Hearth is a social media template pack I designed to sell under AH Web Design. Twenty Instagram posts (1080x1350) for cafés, bakeries and small food brands: menu, specials, opening hours, reviews, offers, events, a carousel set, hiring and gift card posts. Built in Canva with one colour system and two free fonts, so buyers can rebrand it quickly. The demo café, Ember & Oak, is made up, and the photo is an AI-generated placeholder.',
+                'image' => '/images/projects/hearth-social-pack.webp',
+                'url' => '/demos/hearth-social-pack/',
+                'github_url' => null,
+                'technologies' => ['Canva', 'Social Media', 'Instagram', 'Template'],
+                'category' => 'design',
+                'featured' => true,
+                'order' => 26,
+            ],
+            [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax Guest House (Prototype)',

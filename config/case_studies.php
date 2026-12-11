@@ -8,6 +8,37 @@
 
 return [
 
+    'hearth-social-pack' => [
+        'title' => 'Hearth: Canva Instagram Pack for Cafés',
+        'seo_title' => 'Hearth Canva Instagram Pack for Cafés | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Hearth, 20 Canva Instagram post templates for cafés, bakeries and small food brands, designed by Haythem Aljane.',
+        'tagline' => 'Twenty Canva Instagram templates for cafés, made to match the Lumen website kit.',
+        'image' => '/images/projects/hearth-social-pack.webp',
+        'demo' => '/demos/hearth-social-pack/',
+        'role' => 'Product idea, social media design and brand system',
+        'type' => 'Social media template / Canva',
+        'tools' => ['Canva', 'Social media design', 'Typography', 'Brand system'],
+        'challenge' => 'Small cafés post often but rarely have time to design. The goal was a pack that covers a normal week of posts, looks premium, and stays easy to edit for someone who has never used design software.',
+        'approach' => [
+            'Templates picked from what cafés really post: new items, specials, menus, hours, reviews, offers and events.',
+            'One colour system (cream, espresso, terracotta) and two free fonts, so a whole feed looks consistent.',
+            'Big, simple type and a lot of space, so each post reads in a second on a phone.',
+            'A carousel set and engagement posts to help the account grow, not only announce.',
+        ],
+        'built' => [
+            'Twenty 1080x1350 Instagram posts in one Canva design, named page by page.',
+            'A 3-slide carousel set: cover, tip slide and call to action.',
+            'Store visuals, a buyer guide and a licence note for selling it as a template.',
+        ],
+        'shows' => 'Social media design, a consistent visual system across many layouts, and turning design work into a sellable product.',
+        'note' => 'Ember & Oak, the café in the templates, is a made-up demo business. The photo is an AI-generated placeholder.',
+        'gallery' => [
+            ['src' => '/images/case-studies/hearth/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Hearth', 'caption' => 'The pack at a glance: 20 Canva posts for cafés and bakeries.', 'alt' => 'Hearth cover with three Instagram templates on a dark espresso background'],
+            ['src' => '/images/case-studies/hearth/templates-01-10.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Templates 1 to 10', 'caption' => 'Weekly café posts: new items, specials, menu, hours, reviews and offers.', 'alt' => 'Ten Hearth Instagram templates in a grid'],
+            ['src' => '/images/case-studies/hearth/templates-11-20.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Templates 11 to 20', 'caption' => 'Carousel set, engagement, hiring, gift card, location and thank-you posts.', 'alt' => 'Ten more Hearth Instagram templates in a grid'],
+        ],
+    ],
+
     'lumen-website-kit' => [
         'title' => 'Lumen: Website Kit for Local Businesses',
         'seo_title' => 'Lumen Website Kit for Local Businesses | Template by Haythem Aljane',
