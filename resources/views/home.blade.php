@@ -188,7 +188,7 @@
     <div class="service-card">{!! \App\Support\Icons::html('search', 32) !!}<h3>SEO</h3><p>Titles, descriptions, speed and a Google Search Console setup, so customers can find you on Google.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('tags', 32) !!}<h3>Branding &amp; social media</h3><p>A logo, colours and ready-to-post visuals for your social media, on request.</p></div>
   </div>
-  <p class="services-more">Run a restaurant or café? See <a href="/restaurant-websites">websites for restaurants and cafés</a>.</p>
+  <p class="services-more">See <a href="/services">all services and prices</a>, ready-made templates in <a href="/shop">the shop</a>, or get <a href="/free-guide">the free website guide</a>. Run a restaurant or café? See <a href="/restaurant-websites">websites for restaurants and cafés</a>.</p>
 </section>
 
 <!-- ===== SERVICES & PRICES ===== -->
@@ -344,7 +344,7 @@
 <footer>
   <div class="footer-copy">© {{ date('Y') }} <span>Haythem Aljane</span> · All rights reserved · Websites for small businesses, worldwide</div>
   <div class="footer-links">
-    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
+    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="/free-guide">Free guide</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
   </div>
   @if(count($hireLinks))
   {{-- Freelance platforms, moved here from the contact section. --}}

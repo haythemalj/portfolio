@@ -52,9 +52,11 @@ class ShopServicesGuideTest extends TestCase
 
     public function test_nav_footer_and_sitemap_link_the_new_pages()
     {
-        $html = $this->get('/case-studies')->assertOk()->getContent();
-        foreach (['/services', '/shop', '/free-guide'] as $path) {
-            $this->assertStringContainsString('href="'.$path.'"', $html);
+        foreach (['/', '/case-studies'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            foreach (['/services', '/shop', '/free-guide'] as $path) {
+                $this->assertStringContainsString('href="'.$path.'"', $html, $page);
+            }
         }
         $sitemap = file_get_contents(public_path('sitemap.xml'));
         foreach (['/services', '/shop', '/free-guide', '/demos/keystone-wordpress-theme/'] as $path) {
