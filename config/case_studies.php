@@ -8,6 +8,38 @@
 
 return [
 
+    'atelier-framer-template' => [
+        'title' => 'Atelier: Framer Template for Design Studios',
+        'seo_title' => 'Atelier Framer Template for Design Studios | Template by Haythem Aljane',
+        'seo_description' => 'Template case study: Atelier, a dark one-page website template for design studios and freelancers, designed for Framer by Haythem Aljane.',
+        'tagline' => 'A dark, bold one-page website template for studios and freelancers, designed for Framer.',
+        'image' => '/images/projects/atelier-framer-template.webp',
+        'demo' => '/demos/atelier-framer-template/',
+        'role' => 'Product idea, UI design and responsive layouts',
+        'type' => 'Website template / Framer',
+        'tools' => ['Figma', 'Framer', 'Auto layout', 'Responsive design'],
+        'challenge' => 'Freelancers and small studios need a site that feels confident and premium on day one. The goal was a single page that sells their work and services, and that a buyer can rebrand in an afternoon.',
+        'approach' => [
+            'One page with twelve sections in the order a client reads them: who you are, proof, work, services, process, price and next step.',
+            'A dark base with one lime accent, so buttons and key numbers stand out and rebranding means changing one colour.',
+            'Abstract project artwork, so the template never looks like someone else\'s portfolio.',
+            'A phone layout drawn for every section, with full-width buttons and stacked cards.',
+        ],
+        'built' => [
+            'Desktop (1440) and phone (390) layouts in Figma, every section in auto layout so it maps to Framer stacks.',
+            'A small colour and type system: six colours and one font family.',
+            'Store visuals and a step-by-step build and publishing guide for Framer.',
+        ],
+        'shows' => 'Landing page design, layout systems that translate to no-code tools, and template product thinking.',
+        'note' => 'Atelier is a demo studio. Every name, project, price and the testimonial are placeholders.',
+        'gallery' => [
+            ['src' => '/images/case-studies/atelier/cover.jpg', 'w' => 1600, 'h' => 900, 'wide' => true, 'title' => 'Atelier', 'caption' => 'The template at a glance, on desktop and phone.', 'alt' => 'Atelier cover with the desktop hero in a browser and the phone layout beside it'],
+            ['src' => '/images/case-studies/atelier/desktop-1.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop, part one', 'caption' => 'Hero, showreel, client names, work and services.', 'alt' => 'Top half of the Atelier desktop page'],
+            ['src' => '/images/case-studies/atelier/desktop-2.jpg', 'w' => 1600, 'h' => 1000, 'wide' => true, 'title' => 'Desktop, part two', 'caption' => 'Process, testimonial, pricing, FAQ and footer.', 'alt' => 'Bottom half of the Atelier desktop page'],
+            ['src' => '/images/case-studies/atelier/mobile.jpg', 'w' => 1600, 'h' => 880, 'wide' => true, 'title' => 'Mobile', 'caption' => 'A phone layout for every section.', 'alt' => 'Four Atelier phone screens'],
+        ],
+    ],
+
     'hearth-social-pack' => [
         'title' => 'Hearth: Canva Instagram Pack for Cafés',
         'seo_title' => 'Hearth Canva Instagram Pack for Cafés | Template by Haythem Aljane',

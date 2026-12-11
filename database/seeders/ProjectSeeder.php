@@ -297,6 +297,18 @@ class ProjectSeeder extends Seeder
                 'order' => 26,
             ],
             [
+                'title' => 'Atelier: Framer Template for Design Studios',
+                'description' => 'Website template of my own: a dark, bold one-page site for studios and freelancers, designed for Framer.',
+                'details' => 'Atelier is a one-page website template I designed to sell on the Framer Marketplace under AH Web Design. Twelve sections (hero with stats, showreel, client names, selected work, services, process, testimonial, pricing, FAQ, call to action and footer), each with a desktop and a phone layout, one accent colour and Inter type. Every name, project, price and the testimonial are placeholders.',
+                'image' => '/images/projects/atelier-framer-template.webp',
+                'url' => '/demos/atelier-framer-template/',
+                'github_url' => null,
+                'technologies' => ['Figma', 'Framer', 'Web Design', 'Template'],
+                'category' => 'design',
+                'featured' => true,
+                'order' => 27,
+            ],
+            [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax Guest House (Prototype)',
