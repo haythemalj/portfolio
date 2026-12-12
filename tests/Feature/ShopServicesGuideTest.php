@@ -11,31 +11,50 @@ class ShopServicesGuideTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_shop_lists_every_product_with_its_price_and_no_buy_link_yet()
+    public function test_shop_lists_every_product_with_its_price_and_how_to_buy()
     {
         $html = $this->get('/shop')->assertOk()->getContent();
         $items = config('products.items');
         $this->assertCount(10, $items);
+        $ordered = ['lumen-website-kit', 'hearth-social-pack', 'strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit'];
         foreach ($items as $slug => $p) {
             $this->assertStringContainsString('id="'.$slug.'"', $html);
             $this->assertStringContainsString('$'.($p['launch_price'] ?? $p['price']), $html, $slug);
             $this->assertStringContainsString('href="'.$p['page'].'"', $html, $slug);
+            // nsave links can be paid only once, so none goes in buy_url.
             $this->assertNull($p['buy_url'], $slug);
+            $this->assertSame(in_array($slug, $ordered, true), ! empty($p['order']), $slug);
             $this->assertFileExists(public_path(ltrim($p['image'], '/')), $slug);
             $this->assertFileExists(public_path(trim($p['page'], '/').'/index.html'), $slug);
         }
-        $this->assertSame(10, substr_count($html, 'data-buy="'));
+        $this->assertSame(7, substr_count($html, 'data-order="'));
+        $this->assertSame(3, substr_count($html, 'data-buy="'));
+        $this->assertStringContainsString('href="mailto:'.config('portfolio.contact_email').'?subject=Order%3A%20Lumen%20%28%2439%29', $html);
         $this->assertStringContainsString('Recording now', $html);
         $this->assertStringNotContainsString('Buy now', $html);
+        $this->assertStringNotContainsString('instant download', $html);
         $this->assertStringContainsString('"@type":"ItemList"', $html);
     }
 
-    public function test_shop_shows_a_buy_button_once_a_payment_link_is_set()
+    public function test_a_reusable_checkout_link_replaces_the_order_button()
     {
-        config(['products.items.found-website-guide.buy_url' => 'https://example.com/pay/found']);
+        config(['products.items.lumen-website-kit.buy_url' => 'https://example.com/pay/lumen']);
         $html = $this->get('/shop')->assertOk()->getContent();
-        $this->assertStringContainsString('href="https://example.com/pay/found"', $html);
-        $this->assertSame(9, substr_count($html, 'data-buy="'));
+        $this->assertStringContainsString('href="https://example.com/pay/lumen"', $html);
+        $this->assertStringContainsString('Buy now', $html);
+        $this->assertSame(6, substr_count($html, 'data-order="'));
+    }
+
+    public function test_product_pages_offer_email_orders_when_ready()
+    {
+        foreach (['strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit'] as $slug) {
+            $html = file_get_contents(public_path('demos/'.$slug.'/index.html'));
+            $this->assertStringContainsString('data-order="'.$slug.'"', $html, $slug);
+            $this->assertStringContainsString('mailto:haythem@haythemdev.site?subject=Order', $html, $slug);
+        }
+        foreach (glob(public_path('demos/*/index.html')) as $file) {
+            $this->assertStringNotContainsString('instant download', file_get_contents($file), $file);
+        }
     }
 
     public function test_services_page_lists_every_digital_service_with_from_prices()
