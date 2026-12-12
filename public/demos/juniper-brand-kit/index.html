@@ -36,6 +36,7 @@ h1{font-size:clamp(44px,6.4vw,88px);line-height:1;margin:14px 0 18px}
 .price small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
 .btn.ghost{border:1px solid #33333f;color:var(--text)}
+.btn.order{margin-left:auto;background:#E50000;color:#fff}
 .btn.soon{margin-left:auto;background:#24242d;color:#c7c7d1;cursor:not-allowed;border:1px dashed #44444f}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .cover{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -51,7 +52,7 @@ ul.inc li{margin:6px 0}
 .shot img{display:block;width:100%;height:auto}
 .foot{display:flex;justify-content:space-between;gap:12px;padding:56px 6vw 0;color:var(--muted);font-size:14px}
 .foot a{color:#ff4d4d;text-decoration:none}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.btn.soon{margin-left:0}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.btn.soon,.btn.order{margin-left:0}}
 </style>
 </head>
 <body>
@@ -63,9 +64,10 @@ ul.inc li{margin:6px 0}
     <p>An 11-page brand kit you edit in Canva: story, logo system, colours, type, voice, business cards, social posts and print. One guide that keeps everything you make consistent.</p>
     <div class="tools"><span>Canva</span><span>Branding</span><span>Brand guidelines</span><span>Print</span></div>
     <div class="buy">
-      <div class="price"><span>$19</span><small>one-time, instant download</small></div>
-      <span class="btn soon" aria-disabled="true" data-buy="juniper-brand-kit">Coming soon</span>
+      <div class="price"><span>$19</span><small>one-time, files sent by email</small></div>
+      <a class="btn order" href="mailto:haythem@haythemdev.site?subject=Order%3A%20Juniper%20%28%2419%29&amp;body=Hi%20Haythem%2C%0A%0AI%27d%20like%20to%20buy%20Juniper%20%28Brand%20kit%20%C2%B7%20Canva%2C%20%2419%29.%0A%0AMy%20name%3A%0AMy%20country%3A%0A%0AThank%20you%21" data-order="juniper-brand-kit">Order by email</a>
     </div>
+    <p class="howbuy" style="color:var(--muted);font-size:14px;max-width:520px;margin:12px 0 0">I reply with a secure card payment link and email your files once you've paid. No email app? Write to haythem@haythemdev.site.</p>
     <div class="cta"><a class="btn ghost" href="/demos/hearth-social-pack/">See the Hearth Instagram pack</a><a class="btn ghost" href="/#contact">Ask about this product</a></div>
   </div>
   <figure class="cover"><img src="/images/products/juniper-brand-kit/cover.jpg" width="1600" height="900" alt="Juniper: Canva Brand Kit for New Small Businesses cover"></figure>

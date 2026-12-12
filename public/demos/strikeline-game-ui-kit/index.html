@@ -36,6 +36,7 @@ h1{font-size:clamp(44px,6.4vw,88px);line-height:1;margin:14px 0 18px}
 .price small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
 .btn.ghost{border:1px solid #33333f;color:var(--text)}
+.btn.order{margin-left:auto;background:#E50000;color:#fff}
 .btn.soon{margin-left:auto;background:#24242d;color:#c7c7d1;cursor:not-allowed;border:1px dashed #44444f}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .cover{border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
@@ -51,7 +52,7 @@ ul.inc li{margin:6px 0}
 .shot img{display:block;width:100%;height:auto}
 .foot{display:flex;justify-content:space-between;gap:12px;padding:56px 6vw 0;color:var(--muted);font-size:14px}
 .foot a{color:#ff4d4d;text-decoration:none}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.btn.soon{margin-left:0}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:40px}.btn.soon,.btn.order{margin-left:0}}
 </style>
 </head>
 <body>
@@ -63,9 +64,10 @@ ul.inc li{margin:6px 0}
     <p>Store, offer popup and battle pass screens for a mobile shooter, built from more than 40 reusable Figma components. Swap the art and the colours and it fits your own game.</p>
     <div class="tools"><span>Figma</span><span>Game UI</span><span>Components</span><span>Mobile</span></div>
     <div class="buy">
-      <div class="price"><span>$29</span><small>one-time, instant download</small></div>
-      <span class="btn soon" aria-disabled="true" data-buy="strikeline-game-ui-kit">Coming soon</span>
+      <div class="price"><span>$29</span><small>one-time, files sent by email</small></div>
+      <a class="btn order" href="mailto:haythem@haythemdev.site?subject=Order%3A%20Strikeline%20%28%2429%29&amp;body=Hi%20Haythem%2C%0A%0AI%27d%20like%20to%20buy%20Strikeline%20%28Game%20UI%20kit%20%C2%B7%20Figma%2C%20%2429%29.%0A%0AMy%20name%3A%0AMy%20country%3A%0A%0AThank%20you%21" data-order="strikeline-game-ui-kit">Order by email</a>
     </div>
+    <p class="howbuy" style="color:var(--muted);font-size:14px;max-width:520px;margin:12px 0 0">I reply with a secure card payment link and email your files once you've paid. No email app? Write to haythem@haythemdev.site.</p>
     <div class="cta"><a class="btn ghost" href="/demos/strikeline-game-ui/">See the Strikeline game UI project</a><a class="btn ghost" href="/#contact">Ask about this product</a></div>
   </div>
   <figure class="cover"><img src="/images/products/strikeline-game-ui-kit/cover.jpg" width="1600" height="900" alt="Strikeline: Game UI Kit for Mobile Shooters cover"></figure>

@@ -1,9 +1,17 @@
 @php
-  // Digital products. Data in config/products.php. A product's buy button shows
-  // only once its 'buy_url' (a payment link) is set; until then it says "Coming soon".
+  // Digital products. Data in config/products.php. A reusable checkout in 'buy_url'
+  // shows "Buy now"; 'order' => true shows "Order" (an email to Haythem, who replies
+  // with a one-time payment link); otherwise the product says "Coming soon".
   $siteUrl = rtrim(config('app.url'), '/');
   $cur = config('products.currency', '$');
   $items = config('products.items', []);
+  $orderEmail = config('portfolio.contact_email');
+  $orderLink = function ($p) use ($orderEmail, $cur) {
+      $price = $cur.($p['launch_price'] ?? $p['price']);
+      $subject = 'Order: '.$p['name'].' ('.$price.')';
+      $body = "Hi Haythem,\n\nI'd like to buy ".$p['name'].' ('.$p['type'].', '.$price.").\n\nMy name:\nMy country:\n\nThank you!";
+      return 'mailto:'.$orderEmail.'?subject='.rawurlencode($subject).'&body='.rawurlencode($body);
+  };
   $schema = [
       '@context' => 'https://schema.org',
       '@type' => 'ItemList',
@@ -25,7 +33,7 @@
 @endphp
 @extends('layouts.site', [
   'title' => 'Shop: Website Kits, Templates and Guides | AH Web Design',
-  'description' => 'Website kits, WordPress and Shopify templates, Canva packs, a freelancer toolkit and an e-book by AH Web Design. One-time price, instant download.',
+  'description' => 'Website kits, WordPress and Shopify templates, Canva packs, a freelancer toolkit and an e-book by AH Web Design. One-time price, files sent by email.',
   'canonical' => $siteUrl.'/shop',
   'schema' => $schema,
   'ogImage' => '/images/projects/lumen-website-kit.webp',
@@ -52,7 +60,8 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Shop</span></nav>
     <span class="kicker">AH Web Design shop</span>
     <h1>Templates and kits <span>made to sell for you</span></h1>
-    <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, Canva packs and guides I designed for small businesses and freelancers. One-time price, instant download, no subscription.</p>
+    <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, Canva packs and guides I designed for small businesses and freelancers. One-time price, no subscription.</p>
+    <p class="note" style="margin-top:10px">How to buy: press <strong>Order</strong> and send the email. I'll reply with a secure card payment link, and send your files by email once you've paid. No email app? Write to <a href="mailto:{{ $orderEmail }}" style="color:#fff;text-decoration:underline">{{ $orderEmail }}</a> with the product name.</p>
   </section>
 
   <section>
@@ -70,6 +79,8 @@
               <a class="btn btn-ghost btn-sm" href="{{ $p['page'] }}">View details</a>
               @if(!empty($p['buy_url']))
                 <a class="btn btn-primary btn-sm" href="{{ $p['buy_url'] }}" target="_blank" rel="noopener noreferrer">Buy now</a>
+              @elseif(!empty($p['order']))
+                <a class="btn btn-primary btn-sm" href="{{ $orderLink($p) }}" data-order="{{ $slug }}">Order</a>
               @else
                 <span class="btn btn-soon btn-sm" aria-disabled="true" data-buy="{{ $slug }}">{{ $p['soon_note'] ?? 'Coming soon' }}</span>
               @endif

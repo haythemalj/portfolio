@@ -6,6 +6,11 @@
 | buy_url: paste the payment link here (for example an nsave payment link).
 | While it is empty, the shop shows "Coming soon" instead of a buy button.
 | launch_price (optional): shown as the price, with the regular price struck through.
+| order: true shows an "Order" button that opens an email to the contact address
+| (config/portfolio.php). Haythem replies with a one-time nsave card payment link
+| and emails the files once paid. An nsave link can be paid only once, so it never
+| goes in buy_url. A reusable checkout (for example Gumroad) goes in buy_url and
+| takes the place of the Order button.
 */
 
 return [
@@ -23,6 +28,7 @@ return [
             'page' => '/demos/lumen-website-kit/',
             'includes' => ['Home, Menu, About and Contact pages', 'Desktop and mobile layouts', 'HTML and CSS version included'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'hearth-social-pack' => [
@@ -34,6 +40,7 @@ return [
             'page' => '/demos/hearth-social-pack/',
             'includes' => ['20 posts at 1080 × 1350', 'A 3-slide carousel set', 'Works on the free Canva plan'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'atelier-framer-template' => [
@@ -56,6 +63,7 @@ return [
             'page' => '/demos/strikeline-game-ui-kit/',
             'includes' => ['3 screens at 1920 × 1080', '40+ reusable components', 'Free Google fonts, vector art'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'keystone-wordpress-theme' => [
@@ -67,6 +75,7 @@ return [
             'page' => '/demos/keystone-wordpress-theme/',
             'includes' => ['10 block patterns for a full homepage', '3 colour styles', 'Edit it all in the Site Editor'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'mercato-shopify-sections' => [
@@ -78,6 +87,7 @@ return [
             'page' => '/demos/mercato-shopify-sections/',
             'includes' => ['Hero, reviews, comparison, FAQ and more', 'No app and no monthly fee', 'Step-by-step install guide'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'juniper-brand-kit' => [
@@ -89,6 +99,7 @@ return [
             'page' => '/demos/juniper-brand-kit/',
             'includes' => ['Logo system and colour palette', 'Business cards and social posts', 'Works on the free Canva plan'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'ledger-freelancer-toolkit' => [
@@ -100,6 +111,7 @@ return [
             'page' => '/demos/ledger-freelancer-toolkit/',
             'includes' => ['Proposal, invoice and welcome guide', 'Self-calculating Excel invoice', 'Five client email templates'],
             'buy_url' => null,
+            'order' => true,
         ],
 
         'found-website-guide' => [
