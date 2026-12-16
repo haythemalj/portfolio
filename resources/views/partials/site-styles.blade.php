@@ -28,7 +28,7 @@ a{text-decoration:none;color:inherit}
   transition:all .3s ease;
 }
 .nav-logo-wrap:hover{transform:translateY(-1px);border-color:rgba(229,0,0,.15);box-shadow:0 10px 26px rgba(229,0,0,.08)}
-.nav-logo-img{height:32px;flex-shrink:0;transition:all .3s;filter:drop-shadow(0 0 14px rgba(229,0,0,.2))}
+.nav-logo-img{width:76px;height:40px;object-fit:contain;flex-shrink:0;transition:all .3s;filter:drop-shadow(0 0 14px rgba(229,0,0,.2))}
 .nav-logo-text{
   font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.15em;
   color:var(--red);opacity:1;transition:opacity .3s;white-space:nowrap;margin-left:12px;
@@ -280,7 +280,8 @@ h2.section-title span{color:var(--red)}
 .hero-img-ring{width:320px;height:320px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;position:relative;animation:spin 20s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-img-ring::before{content:'AH';position:absolute;top:-1px;right:60px;font-family:'Bebas Neue',sans-serif;font-size:.85rem;color:var(--red);letter-spacing:.1em;background:var(--black);padding:0 6px}
-.hero-avatar{width:268px;height:268px;border-radius:50%;object-fit:cover;border:3px solid rgba(229,0,0,.25);box-shadow:0 0 60px rgba(229,0,0,.12);animation:none;display:block}
+/* The ring (border and AH mark) spins. The portrait counter-rotates so it stays upright. */
+.hero-avatar{width:268px;height:268px;border-radius:50%;object-fit:cover;border:3px solid rgba(229,0,0,.25);box-shadow:0 0 60px rgba(229,0,0,.12);display:block;animation:spin 20s linear infinite reverse}
 .hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase}
 .hero-scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--red),transparent);animation:scrollLine 1.5s ease infinite}
 @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -547,6 +548,7 @@ h2.section-title.inview::after{transform:scaleX(1)}
   .reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}
   h2.section-title::after{transform:none}
   .btn::after,.scroll-progress{display:none}
+  .hero-img-ring,.hero-avatar{animation:none}
 }
 
 /* ===== MOBILE ===== */
@@ -668,6 +670,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   .page-home .nav-link::before{display:none}
 }
 
+/* 360–390px phones: the chat and WhatsApp floats are 48px wide, 16px from the right.
+   Keep hero text, and the rest of the page, out of that column. The contact
+   section also hides the floats while the form or FAQ is on screen. */
+@media(max-width:480px){
+  .page-home .hero{padding-inline-end:80px}
+  .page-home .hero-tools{margin-inline-end:-62px}
+  .page-home .portfolio-main>section{padding-inline-end:80px}
+}
 .services-more{margin-top:26px;text-align:center;color:var(--muted)}
 .services-more a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
 .services-more a:hover{color:var(--red)}

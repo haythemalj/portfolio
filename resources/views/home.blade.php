@@ -96,6 +96,10 @@
     <span></span><span></span><span></span>
   </button>
 
+  <a class="nav-logo-wrap" href="/">
+    <img class="nav-logo-img" src="/logo.png" alt="AH Web Design" width="76" height="40">
+  </a>
+
   <div class="nav-links">
     <a href="#hero" class="nav-link active" data-section="hero" aria-label="Home">
       {!! \App\Support\Icons::html('house', 18) !!}<span class="nav-label">Home</span>
