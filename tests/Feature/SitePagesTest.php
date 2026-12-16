@@ -16,6 +16,21 @@ class SitePagesTest extends TestCase
         $this->assertSame(1, substr_count($html, ':root{--red:#e50000'));
     }
 
+    public function test_nav_shows_the_logo()
+    {
+        $logo = '<img src="/logo.png" alt="AH Web Design" width="76" height="40">';
+        foreach (['/shop', '/services', '/case-studies', '/free-guide'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            $this->assertStringContainsString('<a class="brand notranslate" translate="no" href="/">'.$logo.'</a>', $html, $page);
+            $this->assertStringNotContainsString('HAYTHEM <span>ALJANE</span>', $html, $page);
+        }
+        foreach (['/', '/cv'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            $this->assertStringContainsString('class="nav-logo-img" src="/logo.png" alt="AH Web Design" width="76" height="40"', $html, $page);
+            $this->assertStringContainsString('href="/"', $html, $page);
+        }
+    }
+
     public function test_cv_page_has_the_cv_sections()
     {
         $html = $this->get('/cv')->assertOk()->getContent();
@@ -313,6 +328,10 @@ class SitePagesTest extends TestCase
         foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $path) {
             $this->assertStringContainsString('prefers-reduced-motion', $this->get($path)->getContent(), $path);
         }
+        $home = $this->get('/')->getContent();
+        // The ring spins. The portrait plays the same spin backwards, so the photo stays upright.
+        $this->assertStringContainsString('animation:spin 20s linear infinite reverse', $home);
+        $this->assertStringContainsString('.hero-img-ring,.hero-avatar{animation:none}', $home);
     }
 
     public function test_quote_button_keeps_its_label_after_an_error()

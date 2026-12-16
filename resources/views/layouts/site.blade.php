@@ -53,8 +53,8 @@ img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:50;background:rgba(8,8,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.brand{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:1px;color:var(--white)}
-.brand span{color:var(--red)}
+.brand{display:inline-flex;align-items:center;flex:0 0 auto;min-width:44px;min-height:44px;line-height:0}
+.brand img{width:76px;height:40px;object-fit:contain}
 .top nav{display:flex;align-items:center;gap:20px;font-size:.88rem}
 .top nav a{color:var(--muted);transition:color .2s}
 .top nav a:hover,.top nav a[aria-current="page"]{color:var(--white)}
@@ -143,7 +143,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand notranslate" translate="no" href="{{ $home }}">HAYTHEM <span>ALJANE</span></a>
+    <a class="brand notranslate" translate="no" href="{{ $home }}"><img src="/logo.png" alt="AH Web Design" width="76" height="40"></a>
     <nav aria-label="{{ $ui['menu'] }}">
       <a href="/services" @if(request()->is('services')) aria-current="page" @endif>Services</a>
       <a href="/#projects">Projects</a>

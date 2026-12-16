@@ -47,10 +47,14 @@ class ShopServicesGuideTest extends TestCase
 
     public function test_product_pages_offer_email_orders_when_ready()
     {
-        foreach (['strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit'] as $slug) {
+        foreach (['lumen-website-kit', 'hearth-social-pack', 'strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit'] as $slug) {
+            $product = config('products.items.'.$slug);
+            $price = $product['launch_price'] ?? $product['price'];
             $html = file_get_contents(public_path('demos/'.$slug.'/index.html'));
+            $this->assertStringContainsString('<span>$'.$price.'</span>', $html, $slug);
+            $this->assertStringContainsString('>Order by email</a>', $html, $slug);
             $this->assertStringContainsString('data-order="'.$slug.'"', $html, $slug);
-            $this->assertStringContainsString('mailto:haythem@haythemdev.site?subject=Order', $html, $slug);
+            $this->assertStringContainsString('mailto:haythem@haythemdev.site?subject='.rawurlencode('Order: '.$product['name'].' ($'.$price.')'), $html, $slug);
         }
         foreach (glob(public_path('demos/*/index.html')) as $file) {
             $this->assertStringNotContainsString('instant download', file_get_contents($file), $file);
