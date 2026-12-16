@@ -23,11 +23,10 @@ a{text-decoration:none;color:inherit}
 /* Logo area */
 .nav-logo-wrap{
   display:flex;align-items:center;justify-content:flex-start;
-  flex-shrink:0;position:relative;padding:4px 10px;border-radius:12px;
-  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.04);
-  transition:all .3s ease;
+  flex-shrink:0;position:relative;padding:0;border:0;background:none;
+  line-height:0;transition:transform .3s ease;
 }
-.nav-logo-wrap:hover{transform:translateY(-1px);border-color:rgba(229,0,0,.15);box-shadow:0 10px 26px rgba(229,0,0,.08)}
+.nav-logo-wrap:hover{transform:translateY(-1px)}
 .nav-logo-img{width:76px;height:40px;object-fit:contain;flex-shrink:0;transition:all .3s;filter:drop-shadow(0 0 14px rgba(229,0,0,.2))}
 .nav-logo-text{
   font-family:'Bebas Neue',sans-serif;font-size:.9rem;letter-spacing:.15em;
@@ -206,11 +205,11 @@ a{text-decoration:none;color:inherit}
 }
 
 @media(min-width:1201px){
-  .leftnav{padding:0 60px;height:74px}
-  .leftnav .nav-links{gap:10px}
-  .nav-link{padding:10px 18px;border-radius:12px}
-  .nav-social{padding:8px 14px}
-  .nav-bottom{padding-left:24px}
+  .leftnav{padding:0 28px;height:74px}
+  .leftnav .nav-links{gap:6px;padding:0 8px}
+  .nav-link{padding:10px 12px;border-radius:12px}
+  .nav-social{padding:8px 10px}
+  .nav-bottom{gap:8px;padding-left:12px}
   .hero{padding:110px 120px 90px}
   .hero-inner{gap:90px}
   .hero h1{font-size:clamp(5rem,6vw,8rem)}
@@ -224,6 +223,12 @@ a{text-decoration:none;color:inherit}
   .project-card,.service-card,.lead-card{border-radius:18px}
   .project-card:hover{box-shadow:0 34px 70px rgba(0,0,0,.45),0 12px 40px rgba(229,0,0,.12);transform:translateY(-8px)}
   .nav-links{justify-content:center}
+}
+/* Social labels are the widest items. Icons only until the row has room. */
+@media(min-width:1201px) and (max-width:1500px){
+  .nav-social-label{display:none}
+  .nav-social{padding:0 10px;justify-content:center}
+  .nav-bottom{gap:6px;padding-left:10px}
 }
 
 /* ===== SECTIONS ===== */
@@ -670,13 +675,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   .page-home .nav-link::before{display:none}
 }
 
-/* 360–390px phones: the chat and WhatsApp floats are 48px wide, 16px from the right.
-   Keep hero text, and the rest of the page, out of that column. The contact
-   section also hides the floats while the form or FAQ is on screen. */
+/* 360–390px phones: the 48px floats sit 16px from the right and cover the
+   hero stats (EN / English only). Inset only that row. The contact section
+   hides the floats while the form or FAQ is on screen, and the other
+   sections keep their normal width so swipe cards still peek. */
 @media(max-width:480px){
-  .page-home .hero{padding-inline-end:80px}
-  .page-home .hero-tools{margin-inline-end:-62px}
-  .page-home .portfolio-main>section{padding-inline-end:80px}
+  .page-home .hero-stats{padding-inline-end:80px}
 }
 .services-more{margin-top:26px;text-align:center;color:var(--muted)}
 .services-more a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
