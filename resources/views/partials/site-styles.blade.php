@@ -226,9 +226,10 @@ a{text-decoration:none;color:inherit}
 }
 /* Social labels are the widest items. Icons only until the row has room. */
 @media(min-width:1201px) and (max-width:1500px){
+  .nav-logo-wrap{min-height:44px}
   .nav-social-label{display:none}
   .nav-social{padding:0 10px;justify-content:center}
-  .nav-bottom{gap:6px;padding-left:10px}
+  .nav-bottom{gap:4px;padding-left:10px}
 }
 
 /* ===== SECTIONS ===== */
