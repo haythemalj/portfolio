@@ -30,29 +30,6 @@ class Pricing
         return str_replace(':n', (string) $days, $pattern);
     }
 
-    /** schema.org OfferCatalog with the starting price of each package. */
-    public static function offerCatalog(string $lang, string $siteUrl): array
-    {
-        $t = self::text($lang);
-        $offers = [];
-        foreach (config('pricing.packages', []) as $key => $package) {
-            $name = $t['packages'][$key]['name'] ?? $key;
-            $offers[] = [
-                '@type' => 'Offer',
-                'name' => $name,
-                'description' => $t['packages'][$key]['desc'] ?? '',
-                'url' => $siteUrl.($lang === 'en' ? '/' : '/'.$lang).'#pricing',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'minPrice' => $package['price'],
-                    'priceCurrency' => 'EUR',
-                ],
-                'itemOffered' => ['@type' => 'Service', 'name' => $name],
-            ];
-        }
-        return ['@type' => 'OfferCatalog', 'name' => $t['title'][0].' '.$t['title'][1], 'itemListElement' => $offers];
-    }
-
     /**
      * Hero proof line, from the live prices: e.g. ["Site vitrine dès 590 €",
      * "Landing page dès 290 €", "En ligne en 5 à 15 jours"].

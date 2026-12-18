@@ -55,6 +55,9 @@ class ShopServicesGuideTest extends TestCase
             $this->assertStringContainsString('>Order by email</a>', $html, $slug);
             $this->assertStringContainsString('data-order="'.$slug.'"', $html, $slug);
             $this->assertStringContainsString('mailto:haythem@haythemdev.site?subject='.rawurlencode('Order: '.$product['name'].' ($'.$price.')'), $html, $slug);
+            preg_match('#<script type="application/ld\+json">(.*?)</script>#s', $html, $ld);
+            $this->assertNotEmpty($ld[1] ?? '', $slug);
+            $this->assertDoesNotMatchRegularExpression('/"offers"\s*:|"price"\s*:|"priceCurrency"\s*:/', $ld[1], $slug);
         }
         foreach (glob(public_path('demos/*/index.html')) as $file) {
             $this->assertStringNotContainsString('instant download', file_get_contents($file), $file);
@@ -70,7 +73,8 @@ class ShopServicesGuideTest extends TestCase
         // Website prices come from config/pricing.php, so both pages always agree.
         $this->assertStringContainsString('€'.number_format(config('pricing.packages.business.price')), $html);
         $this->assertStringContainsString('€'.number_format(config('pricing.extras.care.price')).'<em>/month</em>', $html);
-        $this->assertStringContainsString('"@type":"OfferCatalog"', $html);
+        $this->assertStringNotContainsString('"@type":"OfferCatalog"', $html);
+        $this->assertDoesNotMatchRegularExpression('/"offers"\s*:|"priceRange"\s*:|"minPrice"\s*:/', $html);
     }
 
     public function test_nav_footer_and_sitemap_link_the_new_pages()

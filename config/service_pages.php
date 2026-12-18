@@ -20,7 +20,7 @@ return [
         'lang' => 'en',
         'path' => '/restaurant-websites',
         'title' => 'Restaurant Website Design | Haythem Aljane, Web Developer',
-        'description' => 'Restaurant and café websites by Haythem Aljane, remote web developer and UI/UX designer: menu, photos, opening hours, map and a WhatsApp or booking button. Fast on phones, fixed prices from :landing.',
+        'description' => 'Restaurant and café websites by Haythem Aljane, remote web developer and UI/UX designer: menu, photos, opening hours, map and a WhatsApp or booking button. Fast on phones.',
         'crumb' => 'Restaurant websites',
         'kicker' => 'Restaurant & café website design',
         'h1' => ['Websites for', 'restaurants & cafés'],

@@ -9,8 +9,11 @@
 <meta name="description" content="CV of Haythem Aljane, remote web developer and UI/UX designer offering digital services: web development, UI/UX design, e-commerce, SEO and branding. Remote, worldwide.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
+<meta http-equiv="content-language" content="en">
 <title>Haythem Aljane | CV: Web Developer &amp; UI/UX Designer</title>
 <link rel="canonical" href="{{ $siteUrl }}/cv">
+<link rel="alternate" hreflang="en" href="{{ $siteUrl }}/cv">
+<link rel="alternate" hreflang="x-default" href="{{ $siteUrl }}/cv">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ $siteUrl }}/favicon-16x16.png">

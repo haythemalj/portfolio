@@ -6,11 +6,14 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
+<meta name="description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites, e-commerce and online shops, plus UI/UX design, SEO, branding and social media content.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
+<meta http-equiv="content-language" content="en">
 <title>Haythem Aljane | Web Developer &amp; UI/UX Designer</title>
 <link rel="canonical" href="{{ $siteUrl }}/">
+<link rel="alternate" hreflang="en" href="{{ $siteUrl }}/">
+<link rel="alternate" hreflang="x-default" href="{{ $siteUrl }}/">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ $siteUrl }}/favicon-16x16.png">
@@ -21,7 +24,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
 <meta property="og:title" content="Haythem Aljane | Web Developer &amp; UI/UX Designer">
-<meta property="og:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
+<meta property="og:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites, e-commerce and online shops, plus UI/UX design, SEO, branding and social media content.">
 <meta property="og:url" content="{{ $siteUrl }}/">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +32,7 @@
 <meta property="og:image:alt" content="Haythem Aljane, web developer and UI/UX designer for small businesses">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Haythem Aljane | Web Developer &amp; UI/UX Designer">
-<meta name="twitter:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
+<meta name="twitter:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites, e-commerce and online shops, plus UI/UX design, SEO, branding and social media content.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -49,7 +52,6 @@
       'founder' => ['@id' => $siteUrl.'/#person'],
       'sameAs' => \App\Support\SiteSchema::sameAs(),
       'areaServed' => 'Worldwide',
-      'hasOfferCatalog' => \App\Support\Pricing::offerCatalog('en', $siteUrl),
     ],
     [
       '@type' => 'WebSite',

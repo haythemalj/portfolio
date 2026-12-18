@@ -29,7 +29,7 @@
       return [
           '@type' => 'Question',
           'name' => $item['q'],
-          'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+          'acceptedAnswer' => ['@type' => 'Answer', 'text' => \App\Support\SeoSnippet::withoutPrices($item['a'])],
       ];
   }, $faq['items']),
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
