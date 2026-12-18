@@ -6,6 +6,9 @@
   $rtl = false;
   $home = '/';
   $ui = ['menu' => 'Main menu', 'services' => 'Services', 'projects' => 'Projects', 'contact' => 'Contact', 'home' => 'Home', 'cases' => 'Case studies', 'tagline' => 'Digital services for small businesses · remote, worldwide'];
+  $alternates = $alternates ?? [];
+  if (empty($alternates['en'])) { $alternates['en'] = $canonical; }
+  if (empty($alternates['x-default'])) { $alternates['x-default'] = $canonical; }
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $lang }}" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
@@ -16,6 +19,7 @@
 <meta name="description" content="{{ $description }}">
 <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large' }}">
 <meta name="author" content="{{ $brand ?? 'Haythem Aljane' }}">
+<meta http-equiv="content-language" content="en">
 <link rel="canonical" href="{{ $canonical }}">
 @foreach(($alternates ?? []) as $hreflang => $href)
 <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ $href }}">

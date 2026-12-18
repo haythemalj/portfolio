@@ -512,7 +512,8 @@ class SitePagesTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/:(landing|business|shop|fix|care)(_days)?\b/', strip_tags(preg_replace('#<script.*?</script>#s', '', $html)));
             $this->assertStringContainsString('<loc>https://haythemdev.site'.$page['path'].'</loc>', $sitemap);
         }
-        $this->get('/restaurant-websites')->assertSee('€290')->assertDontSee('hreflang="fr"', false);
+        $this->get('/restaurant-websites')->assertSee('€290')->assertDontSee('hreflang="fr"', false)
+            ->assertSee('hreflang="x-default"', false);
         $this->assertSame(['en'], array_values(array_unique(array_column(config('service_pages'), 'lang'))));
     }
 
@@ -541,6 +542,7 @@ class SitePagesTest extends TestCase
         foreach (['/', '/cv', '/restaurant-websites', '/case-studies'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertStringContainsString('<html lang="en"', $html, $url);
+            $this->assertStringContainsString('hreflang="x-default"', $html, $url);
             $this->assertStringNotContainsString('hreflang="fr"', $html, $url);
             $this->assertStringNotContainsString('href="/fr"', $html, $url);
             $this->assertStringNotContainsString('href="/ar"', $html, $url);
@@ -554,5 +556,67 @@ class SitePagesTest extends TestCase
         }
         $this->assertStringNotContainsString('data-lsw-native="fr"', $home);
         $this->assertNull(config('landing'));
+    }
+
+    /** Search snippets stay English and never advertise a price before the click. */
+    public function test_public_pages_use_english_snippets_without_prices()
+    {
+        $siteUrl = rtrim(config('app.url'), '/');
+        $pages = ['/', '/cv', '/services', '/shop', '/restaurant-websites', '/case-studies', '/free-guide'];
+        foreach (array_keys(config('case_studies')) as $slug) {
+            $pages[] = '/case-studies/'.$slug;
+        }
+
+        foreach ($pages as $url) {
+            $response = $this->withHeaders(['Accept-Language' => 'fr-FR,fr;q=0.9'])->get($url)->assertOk();
+            $html = $response->getContent();
+            $response->assertHeader('Content-Language', 'en');
+            $this->assertStringContainsString('<html lang="en"', $html, $url);
+            $this->assertStringContainsString('hreflang="x-default"', $html, $url);
+
+            $snippets = $this->snippetFields($html);
+            $this->assertNotSame('', $snippets['title'], $url);
+            $this->assertNotSame('', $snippets['description'], $url);
+            foreach ($snippets as $field => $value) {
+                $this->assertDoesNotMatchRegularExpression('/€|\$\s*\d|\d+\s*€|(?:from|dès)\s+\d/iu', $value, $url.' '.$field);
+                $this->assertDoesNotMatchRegularExpression('/\b(?:290|590|990|49|39)\b/', $value, $url.' '.$field);
+            }
+            $this->assertDoesNotMatchRegularExpression('/Sites web pour petites entreprises|Prix fixes dès/u', $html, $url);
+
+            preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
+            foreach ($blocks[1] as $json) {
+                $this->assertDoesNotMatchRegularExpression('/€|\$\s*\d|\d+\s*€|"offers"\s*:|"priceRange"\s*:|"minPrice"\s*:|"priceCurrency"\s*:/', $json, $url.' json-ld');
+            }
+        }
+
+        $home = $this->withHeaders(['Accept-Language' => 'fr-FR,fr;q=0.9'])->get('/')->assertOk();
+        $homeHtml = $home->getContent();
+        $this->assertStringContainsString('<title>Haythem Aljane | Web Developer &amp; UI/UX Designer</title>', $homeHtml);
+        $this->assertStringContainsString('Haythem Aljane is a remote web developer and UI/UX designer', $homeHtml);
+        $this->assertStringContainsString('web development', strtolower($homeHtml));
+        $this->assertStringContainsString('UI/UX designer', $homeHtml);
+        $this->assertStringContainsString('online shops', $homeHtml);
+        $this->assertStringContainsString('<link rel="alternate" hreflang="x-default" href="'.$siteUrl.'/">', $homeHtml);
+        $this->assertStringContainsString('€290', $homeHtml);
+        $this->assertStringContainsString('id="lswBtn"', $homeHtml);
+        $this->assertStringContainsString('data-lsw-auto="fr"', $homeHtml);
+        $this->assertStringContainsString('data-lsw-auto="ar"', $homeHtml);
+    }
+
+    /** @return array{title:string,description:string,og_title:string,og_description:string,twitter_title:string,twitter_description:string} */
+    private function snippetFields(string $html): array
+    {
+        $grab = function (string $pattern) use ($html): string {
+            return preg_match($pattern, $html, $m) ? html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5) : '';
+        };
+
+        return [
+            'title' => $grab('/<title>(.*?)<\/title>/s'),
+            'description' => $grab('/<meta name="description" content="(.*?)">/'),
+            'og_title' => $grab('/<meta property="og:title" content="(.*?)">/'),
+            'og_description' => $grab('/<meta property="og:description" content="(.*?)">/'),
+            'twitter_title' => $grab('/<meta name="twitter:title" content="(.*?)">/'),
+            'twitter_description' => $grab('/<meta name="twitter:description" content="(.*?)">/'),
+        ];
     }
 }

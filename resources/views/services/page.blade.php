@@ -49,6 +49,11 @@
   ][$lang];
 
   $faq = array_map(fn ($qa) => [$fill($qa[0]), $fill($qa[1])], $p['faq'] ?? []);
+  $snippetDescription = \App\Support\SeoSnippet::withoutPrices($p['description']);
+  $schemaFaq = array_map(fn ($qa) => [
+      \App\Support\SeoSnippet::withoutPrices($qa[0]),
+      \App\Support\SeoSnippet::withoutPrices($qa[1]),
+  ], $faq);
 
   $schema = [
       '@context' => 'https://schema.org',
@@ -58,7 +63,7 @@
               '@id' => $url.'#page',
               'url' => $url,
               'name' => $p['title'],
-              'description' => $fill($p['description']),
+              'description' => $snippetDescription,
               'inLanguage' => $lang,
               'isPartOf' => ['@id' => $siteUrl.'/#website'],
               'about' => ['@id' => $url.'#service'],
@@ -75,20 +80,15 @@
               '@id' => $url.'#service',
               'name' => $p['schema_service'],
               'serviceType' => $p['schema_service'],
-              'description' => $fill($p['description']),
+              'description' => $snippetDescription,
               'url' => $url,
               'areaServed' => 'Worldwide',
               'provider' => ['@id' => $siteUrl.'/#service'],
-              'offers' => array_map(fn ($c) => [
-                  '@type' => 'Offer',
-                  'name' => $c['name'],
-                  'priceSpecification' => ['@type' => 'PriceSpecification', 'minPrice' => ($packages[$c['key']]['price'] ?? $extras[$c['key']]['price'] ?? null), 'priceCurrency' => 'EUR'],
-              ], $cards),
           ],
           [
               '@type' => 'FAQPage',
               '@id' => $url.'#faq',
-              'mainEntity' => array_map(fn ($qa) => ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]], $faq),
+              'mainEntity' => array_map(fn ($qa) => ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]], $schemaFaq),
           ],
       ],
   ];
@@ -98,7 +98,7 @@
 @extends('layouts.site', [
   'lang' => $lang,
   'title' => $p['title'],
-  'description' => $fill($p['description']),
+  'description' => $snippetDescription,
   'canonical' => $url,
   'alternates' => $alternates,
   'ogLocale' => 'en_US',

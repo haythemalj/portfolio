@@ -26,14 +26,13 @@
               'image' => $siteUrl.$p['image'],
               'url' => $siteUrl.$p['page'],
               'brand' => ['@type' => 'Brand', 'name' => 'AH Web Design'],
-              'offers' => ['@type' => 'Offer', 'price' => (string) ($p['launch_price'] ?? $p['price']), 'priceCurrency' => 'USD', 'url' => $siteUrl.$p['page']],
           ],
       ], $items, array_keys(array_values($items)))),
   ];
 @endphp
 @extends('layouts.site', [
   'title' => 'Shop: Website Kits and UI Templates by Haythem Aljane',
-  'description' => 'Website kits, WordPress and Shopify templates, a game UI kit, Canva packs, a freelancer toolkit and an e-book by Haythem Aljane, web developer and UI/UX designer. One-time price, files sent by email.',
+  'description' => 'Website kits, WordPress and Shopify templates, a game UI kit, Canva packs, a freelancer toolkit and an e-book by Haythem Aljane, web developer and UI/UX designer. Digital files sent by email.',
   'canonical' => $siteUrl.'/shop',
   'schema' => $schema,
   'ogImage' => '/images/projects/lumen-website-kit.webp',

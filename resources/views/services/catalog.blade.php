@@ -12,27 +12,20 @@
       if ($key && isset($extras[$key])) return [$extras[$key]['price'], !empty($extras[$key]['monthly']), null];
       return [$item['price'] ?? null, !empty($item['monthly']), $item['days'] ?? null];
   };
-  $offers = [];
-  foreach ($groups as $g) {
-      foreach ($g['items'] as $it) {
-          [$price] = $priceOf($it);
-          $offers[] = ['@type' => 'Offer', 'name' => $it['name'], 'description' => $it['text'], 'priceSpecification' => ['@type' => 'PriceSpecification', 'minPrice' => $price, 'priceCurrency' => 'EUR']];
-      }
-  }
   $schema = [
       '@context' => 'https://schema.org',
       '@type' => 'Service',
       'name' => 'Digital services for small businesses',
       'serviceType' => 'Web development, UI/UX design, e-commerce, SEO, branding and social media content',
+      'description' => 'Haythem Aljane, remote web developer and UI/UX designer: web development, UI/UX design, e-commerce, SEO, branding and social media content for small businesses.',
       'provider' => ['@id' => $siteUrl.'/#service'],
       'areaServed' => 'Worldwide',
       'url' => $siteUrl.'/services',
-      'hasOfferCatalog' => ['@type' => 'OfferCatalog', 'name' => 'AH Web Design services', 'itemListElement' => $offers],
   ];
 @endphp
 @extends('layouts.site', [
   'title' => 'Haythem Aljane | Web Development, UI/UX Design & Digital Services',
-  'description' => 'Haythem Aljane, remote web developer and UI/UX designer: web development, UI/UX design, e-commerce, SEO, branding and social media content for small businesses, with clear starting prices.',
+  'description' => 'Haythem Aljane, remote web developer and UI/UX designer: web development, UI/UX design, e-commerce, SEO, branding and social media content for small businesses.',
   'canonical' => $siteUrl.'/services',
   'schema' => $schema,
 ])
