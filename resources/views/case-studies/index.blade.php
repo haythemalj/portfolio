@@ -27,8 +27,8 @@
   ];
 @endphp
 @extends('layouts.site', [
-  'title' => 'Case Studies | UI/UX, Game UI & E-commerce by Haythem Aljane',
-  'description' => 'How I design and build: case studies in game UI, product UI/UX, AI dashboards and e-commerce by Haythem Aljane, remote web UI/UX designer.',
+  'title' => 'Case Studies | Web Development & UI/UX by Haythem Aljane',
+  'description' => 'How I design and build: case studies in web development, UI/UX design, game UI, AI dashboards and e-commerce by Haythem Aljane, remote web developer and UI/UX designer.',
   'canonical' => $siteUrl.'/case-studies',
   'schema' => $schema,
 ])
@@ -38,8 +38,8 @@
   <section class="hero">
     <div class="crumbs"><a href="/">Home</a> / Case studies</div>
     <span class="kicker">Case studies</span>
-    <h1>How I <span>design &amp; build</span></h1>
-    <p class="lead">A closer look at selected projects: the problem, the design decisions, and what was built. Every project has a live demo you can try.</p>
+    <h1>Web development and <span>UI/UX design</span></h1>
+    <p class="lead">A closer look at selected projects by Haythem Aljane, a remote web developer and UI/UX designer: the problem, the design decisions, and what was built. Every project has a live demo you can try.</p>
   </section>
 
   <section>
@@ -58,7 +58,7 @@
 
   <div class="cta">
     <h2>Have a project <span>in mind?</span></h2>
-    <p>I work remotely with clients and teams in Europe, the USA and worldwide: UI/UX, game UI, web and e-commerce.</p>
+    <p>I work remotely with clients and teams in Europe, the USA and worldwide: web development, UI/UX design, game UI and e-commerce.</p>
     <div class="btns"><a class="btn btn-primary" href="/#contact">Contact me</a><a class="btn btn-ghost" href="/#projects">See all projects</a></div>
   </div>
 </div>

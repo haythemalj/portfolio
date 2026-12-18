@@ -6,10 +6,10 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="CV of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services: web, UI/UX, e-commerce, SEO and branding. Remote, worldwide.">
+<meta name="description" content="CV of Haythem Aljane, remote web developer and UI/UX designer offering digital services: web development, UI/UX design, e-commerce, SEO and branding. Remote, worldwide.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
-<title>Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services</title>
+<title>Haythem Aljane | CV: Web Developer &amp; UI/UX Designer</title>
 <link rel="canonical" href="{{ $siteUrl }}/cv">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
@@ -20,16 +20,16 @@
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
-<meta property="og:title" content="Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services">
-<meta property="og:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services.">
+<meta property="og:title" content="Haythem Aljane | CV: Web Developer &amp; UI/UX Designer">
+<meta property="og:description" content="Experience, education, skills and certificates of Haythem Aljane, remote web developer and UI/UX designer offering digital services.">
 <meta property="og:url" content="{{ $siteUrl }}/cv">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haythem Aljane, Web UI/UX Designer and E-commerce Developer">
+<meta property="og:image:alt" content="Haythem Aljane, web developer and UI/UX designer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Haythem Aljane | CV: UI/UX, E-commerce &amp; Digital Services">
-<meta name="twitter:description" content="Experience, education, skills and certificates of Haythem Aljane, Web UI/UX Designer and E-commerce Developer offering digital services.">
+<meta name="twitter:title" content="Haythem Aljane | CV: Web Developer &amp; UI/UX Designer">
+<meta name="twitter:description" content="Experience, education, skills and certificates of Haythem Aljane, remote web developer and UI/UX designer offering digital services.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -113,10 +113,10 @@
   <div class="hero-grid"></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-tag"><span class="hero-dot"></span>Open to Web, UI/UX &amp; Digital Services Work</div>
-      <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Remote Web UI/UX Designer, E-commerce Developer and Digital Services</span></h1>
+      <div class="hero-tag"><span class="hero-dot"></span>Open to web development, UI/UX and digital services work</div>
+      <h1><span class="notranslate" translate="no">HAYTHEM<br> <span class="red">ALJANE</span></span><span class="sr-only"> – Remote web developer and UI/UX designer</span></h1>
       <div class="hero-typed-wrap">I am a <span id="typed-text"></span><span class="cursor-blink">|</span></div>
-      <p class="hero-desc">Remote Web UI/UX Designer and E-commerce Developer offering digital services to clients in Europe, the USA and worldwide: web design and development, UI/UX, e-commerce, SEO, branding and social media content. I combine interface design, web development, and marketing skills to create useful digital experiences.</p>
+      <p class="hero-desc">Remote web developer and UI/UX designer offering digital services to clients in Europe, the USA and worldwide: web development, UI/UX design, e-commerce, SEO, branding and social media content. I combine interface design, web development, and marketing skills to create useful digital experiences.</p>
       <div class="hero-btns">
         <a href="/CV_Haythem_Aljane.pdf" download class="btn btn-primary">{!! \App\Support\Icons::html('download', 18) !!}Download CV (PDF)</a>
         <a href="/#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Contact me</a>

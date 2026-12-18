@@ -19,12 +19,12 @@ return [
     'restaurant-websites' => [
         'lang' => 'en',
         'path' => '/restaurant-websites',
-        'title' => 'Restaurant & Café Website Design | Haythem Aljane',
-        'description' => 'Websites for restaurants and cafés with your menu, photos, opening hours, map and a WhatsApp or booking button. Fast on phones, fixed prices from :landing.',
+        'title' => 'Restaurant Website Design | Haythem Aljane, Web Developer',
+        'description' => 'Restaurant and café websites by Haythem Aljane, remote web developer and UI/UX designer: menu, photos, opening hours, map and a WhatsApp or booking button. Fast on phones, fixed prices from :landing.',
         'crumb' => 'Restaurant websites',
         'kicker' => 'Restaurant & café website design',
         'h1' => ['Websites for', 'restaurants & cafés'],
-        'lead' => 'A clear website that shows your dishes, your prices and how to find you, and lets hungry people call, book or message you in one tap. Built for phones first, at a fixed price.',
+        'lead' => 'I am Haythem Aljane, a remote web developer and UI/UX designer. I build a clear website that shows your dishes, your prices and how to find you, and lets hungry people call, book or message you in one tap. Built for phones first, at a fixed price.',
         'includes_title' => ['What your', 'site includes'],
         'includes' => [
             ['Your menu, easy to update', 'Change dishes and prices yourself, without calling a developer.'],

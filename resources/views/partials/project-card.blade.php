@@ -37,6 +37,9 @@
                 @if($project->url)
                     <a href="{{ $project->url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">View Live {!! \App\Support\Icons::html('arrow-right', 14) !!}</a>
                 @endif
+                @if(($project->url ?? '') === '/demos/strikeline-game-ui/')
+                    <a href="/demos/strikeline-game-ui-kit/" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">UI kit {!! \App\Support\Icons::html('arrow-right', 14) !!}</a>
+                @endif
                 @if($project->github_url)
                     <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">GitHub {!! \App\Support\Icons::html('github', 14) !!}</a>
                 @endif
