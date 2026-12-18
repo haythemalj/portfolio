@@ -23,7 +23,7 @@
       '@context' => 'https://schema.org',
       '@type' => 'Service',
       'name' => 'Digital services for small businesses',
-      'serviceType' => 'Web design, UI/UX design, e-commerce, SEO, branding and social media content',
+      'serviceType' => 'Web development, UI/UX design, e-commerce, SEO, branding and social media content',
       'provider' => ['@id' => $siteUrl.'/#service'],
       'areaServed' => 'Worldwide',
       'url' => $siteUrl.'/services',
@@ -31,8 +31,8 @@
   ];
 @endphp
 @extends('layouts.site', [
-  'title' => 'Digital Services and Prices: Web Design, UI/UX, SEO, Branding | AH Web Design',
-  'description' => 'Web design and development, UI/UX design, e-commerce, SEO, branding and social media content for small businesses, with clear starting prices.',
+  'title' => 'Haythem Aljane | Web Development, UI/UX Design & Digital Services',
+  'description' => 'Haythem Aljane, remote web developer and UI/UX designer: web development, UI/UX design, e-commerce, SEO, branding and social media content for small businesses, with clear starting prices.',
   'canonical' => $siteUrl.'/services',
   'schema' => $schema,
 ])
@@ -56,9 +56,9 @@
 <div class="wrap">
   <section class="hero">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Services</span></nav>
-    <span class="kicker">AH Web Design</span>
-    <h1>Digital services <span>for small businesses</span></h1>
-    <p class="lead" style="margin-top:18px">Websites, app and web design, online shops, SEO, branding and social media content. Clear packages with a starting price, and an exact quote before any work starts.</p>
+    <span class="kicker">Haythem Aljane · AH Web Design</span>
+    <h1>Web development and <span>UI/UX design</span></h1>
+    <p class="lead" style="margin-top:18px">I am Haythem Aljane, a remote web developer and UI/UX designer. Websites, app and web design, online shops, SEO, branding and social media content for small businesses. Clear packages with a starting price, and an exact quote before any work starts.</p>
     <div class="jump">
       @foreach($groups as $gk => $g)<a href="#{{ $gk }}">{{ $g['name'] }}</a>@endforeach
     </div>

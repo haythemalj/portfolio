@@ -6,10 +6,10 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="google-site-verification" content="7rU4mvL7O9VyGljf8gxO3VGD92mVBhu-vEwdT6fckGE" />
 @php $siteUrl = rtrim(config('app.url'), '/'); @endphp
-<meta name="description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
+<meta name="description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Haythem Aljane">
-<title>AH Web Design | Websites & Digital Services for Small Businesses</title>
+<title>Haythem Aljane | Web Developer &amp; UI/UX Designer</title>
 <link rel="canonical" href="{{ $siteUrl }}/">
 <link rel="icon" href="{{ $siteUrl }}/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteUrl }}/favicon-32x32.png">
@@ -20,16 +20,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Haythem Aljane">
-<meta property="og:title" content="AH Web Design | Websites & Digital Services for Small Businesses">
-<meta property="og:description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
+<meta property="og:title" content="Haythem Aljane | Web Developer &amp; UI/UX Designer">
+<meta property="og:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
 <meta property="og:url" content="{{ $siteUrl }}/">
 <meta property="og:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haythem Aljane, AH Web Design: websites and digital services for small businesses">
+<meta property="og:image:alt" content="Haythem Aljane, web developer and UI/UX designer for small businesses">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AH Web Design | Websites & Digital Services for Small Businesses">
-<meta name="twitter:description" content="Digital services for small businesses: websites and online shops from €290, UI/UX design, SEO, branding and social media content. By Haythem Aljane, remote.">
+<meta name="twitter:title" content="Haythem Aljane | Web Developer &amp; UI/UX Designer">
+<meta name="twitter:description" content="Haythem Aljane is a remote web developer and UI/UX designer for small businesses. Web development, websites and online shops from €290, plus UI/UX design, SEO, branding and social media content.">
 <meta name="twitter:image" content="{{ $siteUrl }}/images/og-cover.jpg">
 <script type="application/ld+json">
 {!! json_encode([
@@ -40,13 +40,14 @@
       '@type' => 'ProfessionalService',
       '@id' => $siteUrl.'/#service',
       'name' => 'AH Web Design',
-      'alternateName' => 'Haythem Aljane, Web Design',
-      'description' => 'Digital services for small businesses: web design and development, online shops, landing pages, UI/UX design, SEO, branding and social media content.',
+      'alternateName' => ['Haythem Aljane', 'Haythem', 'Haythem Aljane, Web Design'],
+      'description' => 'Haythem Aljane is a remote web developer and UI/UX designer. AH Web Design offers web development, UI/UX design, online shops, landing pages, SEO, branding and social media content for small businesses.',
       'logo' => $siteUrl.'/logo.png',
-      'knowsAbout' => ['Web design', 'Web development', 'E-commerce', 'Shopify', 'WordPress', 'UI/UX design', 'SEO', 'Branding', 'Social media content'],
+      'knowsAbout' => ['Web development', 'Web design', 'E-commerce', 'Shopify', 'WordPress', 'UI/UX design', 'SEO', 'Branding', 'Social media content'],
       'url' => $siteUrl.'/',
       'image' => $siteUrl.'/images/og-cover.jpg',
       'founder' => ['@id' => $siteUrl.'/#person'],
+      'sameAs' => \App\Support\SiteSchema::sameAs(),
       'areaServed' => 'Worldwide',
       'hasOfferCatalog' => \App\Support\Pricing::offerCatalog('en', $siteUrl),
     ],
@@ -147,12 +148,12 @@
       <div class="hero-tools">
         @include('partials.language-switcher', ['pageLang' => 'en'])
       </div>
-      <div class="hero-tag"><span class="hero-dot"></span>Digital services for small businesses</div>
+      <div class="hero-tag"><span class="hero-dot"></span>Web developer and UI/UX designer</div>
       <p class="hero-name notranslate" translate="no">Haythem <span>Aljane</span></p>
-      <h1>Websites and digital services for <span class="red">small businesses</span></h1>
+      <h1>Web development and UI/UX design for <span class="red">small businesses</span></h1>
       {{-- Proof line: prices and delivery times from config/pricing.php. --}}
       <p class="hero-proof">@foreach(\App\Support\Pricing::proof('en', ':name from :price', 'Live in :min–:max days') as $part)<span>{{ $part }}</span>@endforeach</p>
-      <p class="hero-desc">Clear websites and online shops at a fixed price, fast on phones and easy to update, plus UI/UX design, SEO, branding and social media content. I work remotely with businesses worldwide, in English only, and reply myself within 24 h.</p>
+      <p class="hero-desc">I am Haythem, a remote web developer and UI/UX designer. I build clear websites and online shops at a fixed price, fast on phones and easy to update, plus UI/UX design, SEO, branding and social media content. I work with businesses worldwide, in English only, and reply myself within 24 h.</p>
       <div class="hero-btns">
         <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('whatsapp', 18) !!}Message me on WhatsApp</a>
         <a href="#contact" class="btn btn-outline">{!! \App\Support\Icons::html('send', 18) !!}Get a quote</a>
@@ -180,7 +181,7 @@
 <!-- ===== SERVICES ===== -->
 <section class="services" id="services">
   <div class="section-label">What I Build</div>
-  <h2 class="section-title">Digital services for <span>your business</span></h2>
+  <h2 class="section-title">Web development and <span>UI/UX design</span></h2>
   <div class="services-grid reveal-stagger">
     <div class="service-card">{!! \App\Support\Icons::html('briefcase', 32) !!}<h3>Business website</h3><p>A professional site of up to five pages that tells people what you do and makes it easy to contact you.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('store', 32) !!}<h3>Online shop</h3><p>Sell online with payments, shipping and stock tracking, on WooCommerce or a custom Laravel store.</p></div>
@@ -231,6 +232,12 @@
   <p class="case-links">Case studies:
     @foreach(config('case_studies') as $csSlug => $cs)<a href="/case-studies/{{ $csSlug }}">{{ \Illuminate\Support\Str::before($cs['title'], ':') }}</a>@endforeach
     <a href="/case-studies" class="all">All case studies →</a>
+  </p>
+  {{-- Shop product pages. Other demos are already linked from project cards; the
+       Strikeline UI kit shares the Strikeline card, so this row is its homepage link. --}}
+  <p class="case-links">Shop:
+    @foreach(config('products.items') as $product)<a href="{{ $product['page'] }}">{{ $product['name'] }}</a>@endforeach
+    <a href="/shop" class="all">All products →</a>
   </p>
   <div class="projects-filter">
     <button class="filter-btn active" data-filter="all">All</button>

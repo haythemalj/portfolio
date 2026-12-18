@@ -143,6 +143,13 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('Not a client commission', $demo);
         $this->assertStringNotContainsString('Unofficial Visinova concept', $demo);
         $this->assertStringContainsString('"@type": "CreativeWork"', $demo);
+        $this->assertSame(1, substr_count($demo, '<h1'));
+        $this->assertStringContainsString('<h1>Visinova assistive smart glasses</h1>', $demo);
+        $this->assertStringContainsString('landing page, app download, accounts and a live AI camera screen', $demo);
+        $this->assertStringContainsString('online preview', $demo);
+        $this->assertStringContainsString('<div id="app"></div>', $demo);
+        $this->assertStringContainsString('<link rel="canonical" href="https://haythemdev.site/demos/visinova-smart-glasses/">', $demo);
+        $this->assertStringContainsString('<meta name="robots" content="index, follow, max-image-preview:large">', $demo);
 
         $brief = config('chatbot.profile');
         $this->assertStringContainsString('Visinova is his final study project', $brief);
@@ -262,6 +269,40 @@ class SitePagesTest extends TestCase
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));
+    }
+
+    public function test_homepage_links_the_strikeline_ui_kit()
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('href="/demos/strikeline-game-ui-kit/"', $html);
+        $this->assertStringContainsString('<loc>https://haythemdev.site/demos/strikeline-game-ui-kit/</loc>', file_get_contents(public_path('sitemap.xml')));
+
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+        $seeded = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('href="/demos/strikeline-game-ui/"', $seeded);
+        $this->assertGreaterThanOrEqual(2, substr_count($seeded, 'href="/demos/strikeline-game-ui-kit/"'));
+    }
+
+    public function test_key_pages_target_haythem_web_development_and_uiux()
+    {
+        $home = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('<title>Haythem Aljane | Web Developer &amp; UI/UX Designer</title>', $home);
+        $this->assertStringContainsString('web developer and UI/UX designer', $home);
+        $this->assertStringContainsString('Web development and UI/UX design for', $home);
+        $this->assertStringContainsString('"alternateName":"Haythem"', $home);
+        $this->assertStringContainsString('"jobTitle":"Web Developer and UI/UX Designer"', $home);
+        $this->assertStringContainsString('"Web development"', $home);
+        $this->assertStringContainsString('"UI/UX design"', $home);
+        $this->assertStringContainsString('https://github.com/haythemalj', $home);
+        $this->assertStringContainsString('"sameAs":["https://github.com/haythemalj"', $home);
+        $this->assertStringContainsString('<link rel="canonical" href="'.rtrim(config('app.url'), '/').'/">', $home);
+
+        foreach (['/services', '/cv', '/case-studies', '/shop', '/restaurant-websites'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('Haythem', $html, $url);
+            $this->assertMatchesRegularExpression('/web developer|Web Developer|web development|Web development/i', $html, $url);
+            $this->assertMatchesRegularExpression('/UI\/UX designer|UI\/UX design/i', $html, $url);
+        }
     }
 
     public function test_homepage_speaks_to_business_owners()

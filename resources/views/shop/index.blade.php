@@ -32,8 +32,8 @@
   ];
 @endphp
 @extends('layouts.site', [
-  'title' => 'Shop: Website Kits, Templates and Guides | AH Web Design',
-  'description' => 'Website kits, WordPress and Shopify templates, Canva packs, a freelancer toolkit and an e-book by AH Web Design. One-time price, files sent by email.',
+  'title' => 'Shop: Website Kits and UI Templates by Haythem Aljane',
+  'description' => 'Website kits, WordPress and Shopify templates, a game UI kit, Canva packs, a freelancer toolkit and an e-book by Haythem Aljane, web developer and UI/UX designer. One-time price, files sent by email.',
   'canonical' => $siteUrl.'/shop',
   'schema' => $schema,
   'ogImage' => '/images/projects/lumen-website-kit.webp',
@@ -58,9 +58,9 @@
 <div class="wrap">
   <section class="hero">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Shop</span></nav>
-    <span class="kicker">AH Web Design shop</span>
+    <span class="kicker">AH Web Design shop · Haythem Aljane</span>
     <h1>Templates and kits <span>made to sell for you</span></h1>
-    <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, Canva packs and guides I designed for small businesses and freelancers. One-time price, no subscription.</p>
+    <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, a game UI kit, Canva packs and guides I designed as a web developer and UI/UX designer for small businesses and freelancers. One-time price, no subscription.</p>
     <p class="note" style="margin-top:10px">How to buy: press <strong>Order</strong> and send the email. I'll reply with a secure card payment link, and send your files by email once you've paid. No email app? Write to <a href="mailto:{{ $orderEmail }}" style="color:#fff;text-decoration:underline">{{ $orderEmail }}</a> with the product name.</p>
   </section>
 
