@@ -166,7 +166,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
   <div class="wrap">
     <div>© {{ date('Y') }} Haythem Aljane · {{ $ui['tagline'] }}</div>
     <nav class="notranslate" translate="no">
-      <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Shopify Store ↗</a><a href="/free-guide">Free guide</a><a href="/case-studies">{{ $ui['cases'] }}</a>
+      <a href="{{ $home }}">{{ $ui['home'] }}</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="/free-guide">Free guide</a><a href="/case-studies">{{ $ui['cases'] }}</a>
       {{-- Freelance platforms live here, away from the contact form. --}}
       @foreach(array_filter(config('portfolio.freelance', []), fn ($l) => !empty($l['url'])) as $link)
         <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>

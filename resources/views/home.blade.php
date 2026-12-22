@@ -357,7 +357,7 @@
 <footer>
   <div class="footer-copy">© {{ date('Y') }} <span>Haythem Aljane</span> · All rights reserved · Websites for small businesses, worldwide</div>
   <div class="footer-links">
-    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Shopify Store ↗</a><a href="/free-guide">Free guide</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
+    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="/free-guide">Free guide</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
   </div>
   @if(count($hireLinks))
   {{-- Freelance platforms, moved here from the contact section. --}}
