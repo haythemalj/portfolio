@@ -2,11 +2,20 @@
 @section('title', 'Dashboard')
 
 @section('content')
-@php $me = auth()->user(); @endphp
+@php
+  $me = auth()->user();
+  $shopVisitMax = max(1, max($shopPages ?: [0]));
+  $shopVisitRows = [
+    ['/shop', 'Shop', $shopPages['shop'] ?? 0],
+    ['/demos/*', 'Product demos', $shopPages['demos'] ?? 0],
+    ['/services', 'Services', $shopPages['services'] ?? 0],
+    ['/free-guide', 'Free guide', $shopPages['free_guide'] ?? 0],
+  ];
+@endphp
 <div class="page-head">
   <div>
     <h1>Hello, {{ $me->name }}</h1>
-    <p>Here's how your portfolio is doing this week.</p>
+    <p>Here's how AH Web Design is doing this week.</p>
   </div>
   <div class="head-actions">
     @if($me->canEdit())<a href="{{ route('admin.projects.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New project</a>@endif
@@ -59,6 +68,56 @@
   </div>
 </div>
 
+<div class="grid {{ $me->canEdit() ? 'g-2' : '' }} mt">
+  <div class="card">
+    <h2>Shop &amp; Pages <a href="/shop" target="_blank" rel="noopener noreferrer">View shop →</a></h2>
+    <div class="grid g-2" style="gap:10px;margin-bottom:14px">
+      <div>
+        <div class="k-value" style="font-size:1.8rem">{{ $productCount }}</div>
+        <div class="small muted">Products in the shop</div>
+      </div>
+      <div>
+        <div class="k-value" style="font-size:1.8rem">{{ number_format(array_sum($shopPages)) }}</div>
+        <div class="small muted">Visits · last 30 days</div>
+      </div>
+    </div>
+    @foreach($shopVisitRows as [$path, $label, $views])
+      @php $pct = $shopVisitMax ? round($views / $shopVisitMax * 100) : 0; @endphp
+      <div class="bar-row"><span class="ellipsis">{{ $label }} <span class="muted">{{ $path }}</span></span><strong>{{ number_format($views) }}</strong><div class="bar"><span style="width:{{ $pct }}%"></span></div></div>
+    @endforeach
+    @if(array_sum($shopPages) === 0)
+      <div class="empty" style="padding:12px 10px 4px"><i class="fa-regular fa-file"></i>No visits recorded for these pages yet</div>
+    @endif
+    <div class="card-links">
+      <a class="btn btn-ghost btn-sm" href="/shop" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-bag-shopping"></i> Open shop</a>
+      <a class="btn btn-ghost btn-sm" href="{{ route('admin.stats') }}"><i class="fa-solid fa-chart-line"></i> Full statistics</a>
+    </div>
+  </div>
+  @if($me->canEdit())
+  <div class="card">
+    <h2>Guide Sign-ups <a href="{{ route('admin.leads.index') }}">All sign-ups →</a></h2>
+    <div class="k-value">{{ number_format($leadCount) }}</div>
+    <div class="small muted" style="margin-bottom:12px">{{ $leadCount ? 'People who asked for the free guide' : 'No free-guide sign-ups yet' }}</div>
+    <div class="list">
+      @forelse($recentLeads as $lead)
+        <div class="list-row">
+          <div class="avatar" style="width:30px;height:30px;font-size:.8rem">{{ mb_strtoupper(mb_substr($lead->name ?: $lead->email, 0, 1)) }}</div>
+          <div class="grow">
+            <div class="ellipsis" style="font-weight:600">{{ $lead->name ?: 'No name' }}</div>
+            <div class="small muted ellipsis">{{ $lead->email }} · {{ $lead->created_at->diffForHumans() }}</div>
+          </div>
+        </div>
+      @empty
+        <div class="empty"><i class="fa-regular fa-file"></i>No sign-ups yet</div>
+      @endforelse
+    </div>
+    <div class="card-links">
+      <a class="btn btn-ghost btn-sm" href="{{ route('admin.leads.index') }}"><i class="fa-solid fa-file-arrow-down"></i> Open sign-ups</a>
+    </div>
+  </div>
+  @endif
+</div>
+
 <div class="grid g-3 mt">
   <div class="card">
     <h2>Top pages <a href="{{ route('admin.stats') }}">All →</a></h2>
@@ -86,8 +145,8 @@
   <div class="card">
     <h2>Projects <a href="{{ route('admin.projects.index') }}">Manage →</a></h2>
     <div class="grid g-2" style="gap:10px;margin-bottom:14px">
-      <div><div class="k-value" style="font-size:1.4rem;font-weight:700">{{ $projectCounts['visible'] }}</div><div class="small muted">Shown on site</div></div>
-      <div><div class="k-value" style="font-size:1.4rem;font-weight:700">{{ $projectCounts['hidden'] }}</div><div class="small muted">Hidden</div></div>
+      <div><div class="k-value" style="font-size:1.8rem">{{ $projectCounts['visible'] }}</div><div class="small muted">Shown on site</div></div>
+      <div><div class="k-value" style="font-size:1.8rem">{{ $projectCounts['hidden'] }}</div><div class="small muted">Hidden</div></div>
     </div>
     <div class="list">
       @foreach($recentProjects as $p)

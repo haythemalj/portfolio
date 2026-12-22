@@ -1,14 +1,14 @@
 {
   "id": "/admin",
-  "name": "Haythem Dashboard",
-  "short_name": "Dashboard",
-  "description": "Messages, statistics, projects and team access for haythemdev.site.",
+  "name": "AH Web Design",
+  "short_name": "AH Admin",
+  "description": "Messages, statistics, shop, guide sign-ups, projects and team access for AH Web Design.",
   "start_url": "/admin?source=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "categories": [
     "business",
     "productivity"

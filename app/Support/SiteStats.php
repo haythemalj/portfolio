@@ -86,6 +86,21 @@ class SiteStats
             ->map(fn ($r) => ['path' => $r->path, 'views' => (int) $r->views, 'visitors' => (int) $r->visitors])->all();
     }
 
+    /**
+     * Visit counts for the shop and related public pages in this period.
+     * Demo HTML files are skipped by the tracker today, so /demos/* stays 0
+     * unless a matching page_views row already exists.
+     */
+    public function shopPages(): array
+    {
+        return [
+            'shop' => $this->countPath('/shop'),
+            'demos' => $this->countPathPrefix('/demos'),
+            'services' => $this->countPathPrefix('/services'),
+            'free_guide' => $this->countPathPrefix('/free-guide'),
+        ];
+    }
+
     /** Page language (EN/FR/AR/TR pages) plus languages picked in the auto-translate menu. */
     public function languages(): array
     {
@@ -204,5 +219,17 @@ class SiteStats
     private function pages()
     {
         return PageView::query()->where('kind', 'page')->where('created_at', '>=', $this->from);
+    }
+
+    private function countPath(string $path): int
+    {
+        return $this->pages()->where('path', $path)->count();
+    }
+
+    private function countPathPrefix(string $prefix): int
+    {
+        return $this->pages()->where(function ($query) use ($prefix) {
+            $query->where('path', $prefix)->orWhere('path', 'like', $prefix.'/%');
+        })->count();
     }
 }
