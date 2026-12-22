@@ -53,14 +53,6 @@
 .btn-sm{height:40px;padding:0 16px;font-size:.88rem}
 .btn-soon{background:#1d1d1d;color:#bdbdbd;border:1px dashed #4a4a4a;cursor:not-allowed}
 .shop-free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.shop-store{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,rgba(229,0,0,.16),var(--card) 60%);border-color:rgba(229,0,0,.45);position:relative;overflow:hidden}
-.shop-store::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
-.shop-store .type{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 6px}
-.shop-store h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;color:#fff;line-height:1.05;margin:0 0 6px}
-.shop-store p{margin:0;color:var(--muted);font-size:.95rem}
-.shop-store .btn{flex:0 0 auto}
-.shop-store-sec{padding-top:0}
-@media(max-width:600px){.shop-store .btn{width:100%;justify-content:center}}
 </style>
 <div class="wrap">
   <section class="hero">
@@ -69,17 +61,6 @@
     <h1>Templates and kits <span>made to sell for you</span></h1>
     <p class="lead" style="margin-top:18px">Website kits, WordPress and Shopify templates, a game UI kit, Canva packs and guides I designed as a web developer and UI/UX designer for small businesses and freelancers. One-time price, no subscription.</p>
     <p class="note" style="margin-top:10px">How to buy: press <strong>Order</strong> and send the email. I'll reply with a secure card payment link, and send your files by email once you've paid. No email app? Write to <a href="mailto:{{ $orderEmail }}" style="color:#fff;text-decoration:underline">{{ $orderEmail }}</a> with the product name.</p>
-  </section>
-
-  <section class="shop-store-sec">
-    <div class="card shop-store">
-      <div>
-        <p class="type">New · AH Web Design on Shopify</p>
-        <h2>Our templates and services are now on Shopify</h2>
-        <p>Browse the full catalog of templates and services on our Shopify store.</p>
-      </div>
-      <a class="btn btn-primary" href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Browse on our Shopify Store <span aria-hidden="true">→</span></a>
-    </div>
   </section>
 
   <section>
