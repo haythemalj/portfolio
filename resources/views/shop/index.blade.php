@@ -20,12 +20,12 @@
           '@type' => 'ListItem',
           'position' => $i + 1,
           'item' => [
-              '@type' => 'Product',
+              '@type' => 'CreativeWork',
               'name' => $p['name'].': '.$p['type'],
               'description' => $p['tagline'],
               'image' => $siteUrl.$p['image'],
               'url' => $siteUrl.$p['page'],
-              'brand' => ['@type' => 'Brand', 'name' => 'AH Web Design'],
+              'author' => ['@type' => 'Person', '@id' => $siteUrl.'/#person', 'name' => 'Haythem Aljane'],
           ],
       ], $items, array_keys(array_values($items)))),
   ];
