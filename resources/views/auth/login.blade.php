@@ -4,28 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Admin Login | Haythem Aljane</title>
+    <title>Admin Login | AH Web Design</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/admin.webmanifest">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#080808">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dashboard">
+<meta name="apple-mobile-web-app-title" content="AH Web Design">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
-            --bg: #090909;
+            --bg: #080808;
             --bg-soft: #111111;
-            --panel: rgba(17,17,17,0.9);
-            --panel-strong: #171717;
+            --panel: rgba(22,22,22,0.94);
+            --panel-strong: #1c1c1c;
             --primary: #e50000;
             --primary-soft: rgba(229,0,0,0.12);
             --text: #f3f4f6;
-            --muted: #9ca3af;
-            --line: rgba(255,255,255,0.08);
+            --muted: #a3a3a3;
+            --line: rgba(229,0,0,0.18);
             --success: #4ade80;
             --danger: #f87171;
         }
@@ -37,8 +38,8 @@
             min-height: 100%;
             font-family: 'Outfit', sans-serif;
             background:
-                radial-gradient(circle at top, rgba(229, 0, 0, 0.12), transparent 30%),
-                linear-gradient(180deg, var(--bg) 0%, #0b0b0b 100%);
+                radial-gradient(circle at top, rgba(229, 0, 0, 0.07), transparent 28%),
+                var(--bg);
             color: var(--text);
         }
 
@@ -56,7 +57,7 @@
         }
 
         .auth-card {
-            background: rgba(17,17,17,0.94);
+            background: var(--panel);
             border: 1px solid var(--line);
             border-radius: 22px;
             box-shadow: 0 25px 80px rgba(0,0,0,0.52);
@@ -83,18 +84,18 @@
             font-size: 0.8rem;
         }
 
-        .brand-mark {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--primary-soft);
-            border: 1px solid rgba(229, 0, 0, 0.28);
-            color: var(--primary);
+        .brand img {
+            width: 76px;
+            height: 40px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(229,0,0,.2));
+        }
+
+        .brand span {
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.4rem;
+            letter-spacing: 0.12em;
+            font-size: 1.05rem;
+            color: var(--text);
         }
 
         .auth-title {
@@ -237,11 +238,11 @@
         <div class="auth-card">
             <div class="auth-header">
                 <a href="{{ route('landing') }}" class="brand">
-                    <span class="brand-mark">A</span>
-                    <span>Haythem</span>
+                    <img src="/logo.png" alt="AH Web Design" width="76" height="40">
+                    <span>AH Web Design</span>
                 </a>
                 <h1 class="auth-title">Login</h1>
-                <p class="auth-subtitle">Access the admin dashboard</p>
+                <p class="auth-subtitle">Access the AH Web Design dashboard</p>
             </div>
 
             <div class="auth-body">
@@ -280,7 +281,7 @@
                     </div>
 
                     <button type="submit" class="btn-submit">{{ __('Login') }}</button>
-                    <a href="{{ route('landing') }}" class="back-link">← Back to portfolio</a>
+                    <a href="{{ route('landing') }}" class="back-link">← Back to the site</a>
                 </form>
             </div>
         </div>

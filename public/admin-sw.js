@@ -1,9 +1,9 @@
 /* Service worker for the installable dashboard app (scope: /admin).
    It never stores dashboard pages (they hold private data): pages always come from
    the network, and only a small offline screen and the app icons are cached. */
-const CACHE = 'haythem-admin-v1';
+const CACHE = 'ah-web-design-admin-v2';
 const OFFLINE = '/admin-offline.html';
-const ASSETS = [OFFLINE, '/icon-192.png', '/icon-512.png', '/favicon.ico'];
+const ASSETS = [OFFLINE, '/logo.png', '/icon-192.png', '/icon-512.png', '/favicon.ico'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

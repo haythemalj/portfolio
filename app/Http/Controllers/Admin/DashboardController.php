@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Models\Lead;
 use App\Models\Project;
 use App\Support\SiteStats;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ class DashboardController extends Controller
     {
         $stats = new SiteStats(7);
         $month = new SiteStats(30);
+        $canSeeLeads = auth()->user()->canEdit();
 
         return view('admin.dashboard', [
             'totals' => $stats->totals(),
@@ -31,6 +33,10 @@ class DashboardController extends Controller
             'unread' => ContactMessage::whereNull('read_at')->count(),
             'recentMessages' => ContactMessage::latest()->take(5)->get(),
             'recentProjects' => Project::latest('updated_at')->take(4)->get(),
+            'productCount' => count(config('products.items', [])),
+            'shopPages' => $month->shopPages(),
+            'leadCount' => $canSeeLeads ? Lead::count() : 0,
+            'recentLeads' => $canSeeLeads ? Lead::latest()->take(5)->get() : collect(),
         ]);
     }
 
