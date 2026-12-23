@@ -60,7 +60,13 @@
 .shop-store p{margin:0;color:var(--muted);font-size:.95rem}
 .shop-store .btn{flex:0 0 auto}
 .shop-store-sec{padding-top:0}
-@media(max-width:600px){.shop-store .btn{width:100%;justify-content:center}}
+.shop-fiverr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.shop-fiverr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+.shop-fiverr .type{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 6px}
+.shop-fiverr h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:1px;color:#fff;line-height:1.05;margin:0 0 6px}
+.shop-fiverr p{margin:0;color:var(--muted);font-size:.95rem}
+.shop-fiverr .btn{flex:0 0 auto}
+@media(max-width:600px){.shop-store .btn,.shop-fiverr .btn{width:100%;justify-content:center}}
 </style>
 <div class="wrap">
   <section class="hero">
@@ -79,6 +85,17 @@
         <p>Browse the full catalog of templates and services on our Shopify store.</p>
       </div>
       <a class="btn btn-primary" href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Browse on our Shopify Store <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="shop-store-sec">
+    <div class="card shop-fiverr">
+      <div>
+        <p class="type">Also on Fiverr</p>
+        <h2>Order WordPress, Elementor and Shopify work</h2>
+        <p>Hire Haythem on Fiverr for WordPress and Elementor websites, WordPress fixes and landing pages, and Shopify or WooCommerce stores.</p>
+      </div>
+      <a class="btn btn-ghost" href="/fiverr" target="_blank" rel="noopener noreferrer nofollow">Open Fiverr profile <span aria-hidden="true">→</span></a>
     </div>
   </section>
 

@@ -22,7 +22,7 @@ class ChatbotTest extends TestCase
         $this->postJson('/chat', ['message' => 'How much is a website?'])
             ->assertOk()
             ->assertJson(['offline' => true])
-            ->assertJsonFragment(['reply' => "The assistant is offline right now. You can email Haythem at haythem@haythemdev.site, chat on WhatsApp at /whatsapp, or use the quote form at #contact."]);
+            ->assertJsonFragment(['reply' => "The assistant is offline right now. You can email Haythem at haythem@haythemdev.site, chat on WhatsApp at /whatsapp, order on Fiverr at /fiverr, or use the quote form at #contact."]);
     }
 
     public function test_chat_rejects_an_empty_message()

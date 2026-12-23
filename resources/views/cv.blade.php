@@ -104,6 +104,9 @@
     <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
       {!! \App\Support\Icons::html('whatsapp', 18) !!}<span class="nav-social-label">WhatsApp</span>
     </a>
+    <a href="/fiverr" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Hire on Fiverr" aria-label="Hire on Fiverr">
+      {!! \App\Support\Icons::html('briefcase', 18) !!}<span class="nav-social-label">Fiverr</span>
+    </a>
     <a href="/CV_Haythem_Aljane.pdf" download class="nav-social" style="color:var(--red)" aria-label="Download CV">
       {!! \App\Support\Icons::html('download', 18) !!}<span class="nav-social-label" style="color:var(--red)">Download CV</span>
     </a>
