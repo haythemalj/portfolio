@@ -142,6 +142,14 @@ Route::get('/contact', function () {
     return redirect('/#contact');
 });
 
+// Unofficial concept redesign preview for Le Bar des Vedettes (Nancy).
+// Shared by direct link only — noindex so it never competes with the real venue site.
+Route::get('/demos/bar-des-vedettes', function () {
+    return response()
+        ->view('demos.bar-des-vedettes')
+        ->header('X-Robots-Tag', 'noindex, nofollow');
+})->name('demos.bar-des-vedettes');
+
 // Dashboard. Roles: viewer (read only) < editor (projects, messages) < owner (team, everything).
 Route::middleware(['auth', 'admin:viewer'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
