@@ -82,6 +82,7 @@
     <div class="btns">
       <a class="btn btn-primary" href="/#contact">Tell me about your project</a>
       <a class="btn btn-ghost" href="/shop">Browse ready-made templates</a>
+      <a class="btn btn-ghost" href="/fiverr" target="_blank" rel="noopener noreferrer nofollow">Hire on Fiverr</a>
     </div>
   </section>
 </div>

@@ -203,10 +203,42 @@ class SitePagesTest extends TestCase
     {
         foreach (['/', '/restaurant-websites'] as $url) {
             $html = $this->get($url)->getContent();
-            $upwork = strpos($html, 'upwork.com');
+            $footerAt = strpos($html, '<footer');
+            $this->assertNotFalse($footerAt, $url);
+            $footer = substr($html, $footerAt);
+            $upwork = strpos($footer, 'upwork.com');
             $this->assertNotFalse($upwork, $url);
-            $this->assertGreaterThan(strpos($html, '<footer'), $upwork, $url);
+            $this->assertStringContainsString('href="/fiverr"', $footer, $url);
+            $this->assertStringContainsString('Fiverr ↗', $footer, $url);
         }
+    }
+
+    public function test_fiverr_redirects_to_the_configured_profile()
+    {
+        $this->assertSame('https://www.fiverr.com/ali_onhisway', config('portfolio.fiverr'));
+        $this->get('/fiverr')
+            ->assertStatus(302)
+            ->assertRedirect('https://www.fiverr.com/ali_onhisway');
+        $this->assertStringContainsString('noindex', $this->get('/fiverr')->headers->get('X-Robots-Tag'));
+    }
+
+    public function test_fiverr_links_appear_on_english_and_old_language_homepages()
+    {
+        foreach (['/', '/shop', '/services', '/cv', '/restaurant-websites'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertStringContainsString('href="/fiverr"', $html, $url);
+            $this->assertStringContainsString('Fiverr', $html, $url);
+            $this->assertStringNotContainsString(config('portfolio.whatsapp'), $html, $url);
+        }
+        // Old FR/AR/TR addresses redirect to English pages that carry the same links.
+        foreach (['/fr' => '/', '/ar' => '/', '/tr' => '/'] as $old => $new) {
+            $this->get($old)->assertStatus(301)->assertRedirect($new);
+            $html = $this->get($new)->assertOk()->getContent();
+            $this->assertStringContainsString('href="/fiverr"', $html, $old);
+        }
+        $this->assertStringContainsString('/fiverr', config('chatbot.profile'));
+        $this->assertStringContainsString('https://www.fiverr.com/ali_onhisway', config('chatbot.profile'));
+        $this->assertStringContainsString('WordPress and Elementor', config('chatbot.profile'));
     }
 
     public function test_muted_text_is_readable()

@@ -79,7 +79,9 @@ Certificates: General English B2 (Imperial English UK, 2025); UI/UX Design Profe
 
 Leadership: Team Leader – Incoming Global Talent, AIESEC in Ruspina Monastir (Oct 2024–Oct 2025); International Volunteer – Skill Up project, AIESEC Ruspina (Aug–Sep 2024); President, then VP, then member of Tunivisions of ISIMM (led 40 students delivering workshops and seminars); Financial Responsible, JCI Junior; Community Leader, Tunisian Scouts; OC Sales Vice President, Youth Speak Forum 2025 (B2B partnerships).
 
-Useful pages: quote form at #contact on the homepage; WhatsApp chat at /whatsapp (the phone number is not shared, always send people to /whatsapp); full CV at /cv, PDF at /CV_Haythem_Aljane.pdf; case studies at /case-studies; LinkedIn https://www.linkedin.com/in/aljane-haythem-077713193/; GitHub https://github.com/haythemalj.
+Fiverr: visitors can also order his work on Fiverr at /fiverr (profile https://www.fiverr.com/ali_onhisway). Active gigs cover WordPress and Elementor websites, WordPress fixes and landing pages, and Shopify or WooCommerce stores. Always send people to /fiverr, not to invented gig URLs. Do not invent reviews, ratings or order counts.
+
+Useful pages: quote form at #contact on the homepage; WhatsApp chat at /whatsapp (the phone number is not shared, always send people to /whatsapp); Fiverr profile at /fiverr; full CV at /cv, PDF at /CV_Haythem_Aljane.pdf; case studies at /case-studies; LinkedIn https://www.linkedin.com/in/aljane-haythem-077713193/; GitHub https://github.com/haythemalj.
 TXT,
 
 ];

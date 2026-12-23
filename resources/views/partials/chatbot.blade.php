@@ -104,8 +104,8 @@
     return escaped
       .replace(/\bhttps?:\/\/[^\s<)]*[^\s<).,!?;:]/g, url => `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`)
       .replace(/(^|[\s(])([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g, (m, pre, mail) => `${pre}<a href="mailto:${mail}">${mail}</a>`)
-      .replace(/(^|[\s(])(\/(?:whatsapp|cv|case-studies(?:\/[\w-]+)?|CV_Haythem_Aljane\.pdf|demos\/[\w\/-]*[\w\/]))(?![\w\/])/g, (m, pre, path) => {
-        const external = path === '/whatsapp' || path.endsWith('.pdf');
+      .replace(/(^|[\s(])(\/(?:whatsapp|fiverr|cv|case-studies(?:\/[\w-]+)?|CV_Haythem_Aljane\.pdf|demos\/[\w\/-]*[\w\/]))(?![\w\/])/g, (m, pre, path) => {
+        const external = path === '/whatsapp' || path === '/fiverr' || path.endsWith('.pdf');
         return `${pre}<a href="${path}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${path}</a>`;
       })
       .replace(/(^|[\s(])(#(?:contact|projects|pricing|services|process|why))\b/g, (m, pre, hash) => `${pre}<a href="${hash}">${hash}</a>`);

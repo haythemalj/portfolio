@@ -71,6 +71,20 @@ Route::get('/whatsapp', function (\Illuminate\Http\Request $request) {
         ->header('X-Robots-Tag', 'noindex, nofollow');
 })->name('whatsapp');
 
+// Fiverr profile: /fiverr redirects to the configured URL so every page can
+// link to one path (same pattern as /whatsapp).
+Route::get('/fiverr', function (\Illuminate\Http\Request $request) {
+    $url = trim((string) config('portfolio.fiverr'));
+    abort_if($url === '' || ! filter_var($url, FILTER_VALIDATE_URL), 404);
+    try {
+        \App\Http\Middleware\TrackPageView::record($request, 'fiverr', 'en');
+    } catch (\Throwable $e) {
+        // Counting the click must never block the redirect.
+    }
+    return redirect()->away($url)
+        ->header('X-Robots-Tag', 'noindex, nofollow');
+})->name('fiverr');
+
 // CV for recruiters. Kept off the homepage, which is for clients.
 Route::get('/cv', function () {
     return view('cv');

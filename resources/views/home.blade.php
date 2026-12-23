@@ -134,6 +134,9 @@
     <a href="/whatsapp" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
       {!! \App\Support\Icons::html('whatsapp', 18) !!}<span class="nav-social-label">WhatsApp</span>
     </a>
+    <a href="/fiverr" target="_blank" rel="noopener noreferrer nofollow" class="nav-social" title="Hire on Fiverr" aria-label="Hire on Fiverr">
+      {!! \App\Support\Icons::html('briefcase', 18) !!}<span class="nav-social-label">Fiverr</span>
+    </a>
     <a href="/cv" class="nav-social" style="color:var(--red-label)" aria-label="My CV">
       {!! \App\Support\Icons::html('id-card', 18) !!}<span class="nav-social-label" style="color:var(--red-label)">CV</span>
     </a>
@@ -195,7 +198,7 @@
     <div class="service-card">{!! \App\Support\Icons::html('search', 32) !!}<h3>SEO</h3><p>Titles, descriptions, speed and a Google Search Console setup, so customers can find you on Google.</p></div>
     <div class="service-card">{!! \App\Support\Icons::html('tags', 32) !!}<h3>Branding &amp; social media</h3><p>A logo, colours and ready-to-post visuals for your social media, on request.</p></div>
   </div>
-  <p class="services-more">See <a href="/services">all services and prices</a>, ready-made templates in <a href="/shop">the shop</a>, or get <a href="/free-guide">the free website guide</a>. Run a restaurant or café? See <a href="/restaurant-websites">websites for restaurants and cafés</a>.</p>
+  <p class="services-more">See <a href="/services">all services and prices</a>, ready-made templates in <a href="/shop">the shop</a>, order WordPress, Elementor, WooCommerce or Shopify work on <a href="/fiverr" target="_blank" rel="noopener noreferrer nofollow">Fiverr</a>, or get <a href="/free-guide">the free website guide</a>. Run a restaurant or café? See <a href="/restaurant-websites">websites for restaurants and cafés</a>.</p>
 </section>
 
 <!-- ===== SERVICES & PRICES ===== -->
@@ -328,6 +331,7 @@
         <div class="send-row">
           <button type="submit" class="btn btn-primary" id="sendBtn">{!! \App\Support\Icons::html('send', 16) !!}Ask for a quote</button>
           <a href="/whatsapp?lang=en" class="btn btn-wa" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('whatsapp', 16) !!}WhatsApp</a>
+          <a href="/fiverr" class="btn btn-outline" target="_blank" rel="noopener noreferrer nofollow">{!! \App\Support\Icons::html('briefcase', 16) !!}Fiverr</a>
         </div>
         <p class="form-note">Reply within 24 h, free quote, no obligation.</p>
         <div id="formMsg" style="font-size:.82rem;display:none;margin-top:8px"></div>
@@ -357,12 +361,12 @@
 <footer>
   <div class="footer-copy">© {{ date('Y') }} <span>Haythem Aljane</span> · All rights reserved · Websites for small businesses, worldwide</div>
   <div class="footer-links">
-    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Shopify Store ↗</a><a href="/free-guide">Free guide</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
+    <a href="#hero">Home</a><a href="#projects">Work</a><a href="#pricing">Prices</a><a href="#contact">Contact</a><a href="/services">Services</a><a href="/shop">Shop</a><a href="https://shop.haythemdev.site" target="_blank" rel="noopener noreferrer">Shopify Store ↗</a><a href="/fiverr" target="_blank" rel="noopener noreferrer nofollow">Fiverr ↗</a><a href="/free-guide">Free guide</a><a href="/case-studies">Case studies</a><a href="/cv">CV</a>
   </div>
   @if(count($hireLinks))
   {{-- Freelance platforms, moved here from the contact section. --}}
   <div class="footer-links" id="hire">
-    @foreach($hireLinks as $link)<a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer">{{ $link['label'] }} ↗</a>@endforeach
+    @foreach($hireLinks as $link)<a href="{{ ($link['key'] ?? '') === 'fiverr' ? '/fiverr' : $link['url'] }}" target="_blank" rel="noopener noreferrer{{ ($link['key'] ?? '') === 'fiverr' ? ' nofollow' : '' }}">{{ $link['label'] }} ↗</a>@endforeach
   </div>
   @endif
 
