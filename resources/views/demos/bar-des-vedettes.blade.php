@@ -146,9 +146,10 @@ h3 {
 .proto .wrap {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  padding: 0.72rem 0;
+  gap: 0.45rem 1.1rem;
+  padding: 0.55rem 0;
 }
 .proto strong { color: var(--cream); font-weight: 600; }
 .proto a {
@@ -254,7 +255,7 @@ h3 {
 /* Hero */
 .hero {
   position: relative;
-  min-height: min(92vh, 860px);
+  min-height: min(84vh, 760px);
   display: grid;
   align-items: end;
   overflow: hidden;
@@ -279,7 +280,7 @@ h3 {
   pointer-events: none;
 }
 .hero .wrap {
-  padding: 7rem 0 4.5rem;
+  padding: 5.5rem 0 3.6rem;
   animation: riseIn 0.9s ease both;
 }
 .hero .kicker {
@@ -401,7 +402,7 @@ h3 {
 .menu-card span {
   position: absolute;
   left: 0.7rem;
-  bottom: 0.7rem;
+  top: 0.7rem;
   padding: 0.35rem 0.55rem;
   background: rgba(18, 11, 10, 0.82);
   border: 1px solid rgba(232, 184, 106, 0.35);
@@ -660,8 +661,10 @@ footer.site-foot a {
   .menu-grid { grid-template-columns: repeat(3, 1fr); }
   .photo-stack { min-height: 0; }
   .photo-stack .float { right: 4%; bottom: -6%; }
-  .lb-prev { left: 0.4rem; }
-  .lb-next { right: 0.4rem; }
+  .lb-prev { left: 0.35rem; }
+  .lb-next { right: 0.35rem; }
+  .lb-close { top: 0.35rem; right: 0.35rem; }
+  .lightbox-inner img { max-height: min(74vh, 760px); }
 }
 @media (max-width: 760px) {
   .menu-btn { display: grid; }
@@ -686,9 +689,26 @@ footer.site-foot a {
   .nav-links .btn { margin-top: 0.65rem; width: 100%; }
   .menu-grid { grid-template-columns: repeat(2, 1fr); }
   .form-grid { grid-template-columns: 1fr; }
-  .hero .wrap { padding: 5.5rem 0 3.4rem; }
+  .hero {
+    min-height: auto;
+  }
+  .hero .wrap { padding: 3.4rem 0 2.6rem; }
   .section { padding: 4.2rem 0; }
-  .proto .wrap { flex-direction: column; }
+  .proto { font-size: 0.78rem; }
+  .proto .wrap { flex-direction: column; gap: 0.35rem; }
+  .lightbox {
+    align-items: end;
+    padding: 0.75rem 0.75rem 1.1rem;
+  }
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 0.35rem;
+    transform: none;
+  }
+  .lb-prev { left: 0.35rem; }
+  .lb-next { right: 0.35rem; }
+  .lightbox-caption { margin-bottom: 2.8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -710,7 +730,7 @@ footer.site-foot a {
       <strong>Aperçu conceptuel non officiel</strong> —
       refonte imaginée par <strong>AH Web Design</strong>
       (<a href="https://haythemdev.site">haythemdev.site</a>).
-      Ce prototype n’est pas le site officiel de Le Bar des Vedettes et ne signifie pas qu’il s’agit d’un client.
+      Pas le site officiel · ne signifie pas un client.
     </span>
     <a href="https://www.lebardesvedettes.com" target="_blank" rel="noopener noreferrer">Site officiel ↗</a>
   </div>
@@ -782,7 +802,7 @@ footer.site-foot a {
         </div>
       </div>
       <div class="photo-stack reveal">
-        <img class="main" src="{{ asset('demos/bar-des-vedettes/assets/bar-interior.jpg') }}" width="282" height="376" alt="Intérieur du Bar des Vedettes à Nancy">
+        <img class="main" src="{{ asset('demos/bar-des-vedettes/assets/hero-bg.jpg') }}" width="2000" height="1125" alt="Ambiance du Bar des Vedettes à Nancy">
         <img class="float" src="{{ asset('demos/bar-des-vedettes/assets/planches.jpg') }}" width="600" height="600" alt="Planches apéritives préparées au Bar des Vedettes">
       </div>
     </div>

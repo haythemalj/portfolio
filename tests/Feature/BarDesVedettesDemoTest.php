@@ -55,5 +55,8 @@ class BarDesVedettesDemoTest extends TestCase
         }
         $this->assertFileExists(public_path('demos/bar-des-vedettes/assets/bar-shelves.jpg'));
         $this->assertFileExists(public_path('demos/bar-des-vedettes/assets/letters-logo.png'));
+
+        // Directory index keeps php -S (production entrypoint) from 404ing this path.
+        $this->assertFileExists(public_path('demos/bar-des-vedettes/index.php'));
     }
 }
