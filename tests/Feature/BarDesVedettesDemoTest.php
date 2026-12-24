@@ -59,4 +59,35 @@ class BarDesVedettesDemoTest extends TestCase
         // Directory index keeps php -S (production entrypoint) from 404ing this path.
         $this->assertFileExists(public_path('demos/bar-des-vedettes/index.php'));
     }
+
+    public function test_bar_des_vedettes_is_seeded_as_unofficial_redesign_on_projects()
+    {
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+
+        $project = \App\Models\Project::where('title', 'Le Bar des Vedettes (Concept Redesign)')->firstOrFail();
+        $this->assertTrue($project->active);
+        $this->assertTrue($project->seeded);
+        $this->assertSame('/demos/bar-des-vedettes', $project->url);
+        $this->assertSame('/images/projects/bar-des-vedettes.webp', $project->image);
+        $this->assertSame('web', $project->category);
+        $this->assertFileExists(public_path('images/projects/bar-des-vedettes.webp'));
+        $this->assertStringContainsString('Unofficial concept redesign', $project->description);
+        $this->assertStringContainsString('Not a client commission', $project->description);
+        $this->assertStringContainsString('not a paid client project', $project->details);
+        $this->assertStringNotContainsString('€', $project->description.$project->details.$project->title);
+
+        // Idempotent: a second seed does not duplicate the card.
+        $this->seed(\Database\Seeders\ProjectSeeder::class);
+        $this->assertSame(1, \App\Models\Project::where('title', 'Le Bar des Vedettes (Concept Redesign)')->count());
+
+        $home = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('data-title="Le Bar des Vedettes (Concept Redesign)"', $home);
+        $this->assertStringContainsString('href="/demos/bar-des-vedettes"', $home);
+        $this->assertStringContainsString('/images/projects/bar-des-vedettes.webp', $home);
+        $this->assertStringContainsString('Unofficial concept redesign', $home);
+
+        $brief = config('chatbot.profile');
+        $this->assertStringContainsString('Le Bar des Vedettes is an unofficial concept redesign', $brief);
+        $this->assertStringContainsString('not a paid client project', $brief);
+    }
 }
