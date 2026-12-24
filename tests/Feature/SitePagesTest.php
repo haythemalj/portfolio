@@ -116,6 +116,10 @@ class SitePagesTest extends TestCase
         $visinova = \App\Models\Project::where('title', 'Smart Glasses & Vision AI Platform')->firstOrFail();
         $this->assertStringContainsString('Final study project', $visinova->description);
         $this->assertStringNotContainsString('Unofficial Visinova concept', $visinova->description);
+        $bar = \App\Models\Project::where('title', 'Le Bar des Vedettes (Concept Redesign)')->firstOrFail();
+        $this->assertStringContainsString('Not a client commission', $bar->description);
+        $this->assertStringContainsString('unofficial', strtolower($bar->description.' '.$bar->details));
+        $this->assertSame('/demos/bar-des-vedettes', $bar->url);
     }
 
     public function test_visinova_is_a_final_study_project_not_client_work()

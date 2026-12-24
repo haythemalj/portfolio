@@ -381,6 +381,18 @@ class ProjectSeeder extends Seeder
                 'order' => 34,
             ],
             [
+                'title' => 'Le Bar des Vedettes (Concept Redesign)',
+                'description' => 'Unofficial concept redesign preview for a real cocktail and live-music bar in Nancy. Not a client commission.',
+                'details' => 'A self-initiated, unofficial redesign concept for Le Bar des Vedettes (Nancy): hero, menu gallery, evenings and a booking form that sends nothing. Shared as a portfolio prototype only — not a paid client project and not an official site for the venue.',
+                'image' => '/images/projects/bar-des-vedettes.webp',
+                'url' => '/demos/bar-des-vedettes',
+                'github_url' => null,
+                'technologies' => ['HTML', 'CSS', 'JavaScript'],
+                'category' => 'web',
+                'featured' => false,
+                'order' => 35,
+            ],
+            [
                 // Hidden on purpose: created with active = false. Show it later with the
                 // eye switch in /admin/projects; the seeder keeps that choice on deploys.
                 'title' => 'Les Terrasses de Sax Guest House (Prototype)',
