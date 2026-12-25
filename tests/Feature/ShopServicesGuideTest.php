@@ -15,8 +15,8 @@ class ShopServicesGuideTest extends TestCase
     {
         $html = $this->get('/shop')->assertOk()->getContent();
         $items = config('products.items');
-        $this->assertCount(10, $items);
-        $ordered = ['lumen-website-kit', 'hearth-social-pack', 'strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit'];
+        $this->assertCount(16, $items);
+        $ordered = ['lumen-website-kit', 'hearth-social-pack', 'strikeline-game-ui-kit', 'keystone-wordpress-theme', 'mercato-shopify-sections', 'juniper-brand-kit', 'ledger-freelancer-toolkit', 'smoke-and-meat-restaurant-template', 'darna-guest-house-template', 'tidekeep-game-ui-kit', 'nova-cafe-shop-template', 'animated-portfolio-template'];
         foreach ($items as $slug => $p) {
             $this->assertStringContainsString('id="'.$slug.'"', $html);
             $this->assertStringContainsString('$'.($p['launch_price'] ?? $p['price']), $html, $slug);
@@ -25,10 +25,14 @@ class ShopServicesGuideTest extends TestCase
             $this->assertNull($p['buy_url'], $slug);
             $this->assertSame(in_array($slug, $ordered, true), ! empty($p['order']), $slug);
             $this->assertFileExists(public_path(ltrim($p['image'], '/')), $slug);
-            $this->assertFileExists(public_path(trim($p['page'], '/').'/index.html'), $slug);
+            if ($p['page'] === '/shop') {
+                $this->assertSame('/shop', $p['page'], $slug);
+            } else {
+                $this->assertFileExists(public_path(trim($p['page'], '/').'/index.html'), $slug);
+            }
         }
-        $this->assertSame(7, substr_count($html, 'data-order="'));
-        $this->assertSame(3, substr_count($html, 'data-buy="'));
+        $this->assertSame(12, substr_count($html, 'data-order="'));
+        $this->assertSame(4, substr_count($html, 'data-buy="'));
         $this->assertStringContainsString('href="mailto:'.config('portfolio.contact_email').'?subject=Order%3A%20Lumen%20%28%2439%29', $html);
         $this->assertStringContainsString('Recording now', $html);
         $this->assertStringNotContainsString('Buy now', $html);
@@ -42,7 +46,7 @@ class ShopServicesGuideTest extends TestCase
         $html = $this->get('/shop')->assertOk()->getContent();
         $this->assertStringContainsString('href="https://example.com/pay/lumen"', $html);
         $this->assertStringContainsString('Buy now', $html);
-        $this->assertSame(6, substr_count($html, 'data-order="'));
+        $this->assertSame(11, substr_count($html, 'data-order="'));
     }
 
     public function test_product_pages_offer_email_orders_when_ready()
@@ -62,6 +66,43 @@ class ShopServicesGuideTest extends TestCase
         foreach (glob(public_path('demos/*/index.html')) as $file) {
             $this->assertStringNotContainsString('instant download', file_get_contents($file), $file);
         }
+    }
+
+    public function test_shop_lists_the_six_new_digital_products()
+    {
+        $html = $this->get('/shop')->assertOk()->getContent();
+        $expected = [
+            'smoke-and-meat-restaurant-template' => ['Smoke & Meat', 25, '/demos/smoke-and-meat/', true],
+            'darna-guest-house-template' => ['Darna', 35, '/demos/darna-guest-house/', true],
+            'tidekeep-game-ui-kit' => ['Tidekeep', 29, '/demos/tidekeep-game-ui/', true],
+            'nova-cafe-shop-template' => ['Nova Café', 27, '/demos/react-store/', true],
+            'animated-portfolio-template' => ['Animated Portfolio', 35, '/demos/animated-portfolio/', true],
+            'restaurant-instagram-pack' => ['Restaurant Instagram Pack', 19, '/shop', false],
+        ];
+        $keys = array_keys(config('products.items'));
+        $blueprintAt = array_search('blueprint-figma-course', $keys, true);
+        $this->assertSame(array_keys($expected), array_slice($keys, $blueprintAt + 1));
+        foreach ($expected as $slug => [$name, $price, $page, $order]) {
+            $product = config('products.items.'.$slug);
+            $this->assertSame($name, $product['name'], $slug);
+            $this->assertSame($price, $product['price'], $slug);
+            $this->assertSame($page, $product['page'], $slug);
+            $this->assertSame($order, ! empty($product['order']), $slug);
+            $this->assertSame('/images/products/'.$slug.'/card.webp', $product['image'], $slug);
+            $this->assertFileExists(public_path('images/products/'.$slug.'/card.webp'));
+            $this->assertStringContainsString('id="'.$slug.'"', $html);
+            $this->assertStringContainsString($name, $html);
+            $this->assertStringContainsString('$'.$price, $html);
+            $this->assertStringNotContainsString('[CONFIRM', $html);
+        }
+        $this->assertStringContainsString('Coming soon', $html);
+        $this->assertStringNotContainsString('data-order="restaurant-instagram-pack"', $html);
+        $this->assertStringContainsString('data-buy="restaurant-instagram-pack"', $html);
+        foreach (['/demos/darna-guest-house/', '/demos/tidekeep-game-ui/', '/demos/react-store/', '/demos/animated-portfolio/'] as $demo) {
+            $this->assertFileExists(public_path(trim($demo, '/').'/index.html'), $demo);
+        }
+        $this->assertStringNotContainsString('€49', $html);
+        $this->assertStringNotContainsString('Website Audit', $html);
     }
 
     public function test_services_page_lists_every_digital_service_with_from_prices()
