@@ -148,6 +148,7 @@ return [
             'includes' => ['Menu with category tabs and signature dish', 'Events gallery and table booking section', 'Setup guide (PDF) and licence note'],
             'buy_url' => null,
             'order' => true,
+            'home' => false,
         ],
 
         'darna-guest-house-template' => [
@@ -160,6 +161,7 @@ return [
             'includes' => ['Home, Rooms, About, Gallery and Contact pages', 'Booking bar with dates and guests', 'Setup guide (PDF) and licence note'],
             'buy_url' => null,
             'order' => true,
+            'home' => false,
         ],
 
         'tidekeep-game-ui-kit' => [
@@ -172,6 +174,7 @@ return [
             'includes' => ['4 screens as PNG at 1x, 2x and 3x', '13 icons as SVG and PNG, plus UI art', 'Button states, palette and working HTML demo'],
             'buy_url' => null,
             'order' => true,
+            'home' => false,
         ],
 
         'nova-cafe-shop-template' => [
@@ -184,6 +187,7 @@ return [
             'includes' => ['Product cards with search, filters and sorting', 'Cart that works in the browser', 'Setup guide (PDF) and licence note'],
             'buy_url' => null,
             'order' => true,
+            'home' => false,
         ],
 
         'animated-portfolio-template' => [
@@ -196,6 +200,7 @@ return [
             'includes' => ['Animated hero and typewriter effect', 'Skills, work and contact sections', 'Setup guide (PDF) and licence note'],
             'buy_url' => null,
             'order' => true,
+            'home' => false,
         ],
 
         'restaurant-instagram-pack' => [
@@ -207,6 +212,7 @@ return [
             'page' => '/shop',
             'includes' => ['Signature dish, menu and event posts', 'Dessert, opening hours and offer posts', 'Canva template links and PDF guide'],
             'buy_url' => null,
+            'home' => false,
         ],
 
     ],

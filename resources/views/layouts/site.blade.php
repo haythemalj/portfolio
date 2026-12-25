@@ -177,25 +177,30 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @include('partials.whatsapp-button', ['pageLang' => $lang])
 @include('partials.language-switcher', ['pageLang' => $lang])
 <script>
-// Cards in each grid slide in one after another when the grid scrolls into view.
+// Each card slides in when it enters the screen. A tall grid can never reach a
+// 10% threshold on a phone, so the observer watches cards, not the grid.
 (function () {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (x) {
       if (!x.isIntersecting) return;
-      obs.unobserve(x.target);
-      [].slice.call(x.target.children).forEach(function (card, i) {
-        setTimeout(function () {
-          card.classList.add('rise'); card.classList.remove('pre');
-          setTimeout(function () { card.classList.remove('rise'); }, 650);
-        }, Math.min(i, 6) * 90);
-      });
+      var card = x.target;
+      obs.unobserve(card);
+      var cards = [].slice.call(card.parentElement.children).filter(function (c) { return c.classList.contains('card'); });
+      var i = Math.max(0, cards.indexOf(card));
+      setTimeout(function () {
+        card.classList.add('rise'); card.classList.remove('pre');
+        setTimeout(function () { card.classList.remove('rise'); }, 650);
+      }, Math.min(i, 6) * 90);
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.grid').forEach(function (grid) {
-    if (grid.getBoundingClientRect().top < innerHeight * 0.9) return; // already on screen
-    [].slice.call(grid.children).forEach(function (c) { if (c.classList.contains('card')) c.classList.add('pre'); });
-    obs.observe(grid);
+    [].slice.call(grid.children).forEach(function (card) {
+      if (!card.classList.contains('card')) return;
+      if (card.getBoundingClientRect().top < innerHeight) return; // already on screen
+      card.classList.add('pre');
+      obs.observe(card);
+    });
   });
 })();
 </script>

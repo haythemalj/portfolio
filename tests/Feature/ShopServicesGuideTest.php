@@ -150,6 +150,42 @@ class ShopServicesGuideTest extends TestCase
         $this->assertStringNotContainsString('€450', $html);
     }
 
+    public function test_homepage_shop_row_keeps_the_existing_product_links()
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/<p class="case-links">Shop:(.*?)<\/p>/s', $html, $match));
+        $row = $match[1];
+        foreach (config('products.items') as $slug => $product) {
+            if (($product['home'] ?? true) === false) {
+                $this->assertStringNotContainsString('>'.e($product['name']).'</a>', $row, $slug);
+                continue;
+            }
+            $this->assertStringContainsString('href="'.$product['page'].'"', $row, $slug);
+            $this->assertStringContainsString('>'.e($product['name']).'</a>', $row, $slug);
+        }
+        $this->assertStringContainsString('All products', $row);
+        $shop = $this->get('/shop')->assertOk()->getContent();
+        foreach (['smoke-and-meat-restaurant-template', 'darna-guest-house-template', 'tidekeep-game-ui-kit', 'nova-cafe-shop-template', 'animated-portfolio-template', 'restaurant-instagram-pack'] as $slug) {
+            $this->assertFalse(config('products.items.'.$slug.'.home'), $slug);
+            $this->assertStringContainsString('id="'.$slug.'"', $shop, $slug);
+        }
+    }
+
+    public function test_card_reveal_observes_each_card_and_keeps_the_no_js_fallback()
+    {
+        $html = $this->get('/shop')->assertOk()->getContent();
+        $this->assertStringContainsString('threshold: 0, rootMargin:', $html);
+        $this->assertStringContainsString('obs.observe(card)', $html);
+        $this->assertStringNotContainsString('obs.observe(grid)', $html);
+        $this->assertStringNotContainsString('threshold: 0.1', $html);
+        $this->assertStringContainsString("prefers-reduced-motion: reduce", $html);
+        $this->assertStringContainsString('.card.pre{opacity:0', $html);
+        foreach (['/services', '/case-studies', '/restaurant-websites'] as $page) {
+            $other = $this->get($page)->assertOk()->getContent();
+            $this->assertStringContainsString('obs.observe(card)', $other, $page);
+        }
+    }
+
     public function test_nav_footer_and_sitemap_link_the_new_pages()
     {
         foreach (['/', '/case-studies'] as $page) {
