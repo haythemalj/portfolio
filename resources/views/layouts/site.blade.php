@@ -179,24 +179,40 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <script>
 // Each card slides in when it enters the screen. A tall grid can never reach a
 // 10% threshold on a phone, so the observer watches cards, not the grid.
+// Swipe rows are the exception: cards past the first sit off to the side, so the
+// whole row is revealed when the row itself enters the screen.
 (function () {
   if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function reveal(card, i) {
+    setTimeout(function () {
+      card.classList.add('rise'); card.classList.remove('pre');
+      setTimeout(function () { card.classList.remove('rise'); }, 650);
+    }, Math.min(i, 6) * 90);
+  }
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (x) {
       if (!x.isIntersecting) return;
+      obs.unobserve(x.target);
+      if (x.target.classList.contains('row-phone')) {
+        [].slice.call(x.target.children).forEach(function (card, i) {
+          if (card.classList.contains('card')) reveal(card, i);
+        });
+        return;
+      }
       var card = x.target;
-      obs.unobserve(card);
       var cards = [].slice.call(card.parentElement.children).filter(function (c) { return c.classList.contains('card'); });
-      var i = Math.max(0, cards.indexOf(card));
-      setTimeout(function () {
-        card.classList.add('rise'); card.classList.remove('pre');
-        setTimeout(function () { card.classList.remove('rise'); }, 650);
-      }, Math.min(i, 6) * 90);
+      reveal(card, Math.max(0, cards.indexOf(card)));
     });
   }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.grid').forEach(function (grid) {
-    [].slice.call(grid.children).forEach(function (card) {
-      if (!card.classList.contains('card')) return;
+    var cards = [].slice.call(grid.children).filter(function (c) { return c.classList.contains('card'); });
+    if (grid.classList.contains('row-phone')) {
+      if (grid.getBoundingClientRect().top < innerHeight) return; // already on screen
+      cards.forEach(function (card) { card.classList.add('pre'); });
+      obs.observe(grid);
+      return;
+    }
+    cards.forEach(function (card) {
       if (card.getBoundingClientRect().top < innerHeight) return; // already on screen
       card.classList.add('pre');
       obs.observe(card);

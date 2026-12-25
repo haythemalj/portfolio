@@ -176,14 +176,19 @@ class ShopServicesGuideTest extends TestCase
         $html = $this->get('/shop')->assertOk()->getContent();
         $this->assertStringContainsString('threshold: 0, rootMargin:', $html);
         $this->assertStringContainsString('obs.observe(card)', $html);
-        $this->assertStringNotContainsString('obs.observe(grid)', $html);
+        $this->assertStringContainsString('obs.observe(grid)', $html);
+        $this->assertStringContainsString("grid.classList.contains('row-phone')", $html);
         $this->assertStringNotContainsString('threshold: 0.1', $html);
         $this->assertStringContainsString("prefers-reduced-motion: reduce", $html);
         $this->assertStringContainsString('.card.pre{opacity:0', $html);
         foreach (['/services', '/case-studies', '/restaurant-websites'] as $page) {
             $other = $this->get($page)->assertOk()->getContent();
             $this->assertStringContainsString('obs.observe(card)', $other, $page);
+            $this->assertStringContainsString('obs.observe(grid)', $other, $page);
         }
+        $restaurant = $this->get('/restaurant-websites')->assertOk()->getContent();
+        $this->assertStringContainsString('class="grid row-phone"', $restaurant);
+        $this->assertStringContainsString('Smoke &amp; Meat', $restaurant);
     }
 
     public function test_nav_footer_and_sitemap_link_the_new_pages()
