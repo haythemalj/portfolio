@@ -190,6 +190,9 @@ class SitePagesTest extends TestCase
             $html = $this->get($url)->getContent();
             $this->assertSame(3, substr_count($html, 'class="pr-btn"'), $url);
             $this->assertStringNotContainsString('pr-badge', $html, $url);
+            $this->assertStringContainsString('Website audit &amp; speed/SEO check', $html, $url);
+            $this->assertStringContainsString('Small fixes are possible.', $html, $url);
+            $this->assertStringNotContainsString('Website fix or speed and SEO check', $html, $url);
             foreach (['Most popular', 'Le plus choisi', 'الأكثر طلبًا', 'En çok tercih edilen'] as $badge) {
                 $this->assertStringNotContainsString($badge, $html, $url);
             }
@@ -617,7 +620,8 @@ class SitePagesTest extends TestCase
             $this->assertStringContainsString('<loc>https://haythemdev.site'.$page['path'].'</loc>', $sitemap);
         }
         $this->get('/restaurant-websites')->assertSee('€290')->assertDontSee('hreflang="fr"', false)
-            ->assertSee('hreflang="x-default"', false);
+            ->assertSee('hreflang="x-default"', false)
+            ->assertSee('review speed, mobile layout, SEO basics, broken links and forms, from €49. Small fixes are possible.', false);
         $this->assertSame(['en'], array_values(array_unique(array_column(config('service_pages'), 'lang'))));
     }
 

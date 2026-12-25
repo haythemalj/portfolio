@@ -114,14 +114,18 @@ class ShopServicesGuideTest extends TestCase
         // Website prices come from config/pricing.php, so both pages always agree.
         $this->assertStringContainsString('€'.number_format(config('pricing.packages.business.price')), $html);
         $this->assertStringContainsString('€'.number_format(config('pricing.extras.care.price')).'<em>/month</em>', $html);
-        $this->assertStringContainsString('Website Audit &amp; Speed/SEO Check', $html);
+        $this->assertStringContainsString('Website audit &amp; speed/SEO check', $html);
+        $this->assertStringContainsString('A review of speed, mobile layout, SEO basics, broken links and forms, with a written priority fix list. Small fixes are possible.', $html);
         $this->assertStringContainsString('Monthly care', $html);
         $this->assertStringContainsString('Logo design', $html);
         $this->assertStringContainsString('Brand identity kit', $html);
         $this->assertStringContainsString('€49', $html);
         $this->assertStringContainsString('€150', $html);
         $this->assertStringContainsString('€450', $html);
-        $this->assertSame(1, substr_count($html, 'Website Audit &amp; Speed/SEO Check'));
+        $this->assertSame(1, substr_count($html, 'Website audit &amp; speed/SEO check'));
+        $this->assertSame(1, substr_count($html, '€49'));
+        $this->assertStringNotContainsString('Website fix or speed check', $html);
+        $this->assertStringNotContainsString('Website Audit &amp; Speed/SEO Check', $html);
         $this->assertSame(1, substr_count($html, '>Monthly care</h3>'));
         $this->assertSame(1, substr_count($html, '>Logo design</h3>'));
         $this->assertSame(1, substr_count($html, '>Brand identity kit</h3>'));
@@ -136,6 +140,7 @@ class ShopServicesGuideTest extends TestCase
         $this->assertStringContainsString('See services', $html);
         foreach (config('products.items') as $slug => $product) {
             $this->assertArrayNotHasKey('currency', $product, $slug);
+            $this->assertNotSame('Website audit & speed/SEO check', $product['name'], $slug);
             $this->assertNotSame('Website Audit & Speed/SEO Check', $product['name'], $slug);
             $this->assertNotSame('Monthly Website Care Plan', $product['name'], $slug);
         }

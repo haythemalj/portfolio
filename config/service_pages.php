@@ -54,7 +54,7 @@ return [
             ['How long does it take?', 'About :landing_days days for a one-page site and about :business_days days for a site of up to five pages, once I have your menu and photos.'],
             ['Can guests book a table online?', 'The booking button can open a phone call, a WhatsApp chat or the booking service you already use, so bookings arrive where you already look.'],
             ['How do I pay?', 'You get an exact quote before any work starts. You pay 50% to begin and 50% when you are happy with the site.'],
-            ['I already have a website. Can you improve it?', 'Yes. I can redesign an old or slow site, or fix a single problem such as a broken form or a slow page, from :fix.'],
+            ['I already have a website. Can you improve it?', 'Yes. I can redesign an old or slow site, or review speed, mobile layout, SEO basics, broken links and forms, from :fix. Small fixes are possible.'],
         ],
         'cta_title' => ['Tell me about', 'your restaurant'],
         'cta_text' => 'Send me your restaurant\'s name and what you need. I reply myself, usually within 24 hours.',

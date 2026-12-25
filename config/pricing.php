@@ -55,7 +55,7 @@ return [
                 ],
             ],
             'extras' => [
-                'fix' => ['name' => 'Website fix or speed and SEO check', 'desc' => 'Repair a bug, a slow page or a broken form.'],
+                'fix' => ['name' => 'Website audit & speed/SEO check', 'desc' => 'A review of speed, mobile layout, SEO basics, broken links and forms, with a written priority fix list. Small fixes are possible.'],
                 'care' => ['name' => 'Monthly care', 'desc' => 'Updates, backups, small edits and uptime checks.'],
             ],
         ],
