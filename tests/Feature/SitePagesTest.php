@@ -317,6 +317,14 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('smoke-house', file_get_contents(public_path('sitemap.xml')));
     }
 
+    public function test_production_server_sends_missing_demo_paths_through_laravel()
+    {
+        $entrypoint = file_get_contents(base_path('entrypoint.sh'));
+        $this->assertStringContainsString('php -S 0.0.0.0:$PORT -t public server.php', $entrypoint);
+        $this->assertFileExists(base_path('server.php'));
+        $this->assertStringContainsString("return false;", file_get_contents(base_path('server.php')));
+    }
+
     public function test_old_smoke_house_demo_urls_redirect_permanently()
     {
         foreach (['/demos/smoke-house', '/demos/smoke-house/'] as $old) {
