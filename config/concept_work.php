@@ -36,11 +36,11 @@ return [
         'before_after' => null,
     ],
 
-    'smoke-house' => [
-        'project' => 'Smoke House Restaurant Website',
-        'title' => 'Smoke House',
-        'image' => '/images/projects/smoke-house.webp',
-        'url' => '/demos/smoke-house/',
+    'smoke-and-meat' => [
+        'project' => 'Smoke & Meat Restaurant Website',
+        'title' => 'Smoke & Meat',
+        'image' => '/images/projects/smoke-and-meat.webp',
+        'url' => '/demos/smoke-and-meat/',
         'type' => ['en' => 'Restaurant'],
         'summary' => [
             'en' => 'Restaurant-site concept: menu, events, a table-booking section and contact details.',

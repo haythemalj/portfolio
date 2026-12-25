@@ -46,7 +46,7 @@ return [
         'examples' => [
             ['title' => 'Sushi by Skhiri', 'type' => 'Restaurant demo', 'image' => '/images/projects/sushi-skhiri.webp', 'url' => '/demos/sushi-by-skhiri/', 'text' => 'One-page website for a sushi restaurant: popular dishes, photo gallery, newsletter sign-up and scroll animations.'],
             ['title' => 'Chinchin', 'type' => 'Restaurant demo', 'image' => '/images/projects/chinchin-home.webp', 'url' => '/demos/chinchin/', 'text' => 'Restaurant website that presents the brand, the menu and the dining experience in a modern layout.'],
-            ['title' => 'Smoke House', 'type' => 'Restaurant demo', 'image' => '/images/projects/smoke-house.webp', 'url' => '/demos/smoke-house/', 'text' => 'Restaurant website with menus, events, a table booking section and contact details.'],
+            ['title' => 'Smoke & Meat', 'type' => 'Restaurant demo', 'image' => '/images/projects/smoke-and-meat.webp', 'url' => '/demos/smoke-and-meat/', 'text' => 'Restaurant website with menus, events, a table booking section and contact details.'],
         ],
         'faq_title' => ['Common', 'questions'],
         'faq' => [

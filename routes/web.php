@@ -107,6 +107,12 @@ Route::permanentRedirect('/fr/creation-site-internet-restaurant', '/restaurant-w
 Route::permanentRedirect('/fr/creation-site-vitrine', '/#services');
 Route::permanentRedirect('/fr/refonte-maintenance-site-internet', '/#services');
 
+// Old restaurant demo address. Static files in public/ are served first, so
+// these routes only run after the folder was renamed to smoke-and-meat.
+Route::permanentRedirect('/demos/smoke-house', '/demos/smoke-and-meat/');
+Route::permanentRedirect('/demos/smoke-house/', '/demos/smoke-and-meat/');
+Route::permanentRedirect('/demos/smoke-house/{path}', '/demos/smoke-and-meat/{path}')->where('path', '.*');
+
 // Case studies: one page per selected project, content in config/case_studies.php.
 Route::get('/case-studies', function () {
     return view('case-studies.index', ['studies' => config('case_studies')]);

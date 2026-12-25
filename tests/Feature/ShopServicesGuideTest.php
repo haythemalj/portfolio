@@ -91,7 +91,7 @@ class ShopServicesGuideTest extends TestCase
             $this->assertSame('/images/products/'.$slug.'/card.webp', $product['image'], $slug);
             $this->assertFileExists(public_path('images/products/'.$slug.'/card.webp'));
             $this->assertStringContainsString('id="'.$slug.'"', $html);
-            $this->assertStringContainsString($name, $html);
+            $this->assertStringContainsString(e($name), $html);
             $this->assertStringContainsString('$'.$price, $html);
             $this->assertStringNotContainsString('[CONFIRM', $html);
         }

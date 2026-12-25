@@ -206,7 +206,7 @@ MAIL_FROM_ADDRESS=your_email@gmail.com
 - Smart Glasses E-Commerce
 - Smart Water Robot
 - Chin Chin Ice Cream
-- Smoke House Restaurant
+- Smoke & Meat Restaurant
 - Maison d'Hôte
 - Makhlouf Rent Car
 - Sushi by Shkiri
