@@ -41,4 +41,6 @@ php artisan migrate --force
 php artisan db:seed --class=Database\\Seeders\\DatabaseSeeder --force
 php artisan config:cache
 
-php -S 0.0.0.0:$PORT -t public
+# Without server.php, a missing path under an existing folder such as
+# public/demos is a plain PHP 404 and never reaches Laravel.
+php -S 0.0.0.0:$PORT -t public server.php
