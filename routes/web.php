@@ -117,7 +117,12 @@ Route::get('/demos/smoke-house', function () {
 Route::get('/demos/smoke-house/', function () {
     return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/', 301);
 });
-Route::get('/demos/smoke-house/{path}', function (string $path) {
+Route::get('/demos/smoke-house/{path}', function (?string $path = null) {
+    // /demos/smoke-house%2F matches this route with an empty path.
+    if ($path === null || $path === '') {
+        return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/', 301);
+    }
+
     return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/'.$path, 301);
 })->where('path', '.*');
 
