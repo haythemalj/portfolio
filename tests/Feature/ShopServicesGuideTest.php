@@ -114,8 +114,35 @@ class ShopServicesGuideTest extends TestCase
         // Website prices come from config/pricing.php, so both pages always agree.
         $this->assertStringContainsString('€'.number_format(config('pricing.packages.business.price')), $html);
         $this->assertStringContainsString('€'.number_format(config('pricing.extras.care.price')).'<em>/month</em>', $html);
+        $this->assertStringContainsString('Website Audit &amp; Speed/SEO Check', $html);
+        $this->assertStringContainsString('Monthly care', $html);
+        $this->assertStringContainsString('Logo design', $html);
+        $this->assertStringContainsString('Brand identity kit', $html);
+        $this->assertStringContainsString('€49', $html);
+        $this->assertStringContainsString('€150', $html);
+        $this->assertStringContainsString('€450', $html);
+        $this->assertSame(1, substr_count($html, 'Website Audit &amp; Speed/SEO Check'));
+        $this->assertSame(1, substr_count($html, '>Monthly care</h3>'));
+        $this->assertSame(1, substr_count($html, '>Logo design</h3>'));
+        $this->assertSame(1, substr_count($html, '>Brand identity kit</h3>'));
         $this->assertStringNotContainsString('"@type":"OfferCatalog"', $html);
         $this->assertDoesNotMatchRegularExpression('/"offers"\s*:|"priceRange"\s*:|"minPrice"\s*:/', $html);
+    }
+
+    public function test_shop_links_to_euro_services_without_listing_them_as_usd_products()
+    {
+        $html = $this->get('/shop')->assertOk()->getContent();
+        $this->assertStringContainsString('href="/services"', $html);
+        $this->assertStringContainsString('See services', $html);
+        foreach (config('products.items') as $slug => $product) {
+            $this->assertArrayNotHasKey('currency', $product, $slug);
+            $this->assertNotSame('Website Audit & Speed/SEO Check', $product['name'], $slug);
+            $this->assertNotSame('Monthly Website Care Plan', $product['name'], $slug);
+        }
+        $this->assertStringNotContainsString('€49', $html);
+        $this->assertStringNotContainsString('€39', $html);
+        $this->assertStringNotContainsString('€150', $html);
+        $this->assertStringNotContainsString('€450', $html);
     }
 
     public function test_nav_footer_and_sitemap_link_the_new_pages()
