@@ -338,6 +338,10 @@ class SitePagesTest extends TestCase
         $index = $this->get('/demos/smoke-house/index.html');
         $index->assertStatus(301);
         $this->assertSame('/demos/smoke-and-meat/index.html', parse_url($index->headers->get('Location'), PHP_URL_PATH));
+        $encodedSlash = $this->get('/demos/smoke-house%2F');
+        $encodedSlash->assertStatus(301);
+        $this->assertSame('/demos/smoke-and-meat/', parse_url($encodedSlash->headers->get('Location'), PHP_URL_PATH));
+        $this->assertFileDoesNotExist(public_path('demos/smoke-and-meat/assets/images/Thumbs.db'));
 
         $demo = file_get_contents(public_path('demos/smoke-and-meat/index.html'));
         $this->assertFileExists(public_path('demos/smoke-and-meat/index.html'));
