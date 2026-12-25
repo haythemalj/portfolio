@@ -138,6 +138,83 @@ return [
             'buy_url' => null,
         ],
 
+        'smoke-and-meat-restaurant-template' => [
+            'name' => 'Smoke & Meat',
+            'type' => 'Restaurant template · HTML, CSS & JS',
+            'tagline' => 'A warm, modern restaurant website template with menu, signature dishes, events and table booking.',
+            'price' => 25,
+            'image' => '/images/products/smoke-and-meat-restaurant-template/card.webp',
+            'page' => '/demos/smoke-and-meat/',
+            'includes' => ['Menu with category tabs and signature dish', 'Events gallery and table booking section', 'Setup guide (PDF) and licence note'],
+            'buy_url' => null,
+            'order' => true,
+            'home' => false,
+        ],
+
+        'darna-guest-house-template' => [
+            'name' => 'Darna',
+            'type' => 'Guest house template · HTML, CSS & JS',
+            'tagline' => 'A calm five-page website template for guest houses, B&Bs and small hotels, with rooms, gallery and booking bar.',
+            'price' => 35,
+            'image' => '/images/products/darna-guest-house-template/card.webp',
+            'page' => '/demos/darna-guest-house/',
+            'includes' => ['Home, Rooms, About, Gallery and Contact pages', 'Booking bar with dates and guests', 'Setup guide (PDF) and licence note'],
+            'buy_url' => null,
+            'order' => true,
+            'home' => false,
+        ],
+
+        'tidekeep-game-ui-kit' => [
+            'name' => 'Tidekeep',
+            'type' => 'Game UI kit · PNG + SVG',
+            'tagline' => 'Lobby, level map, shop and victory screens for an original mobile puzzle game, with a tactile button system.',
+            'price' => 29,
+            'image' => '/images/products/tidekeep-game-ui-kit/card.webp',
+            'page' => '/demos/tidekeep-game-ui/',
+            'includes' => ['4 screens as PNG at 1x, 2x and 3x', '13 icons as SVG and PNG, plus UI art', 'Button states, palette and working HTML demo'],
+            'buy_url' => null,
+            'order' => true,
+            'home' => false,
+        ],
+
+        'nova-cafe-shop-template' => [
+            'name' => 'Nova Café',
+            'type' => 'Online shop template · HTML, CSS & JS',
+            'tagline' => 'A front-end online shop template for coffee roasters, with product cards, search, filters, sorting and a cart.',
+            'price' => 27,
+            'image' => '/images/products/nova-cafe-shop-template/card.webp',
+            'page' => '/demos/react-store/',
+            'includes' => ['Product cards with search, filters and sorting', 'Cart that works in the browser', 'Setup guide (PDF) and licence note'],
+            'buy_url' => null,
+            'order' => true,
+            'home' => false,
+        ],
+
+        'animated-portfolio-template' => [
+            'name' => 'Animated Portfolio',
+            'type' => 'Portfolio template · HTML, CSS & JS',
+            'tagline' => 'A modern one-page portfolio template for developers and designers, with an animated hero, scroll reveals and featured work.',
+            'price' => 35,
+            'image' => '/images/products/animated-portfolio-template/card.webp',
+            'page' => '/demos/animated-portfolio/',
+            'includes' => ['Animated hero and typewriter effect', 'Skills, work and contact sections', 'Setup guide (PDF) and licence note'],
+            'buy_url' => null,
+            'order' => true,
+            'home' => false,
+        ],
+
+        'restaurant-instagram-pack' => [
+            'name' => 'Restaurant Instagram Pack',
+            'type' => 'Instagram pack · Canva',
+            'tagline' => 'Editable Canva Instagram post templates for restaurants, sushi bars and dessert shops.',
+            'price' => 19,
+            'image' => '/images/products/restaurant-instagram-pack/card.webp',
+            'page' => '/shop',
+            'includes' => ['Signature dish, menu and event posts', 'Dessert, opening hours and offer posts', 'Canva template links and PDF guide'],
+            'buy_url' => null,
+            'home' => false,
+        ],
+
     ],
 
 ];

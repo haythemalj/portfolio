@@ -79,12 +79,14 @@ class SitePagesTest extends TestCase
             $conceptAt = strpos($html, 'id="conceptWork"');
             $this->assertNotFalse($conceptAt, $url);
             $concept = substr($html, $conceptAt);
-            foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke House', 'Chin Chin', 'Visinova'] as $name) {
+            foreach (['Sushi by Skhiri', 'Darna Guest House', 'Smoke &amp; Meat', 'Chin Chin', 'Visinova'] as $name) {
                 $this->assertStringContainsString($name, $concept, $url.' '.$name);
             }
             $this->assertStringContainsString('The brands are my own ideas, not real clients.', $url === '/' ? $html : $this->get('/')->getContent());
             $this->assertStringContainsString($cta, $html, $url);
             $this->assertStringContainsString('/whatsapp?lang=en&amp;project=darna-guest-house', $concept, $url);
+            $this->assertStringContainsString('/whatsapp?lang=en&amp;project=smoke-and-meat', $concept, $url);
+            $this->assertStringNotContainsString('Smoke House', $html, $url);
             $this->assertStringNotContainsString('tutorial layout', $html, $url);
         }
         $case = $this->get('/case-studies/visinova-smart-glasses')->assertOk()->getContent();
@@ -104,7 +106,10 @@ class SitePagesTest extends TestCase
         $this->assertStringNotContainsString('took it over', $makhlouf->details);
         $this->assertNull($makhlouf->url);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
-        $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail()->description);
+        $smoke = \App\Models\Project::where('title', 'Smoke & Meat Restaurant Website')->firstOrFail();
+        $this->assertStringContainsString('not a client project', $smoke->description);
+        $this->assertSame('/demos/smoke-and-meat/', $smoke->url);
+        $this->assertSame('/images/projects/smoke-and-meat.webp', $smoke->image);
         $this->assertStringContainsString('not a client project', \App\Models\Project::where('title', 'Chinchin Restaurant Website')->firstOrFail()->description);
         $this->assertFalse(\App\Models\Project::where('title', 'like', 'MBS%')->exists());
         $corvane = \App\Models\Project::where('title', 'Corvane Talent Recruitment & HR Website')->firstOrFail();
@@ -185,6 +190,9 @@ class SitePagesTest extends TestCase
             $html = $this->get($url)->getContent();
             $this->assertSame(3, substr_count($html, 'class="pr-btn"'), $url);
             $this->assertStringNotContainsString('pr-badge', $html, $url);
+            $this->assertStringContainsString('Website audit &amp; speed/SEO check', $html, $url);
+            $this->assertStringContainsString('Small fixes are possible.', $html, $url);
+            $this->assertStringNotContainsString('Website fix or speed and SEO check', $html, $url);
             foreach (['Most popular', 'Le plus choisi', 'الأكثر طلبًا', 'En çok tercih edilen'] as $badge) {
                 $this->assertStringNotContainsString($badge, $html, $url);
             }
@@ -305,6 +313,131 @@ class SitePagesTest extends TestCase
     public function test_sitemap_lists_cv()
     {
         $this->assertStringContainsString('<loc>https://haythemdev.site/cv</loc>', file_get_contents(public_path('sitemap.xml')));
+        $this->assertStringContainsString('<loc>https://haythemdev.site/demos/smoke-and-meat/</loc>', file_get_contents(public_path('sitemap.xml')));
+        $this->assertStringNotContainsString('smoke-house', file_get_contents(public_path('sitemap.xml')));
+    }
+
+    public function test_old_smoke_house_demo_urls_redirect_permanently()
+    {
+        foreach (['/demos/smoke-house', '/demos/smoke-house/'] as $old) {
+            $redirect = $this->get($old);
+            $redirect->assertStatus(301);
+            $this->assertSame('/demos/smoke-and-meat/', parse_url($redirect->headers->get('Location'), PHP_URL_PATH));
+        }
+        $css = $this->get('/demos/smoke-house/assets/css/style.css');
+        $css->assertStatus(301);
+        $this->assertSame('/demos/smoke-and-meat/assets/css/style.css', parse_url($css->headers->get('Location'), PHP_URL_PATH));
+        $index = $this->get('/demos/smoke-house/index.html');
+        $index->assertStatus(301);
+        $this->assertSame('/demos/smoke-and-meat/index.html', parse_url($index->headers->get('Location'), PHP_URL_PATH));
+
+        $demo = file_get_contents(public_path('demos/smoke-and-meat/index.html'));
+        $this->assertFileExists(public_path('demos/smoke-and-meat/index.html'));
+        $this->assertDirectoryDoesNotExist(public_path('demos/smoke-house'));
+        $this->assertStringContainsString('<title>Smoke &amp; Meat Restaurant Website | Demo by Haythem Aljane</title>', $demo);
+        $this->assertStringContainsString('Smoke &amp; Meat restaurant concept.', $demo);
+        $this->assertStringContainsString('<link rel="canonical" href="https://haythemdev.site/demos/smoke-and-meat/">', $demo);
+        $this->assertStringContainsString('https://haythemdev.site/images/projects/smoke-and-meat.webp', $demo);
+        $this->assertStringContainsString('aria-label="Smoke &amp; Meat, back to top"', $demo);
+        $this->assertStringContainsString('<b>Smoke &amp; Meat</b>', $demo);
+        $this->assertStringNotContainsString('Smoke House', $demo);
+        $this->assertStringNotContainsString('smoke-house', $demo);
+        $this->assertStringContainsString('Call or WhatsApp (sample)', $demo);
+        $this->assertStringNotContainsString('+216', $demo);
+        $this->assertStringNotContainsString('00 000 000', $demo);
+        $this->assertFileExists(public_path('images/projects/smoke-and-meat.webp'));
+        $this->assertFileDoesNotExist(public_path('images/projects/smoke-house.webp'));
+        $thumb = getimagesize(public_path('images/projects/smoke-and-meat.webp'));
+        $this->assertSame([1200, 750], [$thumb[0], $thumb[1]]);
+    }
+
+    public function test_rename_migration_updates_the_existing_restaurant_project_row()
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\Project::create([
+            'user_id' => $user->id,
+            'title' => 'Smoke House Restaurant Website',
+            'description' => 'Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.',
+            'details' => 'Keep this details text.',
+            'image' => '/images/projects/smoke-house.webp',
+            'url' => '/demos/smoke-house/',
+            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
+            'active' => true,
+            'order' => 18,
+        ]);
+        $shared = \App\Models\Project::create([
+            'user_id' => $user->id,
+            'title' => 'Shared thumbnail project',
+            'description' => 'This row reuses the old restaurant image.',
+            'details' => 'Leave this row alone.',
+            'image' => '/images/projects/smoke-house.webp',
+            'url' => '/demos/shared-thumbnail/',
+            'github_url' => 'https://example.com/shared-thumbnail',
+            'active' => true,
+            'order' => 19,
+        ]);
+
+        if (! class_exists(\RenameWoodFireRestaurantProject::class, false)) {
+            require_once database_path('migrations/2026_12_25_000001_rename_wood_fire_restaurant_project.php');
+        }
+        $migration = new \RenameWoodFireRestaurantProject();
+        $migration->up();
+
+        $renamed = \App\Models\Project::where('title', 'Smoke & Meat Restaurant Website')->firstOrFail();
+        $this->assertSame('/demos/smoke-and-meat/', $renamed->url);
+        $this->assertSame('/images/projects/smoke-and-meat.webp', $renamed->image);
+        $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat', $renamed->github_url);
+        $this->assertSame('Keep this details text.', $renamed->details);
+        $this->assertSame('Smoke & Meat restaurant concept: menus, events, a table-booking section and contact details. Smoke & Meat is a concept brand of my own, not a client project.', $renamed->description);
+        $this->assertSame(18, (int) $renamed->order);
+        $this->assertFalse(\App\Models\Project::where('title', 'Smoke House Restaurant Website')->exists());
+
+        $shared->refresh();
+        $this->assertSame('Shared thumbnail project', $shared->title);
+        $this->assertSame('/demos/shared-thumbnail/', $shared->url);
+        $this->assertSame('/images/projects/smoke-house.webp', $shared->image);
+        $this->assertSame('https://example.com/shared-thumbnail', $shared->github_url);
+        $this->assertSame('This row reuses the old restaurant image.', $shared->description);
+        $this->assertSame('Leave this row alone.', $shared->details);
+
+        $migration->down();
+
+        $restored = \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail();
+        $this->assertSame('/demos/smoke-house/', $restored->url);
+        $this->assertSame('/images/projects/smoke-and-meat.webp', $restored->image);
+        $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house', $restored->github_url);
+        $this->assertSame('Keep this details text.', $restored->details);
+        $this->assertSame('Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.', $restored->description);
+
+        $shared->refresh();
+        $this->assertSame('Shared thumbnail project', $shared->title);
+        $this->assertSame('/demos/shared-thumbnail/', $shared->url);
+        $this->assertSame('/images/projects/smoke-house.webp', $shared->image);
+        $this->assertSame('https://example.com/shared-thumbnail', $shared->github_url);
+    }
+
+    public function test_rename_migration_removes_the_old_name_from_the_homepage()
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\Project::create([
+            'user_id' => $user->id,
+            'title' => 'Smoke House Restaurant Website',
+            'description' => 'Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.',
+            'image' => '/images/projects/smoke-house.webp',
+            'url' => '/demos/smoke-house/',
+            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
+            'active' => true,
+            'order' => 18,
+        ]);
+
+        if (! class_exists(\RenameWoodFireRestaurantProject::class, false)) {
+            require_once database_path('migrations/2026_12_25_000001_rename_wood_fire_restaurant_project.php');
+        }
+        (new \RenameWoodFireRestaurantProject())->up();
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('Smoke & Meat restaurant concept: menus, events, a table-booking section and contact details. Smoke & Meat is a concept brand of my own, not a client project.', $html);
+        $this->assertStringNotContainsString('Smoke House', $html);
     }
 
     public function test_homepage_links_the_strikeline_ui_kit()
@@ -549,7 +682,8 @@ class SitePagesTest extends TestCase
             $this->assertStringContainsString('<loc>https://haythemdev.site'.$page['path'].'</loc>', $sitemap);
         }
         $this->get('/restaurant-websites')->assertSee('€290')->assertDontSee('hreflang="fr"', false)
-            ->assertSee('hreflang="x-default"', false);
+            ->assertSee('hreflang="x-default"', false)
+            ->assertSee('review speed, mobile layout, SEO basics, broken links and forms, from €49. Small fixes are possible.', false);
         $this->assertSame(['en'], array_values(array_unique(array_column(config('service_pages'), 'lang'))));
     }
 

@@ -16,7 +16,7 @@ return [
             'items' => [
                 ['name' => 'Landing page', 'pricing' => 'landing', 'text' => 'One page that sells your product, event or service, with a contact form and WhatsApp button.'],
                 ['name' => 'Business website', 'pricing' => 'business', 'featured' => true, 'text' => 'Up to 5 pages in WordPress or Laravel, easy to edit yourself, with SEO setup.'],
-                ['name' => 'Website fix or speed check', 'pricing' => 'fix', 'text' => 'Repair a bug, a slow page or a broken form, and get a short report.'],
+                ['name' => 'Website audit & speed/SEO check', 'pricing' => 'fix', 'text' => 'A review of speed, mobile layout, SEO basics, broken links and forms, with a written priority fix list. Small fixes are possible.'],
                 ['name' => 'Monthly care', 'pricing' => 'care', 'text' => 'Updates, backups, small edits and uptime checks every month.'],
             ],
         ],

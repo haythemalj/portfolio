@@ -107,6 +107,20 @@ Route::permanentRedirect('/fr/creation-site-internet-restaurant', '/restaurant-w
 Route::permanentRedirect('/fr/creation-site-vitrine', '/#services');
 Route::permanentRedirect('/fr/refonte-maintenance-site-internet', '/#services');
 
+// Old restaurant demo address. Static files in public/ are served first, so
+// these routes only run after the folder was renamed to smoke-and-meat.
+// Laravel's URL generator trims a trailing slash, and the demo loads images
+// from ./assets/, so the Location header must keep that slash.
+Route::get('/demos/smoke-house', function () {
+    return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/', 301);
+});
+Route::get('/demos/smoke-house/', function () {
+    return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/', 301);
+});
+Route::get('/demos/smoke-house/{path}', function (string $path) {
+    return new \Illuminate\Http\RedirectResponse('/demos/smoke-and-meat/'.$path, 301);
+})->where('path', '.*');
+
 // Case studies: one page per selected project, content in config/case_studies.php.
 Route::get('/case-studies', function () {
     return view('case-studies.index', ['studies' => config('case_studies')]);

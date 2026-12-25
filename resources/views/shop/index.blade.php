@@ -99,6 +99,17 @@
     </div>
   </section>
 
+  <section class="shop-store-sec">
+    <div class="card shop-fiverr">
+      <div>
+        <p class="type">Services</p>
+        <h2>Website audits, care plans, logos and brand kits</h2>
+        <p>Need a speed and SEO check, monthly care, or a logo? Those services are listed in euros on the services page.</p>
+      </div>
+      <a class="btn btn-ghost" href="/services">See services <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <section>
     <div class="grid shop-grid">
       @foreach($items as $slug => $p)

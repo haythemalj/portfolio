@@ -241,7 +241,11 @@
   {{-- Shop product pages. Other demos are already linked from project cards; the
        Strikeline UI kit shares the Strikeline card, so this row is its homepage link. --}}
   <p class="case-links">Shop:
-    @foreach(config('products.items') as $product)<a href="{{ $product['page'] }}">{{ $product['name'] }}</a>@endforeach
+    @foreach(config('products.items') as $product)
+      @if($product['home'] ?? true)
+        <a href="{{ $product['page'] }}">{{ $product['name'] }}</a>
+      @endif
+    @endforeach
     <a href="/shop" class="all">All products →</a>
   </p>
   <div class="projects-filter">

@@ -46,7 +46,7 @@ return [
         'examples' => [
             ['title' => 'Sushi by Skhiri', 'type' => 'Restaurant demo', 'image' => '/images/projects/sushi-skhiri.webp', 'url' => '/demos/sushi-by-skhiri/', 'text' => 'One-page website for a sushi restaurant: popular dishes, photo gallery, newsletter sign-up and scroll animations.'],
             ['title' => 'Chinchin', 'type' => 'Restaurant demo', 'image' => '/images/projects/chinchin-home.webp', 'url' => '/demos/chinchin/', 'text' => 'Restaurant website that presents the brand, the menu and the dining experience in a modern layout.'],
-            ['title' => 'Smoke House', 'type' => 'Restaurant demo', 'image' => '/images/projects/smoke-house.webp', 'url' => '/demos/smoke-house/', 'text' => 'Restaurant website with menus, events, a table booking section and contact details.'],
+            ['title' => 'Smoke & Meat', 'type' => 'Restaurant demo', 'image' => '/images/projects/smoke-and-meat.webp', 'url' => '/demos/smoke-and-meat/', 'text' => 'Restaurant website with menus, events, a table booking section and contact details.'],
         ],
         'faq_title' => ['Common', 'questions'],
         'faq' => [
@@ -54,7 +54,7 @@ return [
             ['How long does it take?', 'About :landing_days days for a one-page site and about :business_days days for a site of up to five pages, once I have your menu and photos.'],
             ['Can guests book a table online?', 'The booking button can open a phone call, a WhatsApp chat or the booking service you already use, so bookings arrive where you already look.'],
             ['How do I pay?', 'You get an exact quote before any work starts. You pay 50% to begin and 50% when you are happy with the site.'],
-            ['I already have a website. Can you improve it?', 'Yes. I can redesign an old or slow site, or fix a single problem such as a broken form or a slow page, from :fix.'],
+            ['I already have a website. Can you improve it?', 'Yes. I can redesign an old or slow site, or review speed, mobile layout, SEO basics, broken links and forms, from :fix. Small fixes are possible.'],
         ],
         'cta_title' => ['Tell me about', 'your restaurant'],
         'cta_text' => 'Send me your restaurant\'s name and what you need. I reply myself, usually within 24 hours.',
