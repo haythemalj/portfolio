@@ -335,8 +335,13 @@ class SitePagesTest extends TestCase
         $this->assertStringContainsString('<b>Smoke &amp; Meat</b>', $demo);
         $this->assertStringNotContainsString('Smoke House', $demo);
         $this->assertStringNotContainsString('smoke-house', $demo);
+        $this->assertStringContainsString('Call or WhatsApp (sample)', $demo);
+        $this->assertStringNotContainsString('+216', $demo);
+        $this->assertStringNotContainsString('00 000 000', $demo);
         $this->assertFileExists(public_path('images/projects/smoke-and-meat.webp'));
         $this->assertFileDoesNotExist(public_path('images/projects/smoke-house.webp'));
+        $thumb = getimagesize(public_path('images/projects/smoke-and-meat.webp'));
+        $this->assertSame([1200, 750], [$thumb[0], $thumb[1]]);
     }
 
     public function test_rename_migration_updates_the_existing_restaurant_project_row()
