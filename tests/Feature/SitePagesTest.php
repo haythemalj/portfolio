@@ -388,7 +388,7 @@ class SitePagesTest extends TestCase
         $this->assertSame('/images/projects/smoke-and-meat.webp', $renamed->image);
         $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat', $renamed->github_url);
         $this->assertSame('Keep this details text.', $renamed->details);
-        $this->assertSame('Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.', $renamed->description);
+        $this->assertSame('Smoke & Meat restaurant concept: menus, events, a table-booking section and contact details. Smoke & Meat is a concept brand of my own, not a client project.', $renamed->description);
         $this->assertSame(18, (int) $renamed->order);
         $this->assertFalse(\App\Models\Project::where('title', 'Smoke House Restaurant Website')->exists());
 
@@ -407,12 +407,37 @@ class SitePagesTest extends TestCase
         $this->assertSame('/images/projects/smoke-and-meat.webp', $restored->image);
         $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house', $restored->github_url);
         $this->assertSame('Keep this details text.', $restored->details);
+        $this->assertSame('Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.', $restored->description);
 
         $shared->refresh();
         $this->assertSame('Shared thumbnail project', $shared->title);
         $this->assertSame('/demos/shared-thumbnail/', $shared->url);
         $this->assertSame('/images/projects/smoke-house.webp', $shared->image);
         $this->assertSame('https://example.com/shared-thumbnail', $shared->github_url);
+    }
+
+    public function test_rename_migration_removes_the_old_name_from_the_homepage()
+    {
+        $user = \App\Models\User::factory()->create();
+        \App\Models\Project::create([
+            'user_id' => $user->id,
+            'title' => 'Smoke House Restaurant Website',
+            'description' => 'Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.',
+            'image' => '/images/projects/smoke-house.webp',
+            'url' => '/demos/smoke-house/',
+            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
+            'active' => true,
+            'order' => 18,
+        ]);
+
+        if (! class_exists(\RenameWoodFireRestaurantProject::class, false)) {
+            require_once database_path('migrations/2026_12_25_000001_rename_wood_fire_restaurant_project.php');
+        }
+        (new \RenameWoodFireRestaurantProject())->up();
+
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringContainsString('Smoke & Meat restaurant concept: menus, events, a table-booking section and contact details. Smoke & Meat is a concept brand of my own, not a client project.', $html);
+        $this->assertStringNotContainsString('Smoke House', $html);
     }
 
     public function test_homepage_links_the_strikeline_ui_kit()

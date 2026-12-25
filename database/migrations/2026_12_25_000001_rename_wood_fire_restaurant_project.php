@@ -7,33 +7,48 @@ use Illuminate\Support\Facades\DB;
  * Rename the wood-fire restaurant concept row already stored in production.
  * The seeder does not rerun on deploy, so this updates the existing card.
  * Match the old demo URL and title together. Do not match on the image:
- * another project may reuse that file. Description, order and other columns stay.
+ * another project may reuse that file. Only the words "Smoke House" change
+ * inside the existing description, so the rest of that sentence stays.
  */
 class RenameWoodFireRestaurantProject extends Migration
 {
     public function up()
     {
-        DB::table('projects')
+        $row = DB::table('projects')
             ->where('url', '/demos/smoke-house/')
             ->where('title', 'Smoke House Restaurant Website')
-            ->update([
-                'title' => 'Smoke & Meat Restaurant Website',
-                'image' => '/images/projects/smoke-and-meat.webp',
-                'url' => '/demos/smoke-and-meat/',
-                'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat',
-            ]);
+            ->first();
+
+        if (! $row) {
+            return;
+        }
+
+        DB::table('projects')->where('id', $row->id)->update([
+            'title' => 'Smoke & Meat Restaurant Website',
+            'description' => str_replace('Smoke House', 'Smoke & Meat', (string) $row->description),
+            'image' => '/images/projects/smoke-and-meat.webp',
+            'url' => '/demos/smoke-and-meat/',
+            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat',
+        ]);
     }
 
     public function down()
     {
         // The rename deletes smoke-house.webp, so the image path stays as it is.
-        DB::table('projects')
+        $row = DB::table('projects')
             ->where('url', '/demos/smoke-and-meat/')
             ->where('title', 'Smoke & Meat Restaurant Website')
-            ->update([
-                'title' => 'Smoke House Restaurant Website',
-                'url' => '/demos/smoke-house/',
-                'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
-            ]);
+            ->first();
+
+        if (! $row) {
+            return;
+        }
+
+        DB::table('projects')->where('id', $row->id)->update([
+            'title' => 'Smoke House Restaurant Website',
+            'description' => str_replace('Smoke & Meat', 'Smoke House', (string) $row->description),
+            'url' => '/demos/smoke-house/',
+            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
+        ]);
     }
 }
