@@ -319,10 +319,17 @@ class SitePagesTest extends TestCase
 
     public function test_old_smoke_house_demo_urls_redirect_permanently()
     {
-        $this->get('/demos/smoke-house')->assertStatus(301)->assertRedirect('/demos/smoke-and-meat/');
-        $this->get('/demos/smoke-house/')->assertStatus(301)->assertRedirect('/demos/smoke-and-meat/');
-        $this->get('/demos/smoke-house/assets/css/style.css')->assertStatus(301)->assertRedirect('/demos/smoke-and-meat/assets/css/style.css');
-        $this->get('/demos/smoke-house/index.html')->assertStatus(301)->assertRedirect('/demos/smoke-and-meat/index.html');
+        foreach (['/demos/smoke-house', '/demos/smoke-house/'] as $old) {
+            $redirect = $this->get($old);
+            $redirect->assertStatus(301);
+            $this->assertSame('/demos/smoke-and-meat/', parse_url($redirect->headers->get('Location'), PHP_URL_PATH));
+        }
+        $css = $this->get('/demos/smoke-house/assets/css/style.css');
+        $css->assertStatus(301);
+        $this->assertSame('/demos/smoke-and-meat/assets/css/style.css', parse_url($css->headers->get('Location'), PHP_URL_PATH));
+        $index = $this->get('/demos/smoke-house/index.html');
+        $index->assertStatus(301);
+        $this->assertSame('/demos/smoke-and-meat/index.html', parse_url($index->headers->get('Location'), PHP_URL_PATH));
 
         $demo = file_get_contents(public_path('demos/smoke-and-meat/index.html'));
         $this->assertFileExists(public_path('demos/smoke-and-meat/index.html'));
@@ -358,29 +365,54 @@ class SitePagesTest extends TestCase
             'active' => true,
             'order' => 18,
         ]);
-        \App\Models\Project::create([
+        $shared = \App\Models\Project::create([
             'user_id' => $user->id,
-            'title' => 'Darna Guest House Website',
-            'description' => 'Darna stays.',
-            'image' => '/images/projects/darna-guest-house.webp',
-            'url' => '/demos/darna-guest-house/',
+            'title' => 'Shared thumbnail project',
+            'description' => 'This row reuses the old restaurant image.',
+            'details' => 'Leave this row alone.',
+            'image' => '/images/projects/smoke-house.webp',
+            'url' => '/demos/shared-thumbnail/',
+            'github_url' => 'https://example.com/shared-thumbnail',
             'active' => true,
+            'order' => 19,
         ]);
 
         if (! class_exists(\RenameWoodFireRestaurantProject::class, false)) {
             require_once database_path('migrations/2026_12_25_000001_rename_wood_fire_restaurant_project.php');
         }
-        (new \RenameWoodFireRestaurantProject())->up();
+        $migration = new \RenameWoodFireRestaurantProject();
+        $migration->up();
 
         $renamed = \App\Models\Project::where('title', 'Smoke & Meat Restaurant Website')->firstOrFail();
         $this->assertSame('/demos/smoke-and-meat/', $renamed->url);
         $this->assertSame('/images/projects/smoke-and-meat.webp', $renamed->image);
+        $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat', $renamed->github_url);
         $this->assertSame('Keep this details text.', $renamed->details);
+        $this->assertSame('Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.', $renamed->description);
         $this->assertSame(18, (int) $renamed->order);
-        $this->assertStringContainsString('Smoke & Meat', $renamed->description);
-        $this->assertStringNotContainsString('Smoke House', $renamed->description);
         $this->assertFalse(\App\Models\Project::where('title', 'Smoke House Restaurant Website')->exists());
-        $this->assertSame('Darna stays.', \App\Models\Project::where('title', 'Darna Guest House Website')->firstOrFail()->description);
+
+        $shared->refresh();
+        $this->assertSame('Shared thumbnail project', $shared->title);
+        $this->assertSame('/demos/shared-thumbnail/', $shared->url);
+        $this->assertSame('/images/projects/smoke-house.webp', $shared->image);
+        $this->assertSame('https://example.com/shared-thumbnail', $shared->github_url);
+        $this->assertSame('This row reuses the old restaurant image.', $shared->description);
+        $this->assertSame('Leave this row alone.', $shared->details);
+
+        $migration->down();
+
+        $restored = \App\Models\Project::where('title', 'Smoke House Restaurant Website')->firstOrFail();
+        $this->assertSame('/demos/smoke-house/', $restored->url);
+        $this->assertSame('/images/projects/smoke-and-meat.webp', $restored->image);
+        $this->assertSame('https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house', $restored->github_url);
+        $this->assertSame('Keep this details text.', $restored->details);
+
+        $shared->refresh();
+        $this->assertSame('Shared thumbnail project', $shared->title);
+        $this->assertSame('/demos/shared-thumbnail/', $shared->url);
+        $this->assertSame('/images/projects/smoke-house.webp', $shared->image);
+        $this->assertSame('https://example.com/shared-thumbnail', $shared->github_url);
     }
 
     public function test_homepage_links_the_strikeline_ui_kit()

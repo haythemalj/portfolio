@@ -6,33 +6,34 @@ use Illuminate\Support\Facades\DB;
 /**
  * Rename the wood-fire restaurant concept row already stored in production.
  * The seeder does not rerun on deploy, so this updates the existing card.
- * Other project cards, descriptions and prices stay as they are.
+ * Match the old demo URL and title together. Do not match on the image:
+ * another project may reuse that file. Description, order and other columns stay.
  */
 class RenameWoodFireRestaurantProject extends Migration
 {
     public function up()
     {
-        $fields = [
-            'title' => 'Smoke & Meat Restaurant Website',
-            'description' => 'Smoke & Meat restaurant concept: menus, events, a table-booking section and contact details. Smoke & Meat is a concept brand of my own, not a client project.',
-            'image' => '/images/projects/smoke-and-meat.webp',
-            'url' => '/demos/smoke-and-meat/',
-            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat',
-        ];
-
-        DB::table('projects')->where('title', 'Smoke House Restaurant Website')->update($fields);
-        DB::table('projects')->where('url', '/demos/smoke-house/')->update($fields);
-        DB::table('projects')->where('image', '/images/projects/smoke-house.webp')->update($fields);
+        DB::table('projects')
+            ->where('url', '/demos/smoke-house/')
+            ->where('title', 'Smoke House Restaurant Website')
+            ->update([
+                'title' => 'Smoke & Meat Restaurant Website',
+                'image' => '/images/projects/smoke-and-meat.webp',
+                'url' => '/demos/smoke-and-meat/',
+                'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-and-meat',
+            ]);
     }
 
     public function down()
     {
-        DB::table('projects')->where('title', 'Smoke & Meat Restaurant Website')->update([
-            'title' => 'Smoke House Restaurant Website',
-            'description' => 'Smoke House restaurant concept: menus, events, a table-booking section and contact details. Smoke House is a concept brand of my own, not a client project.',
-            'image' => '/images/projects/smoke-house.webp',
-            'url' => '/demos/smoke-house/',
-            'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
-        ]);
+        // The rename deletes smoke-house.webp, so the image path stays as it is.
+        DB::table('projects')
+            ->where('url', '/demos/smoke-and-meat/')
+            ->where('title', 'Smoke & Meat Restaurant Website')
+            ->update([
+                'title' => 'Smoke House Restaurant Website',
+                'url' => '/demos/smoke-house/',
+                'github_url' => 'https://github.com/haythemalj/portfolio/tree/master/public/demos/smoke-house',
+            ]);
     }
 }
