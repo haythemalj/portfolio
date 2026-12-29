@@ -23,7 +23,7 @@
 @endphp
 @extends('layouts.site', [
   'title' => 'Claude Agent Desk Kit – Free Download | AH Web Design',
-  'description' => 'Download the free Claude Agent Desk Kit: six Claude Code agents, the Agent Control Desk dashboard and an eight-page setup guide for freelancers and small businesses.',
+  'description' => 'Download the free Claude Agent Desk Kit: six Claude Code agents, copy-paste prompts for free Claude, the Agent Control Desk dashboard and a nine-page setup guide for freelancers and small businesses.',
   'canonical' => $siteUrl.'/agent-desk-kit',
   'ogImage' => '/images/agent-desk-kit/dashboard-desktop.webp',
   'robots' => 'noindex',
@@ -64,7 +64,7 @@
 
   <section>
     <h2>What's <span>inside</span></h2>
-    <p class="lead">Six Claude Code agents, the Agent Control Desk dashboard, and an eight-page PDF setup guide. The kit also includes a README and the MIT license.</p>
+    <p class="lead">Six Claude Code agents, copy-paste versions of those 6 agents for free Claude, the Agent Control Desk dashboard, and a nine-page PDF setup guide. The kit also includes a README and the MIT license.</p>
     <div class="grid" style="margin-top:22px">
       @foreach($agents as [$name, $text])
         <div class="card">
@@ -86,12 +86,12 @@
     <div class="adk-guide" style="margin-top:28px">
       <figure class="shot adk-visual">
         <img src="/images/agent-desk-kit/guide-page-1.webp" width="700" height="991" alt="First page of the Agent Desk setup guide" loading="lazy" decoding="async">
-        <figcaption>Page one of the eight-page setup guide.</figcaption>
+        <figcaption>Page one of the nine-page setup guide.</figcaption>
       </figure>
       <div>
         <h3>Setup guide</h3>
-        <p>The PDF walks through the six agents, opening the dashboard in Claude, installing the agent files, connecting apps such as Gmail and Calendar, first requests, and staying in control.</p>
-        <p>The dashboard lists 27 roles. The six agents above are included as ready-to-install files. Other roles are ideas you can chat with in the dashboard or turn into additional agent files.</p>
+        <p>The PDF walks through Free vs Pro, the six agents, opening the dashboard, installing the Claude Code agent files, connecting apps such as Gmail and Calendar, first requests, and staying in control.</p>
+        <p>The dashboard lists 27 roles. The six agents above are included as copy-and-paste prompts and as Claude Code files. Other roles are ideas you can chat with in the dashboard or turn into additional agent files.</p>
       </div>
     </div>
   </section>
@@ -118,7 +118,7 @@
 
   <section>
     <h2>Download the <span>files</span></h2>
-    <p>Save both files, then follow the setup guide. The ZIP includes the six agent files, the dashboard, the README, the license and the PDF.</p>
+    <p>Save both files, then follow the setup guide. The ZIP includes the six Claude Code agent files, copy-paste prompts for free Claude, the dashboard, the README, the license and the PDF.</p>
     <div class="adk-dl">
       <div class="card">
         <div>
@@ -130,7 +130,7 @@
       <div class="card">
         <div>
           <h3>Agent Desk Setup Guide</h3>
-          <p>PDF, eight pages · {{ $pdfSize }}</p>
+          <p>PDF, nine pages · {{ $pdfSize }}</p>
         </div>
         <a class="btn btn-ghost" href="/downloads/Agent-Desk-Setup-Guide.pdf" download="Agent-Desk-Setup-Guide.pdf">Download PDF ({{ $pdfSize }})</a>
       </div>

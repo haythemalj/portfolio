@@ -30,11 +30,23 @@ class AgentDeskKitTest extends TestCase
         $this->assertStringContainsString('connect your own apps, such as email and calendar', $html);
         $this->assertStringNotContainsString('Your own Claude account with Claude Code.', $html);
         $this->assertStringContainsString('.crumbs a{display:inline-block;min-height:44px', $html);
+        $this->assertStringContainsString('copy-paste versions of those 6 agents for free Claude', $html);
+        $this->assertStringContainsString('nine-page PDF setup guide', $html);
+        $this->assertStringContainsString('PDF, nine pages', $html);
+        $this->assertStringContainsString('1.4 MB', $html);
+        $this->assertStringContainsString('1.5 MB', $html);
+        $this->assertStringNotContainsString('eight-page', $html);
+        $this->assertStringNotContainsString('eight pages', $html);
+        $this->assertStringNotContainsString('8-page', $html);
 
-        $this->assertFileExists(public_path('downloads/claude-agent-desk-kit.zip'));
-        $this->assertFileExists(public_path('downloads/Agent-Desk-Setup-Guide.pdf'));
-        $this->assertGreaterThan(0, filesize(public_path('downloads/claude-agent-desk-kit.zip')));
-        $this->assertGreaterThan(0, filesize(public_path('downloads/Agent-Desk-Setup-Guide.pdf')));
+        $zip = public_path('downloads/claude-agent-desk-kit.zip');
+        $pdf = public_path('downloads/Agent-Desk-Setup-Guide.pdf');
+        $this->assertFileExists($zip);
+        $this->assertFileExists($pdf);
+        $this->assertSame(1420967, filesize($zip));
+        $this->assertSame(1537880, filesize($pdf));
+        $this->assertSame('0e1fd024adaede96c7e95d4e7f1dfdcb5ece38a0c28ba6bb0fb3ffeac520cb69', hash_file('sha256', $zip));
+        $this->assertSame('68ad2364ff4814093872e0bb2757d0bb71da4e5517927643835cedb6736ca70a', hash_file('sha256', $pdf));
 
         $this->assertStringNotContainsString('$', $html);
         $this->assertStringNotContainsString('€', $html);
