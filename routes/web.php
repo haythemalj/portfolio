@@ -148,6 +148,12 @@ Route::post('/free-guide', [LeadController::class, 'store'])->middleware('thrott
 Route::get('/free-guide/thanks/{lead}', [LeadController::class, 'thanks'])->middleware('signed')->name('free-guide.thanks');
 Route::get('/free-guide/download/{lead}', [LeadController::class, 'download'])->middleware(['signed', 'throttle:20,1'])->name('free-guide.download');
 
+// Free Claude Agent Desk Kit for the Instagram comment-to-DM giveaway.
+// Direct link only: noindex, and left out of the sitemap and main nav.
+Route::get('/agent-desk-kit', function () {
+    return view('agent-desk-kit.show');
+})->name('agent-desk-kit');
+
 Route::redirect('/about', '/cv');
 Route::get('/contact', function () {
     return redirect('/#contact');
