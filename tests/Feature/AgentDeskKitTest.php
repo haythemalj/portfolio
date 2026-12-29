@@ -26,10 +26,16 @@ class AgentDeskKitTest extends TestCase
         $this->assertStringContainsString('https://www.instagram.com/ah_web_design/', $html);
         $this->assertStringContainsString('Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.', $html);
         $this->assertStringContainsString('The Agent Control Desk dashboard and the copy-paste agents work with a free Claude account.', $html);
-        $this->assertStringContainsString('A Claude Pro plan (or higher) unlocks Claude Code, which runs the agents automatically, including with Gmail.', $html);
+        $this->assertStringContainsString('Claude Pro (or higher, or API credits) unlocks Claude Code, so the six agents can run as Claude Code agents and work with your Gmail.', $html);
         $this->assertStringContainsString('connect your own apps, such as email and calendar', $html);
+        $this->assertStringContainsString('You start each task.', $html);
+        $this->assertStringNotContainsString('runs the agents automatically', $html);
+        $this->assertStringNotContainsString('automatic mode', $html);
+        $this->assertStringContainsString('The Agent Control Desk dashboard included in the kit.', $html);
+        $this->assertStringNotContainsString('offline preview', $html);
         $this->assertStringNotContainsString('Your own Claude account with Claude Code.', $html);
-        $this->assertStringContainsString('.crumbs a{display:inline-block;min-height:44px', $html);
+        $this->assertStringContainsString('.crumbs a{display:inline-block;min-height:44px;min-width:44px', $html);
+        $this->assertStringContainsString('text-align:center', $html);
         $this->assertStringContainsString('copy-paste versions of those 6 agents for free Claude', $html);
         $this->assertStringContainsString('nine-page PDF setup guide', $html);
         $this->assertStringContainsString('PDF, nine pages', $html);

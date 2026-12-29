@@ -41,7 +41,7 @@
 .adk-dl{display:grid;gap:14px}
 .adk-dl .card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .adk-dl p{margin:0;color:var(--muted)}
-.crumbs a{display:inline-block;min-height:44px;line-height:44px;padding:0 2px;margin:-12px 0}
+.crumbs a{display:inline-block;min-height:44px;min-width:44px;line-height:44px;padding:0 2px;margin:-12px 0;text-align:center}
 .adk-legal{font-size:.85rem;color:var(--muted);margin:14px 0 0}
 @media(max-width:860px){
   .adk-hero,.adk-visuals,.adk-guide{grid-template-columns:1fr;gap:22px}
@@ -59,7 +59,7 @@
         <a class="btn btn-ghost" href="/downloads/Agent-Desk-Setup-Guide.pdf" download="Agent-Desk-Setup-Guide.pdf">Download the setup guide <span class="adk-size">(PDF, {{ $pdfSize }})</span></a>
       </div>
     </div>
-    <figure class="shot"><img src="/images/agent-desk-kit/dashboard-desktop.webp" width="1200" height="834" alt="Agent Control Desk dashboard in offline preview, with requests, agent roles and an approval rule"></figure>
+    <figure class="shot"><img src="/images/agent-desk-kit/dashboard-desktop.webp" width="1440" height="990" alt="Agent Control Desk dashboard included in the kit, with requests, agent roles and an approval rule"></figure>
   </section>
 
   <section>
@@ -75,11 +75,11 @@
     </div>
     <div class="adk-visuals">
       <figure class="shot adk-visual">
-        <img src="/images/agent-desk-kit/dashboard-desktop.webp" width="1200" height="834" alt="Agent Control Desk on a wide screen" loading="lazy" decoding="async">
-        <figcaption>Agent Control Desk: a dashboard for organizing requests, chatting with agent roles and reviewing results. Shown here in offline preview.</figcaption>
+        <img src="/images/agent-desk-kit/dashboard-desktop.webp" width="1440" height="990" alt="Agent Control Desk on a wide screen" loading="lazy" decoding="async">
+        <figcaption>The Agent Control Desk dashboard included in the kit.</figcaption>
       </figure>
       <figure class="shot adk-visual">
-        <img src="/images/agent-desk-kit/dashboard-mobile.webp" width="430" height="931" alt="Agent Control Desk on a phone screen" loading="lazy" decoding="async">
+        <img src="/images/agent-desk-kit/dashboard-mobile.webp" width="390" height="931" alt="Agent Control Desk on a phone screen" loading="lazy" decoding="async">
         <figcaption>The same dashboard on a phone.</figcaption>
       </figure>
     </div>
@@ -100,8 +100,8 @@
     <h2>Kit <span>requirements</span></h2>
     <ul class="list">
       <li>The Agent Control Desk dashboard and the copy-paste agents work with a free Claude account.</li>
-      <li>A Claude Pro plan (or higher) unlocks Claude Code, which runs the agents automatically, including with Gmail.</li>
-      <li>For that automatic mode, connect your own apps, such as email and calendar.</li>
+      <li>Claude Pro (or higher, or API credits) unlocks Claude Code, so the six agents can run as Claude Code agents and work with your Gmail.</li>
+      <li>For Claude Code, connect your own apps, such as email and calendar. You start each task.</li>
     </ul>
     <p class="note" style="margin-top:18px">This kit contains instructions and an HTML dashboard. It does not include accounts, credentials or automatic background tasks. Each person connects their own apps.</p>
   </section>
