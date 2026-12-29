@@ -41,6 +41,8 @@
 .adk-dl{display:grid;gap:14px}
 .adk-dl .card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 .adk-dl p{margin:0;color:var(--muted)}
+.crumbs a{display:inline-block;min-height:44px;line-height:44px;padding:0 2px;margin:-12px 0}
+.adk-legal{font-size:.85rem;color:var(--muted);margin:14px 0 0}
 @media(max-width:860px){
   .adk-hero,.adk-visuals,.adk-guide{grid-template-columns:1fr;gap:22px}
 }
@@ -97,9 +99,9 @@
   <section>
     <h2>Kit <span>requirements</span></h2>
     <ul class="list">
-      <li>Your own Claude account with Claude Code.</li>
-      <li>Claude Code installed on your computer.</li>
-      <li>Your own connected apps, such as email and calendar, if you want those agents to use them.</li>
+      <li>The Agent Control Desk dashboard and the copy-paste agents work with a free Claude account.</li>
+      <li>A Claude Pro plan (or higher) unlocks Claude Code, which runs the agents automatically, including with Gmail.</li>
+      <li>For that automatic mode, connect your own apps, such as email and calendar.</li>
     </ul>
     <p class="note" style="margin-top:18px">This kit contains instructions and an HTML dashboard. It does not include accounts, credentials or automatic background tasks. Each person connects their own apps.</p>
   </section>
@@ -111,6 +113,7 @@
       <li>You approve anything before it is sent. Nothing goes out without your approval, including sending email, publishing or scheduling content, deploying, deleting data, moving money and sharing information.</li>
       <li>Review sensitive emails yourself, keep Claude Code permission prompts enabled, and check facts before using generated content.</li>
     </ul>
+    <p class="adk-legal">Not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
   </section>
 
   <section>
